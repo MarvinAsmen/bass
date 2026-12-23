@@ -8,7 +8,7 @@ You need Node 20 or later. In the commands below, `bass` is short for:
 npx bass-tokens
 ```
 
-If the skill is already in your project, `node .claude/skills/bass/scripts/bass.mjs` does the same without a download.
+If the skill is already in your project, `node .claude/skills/bass/scripts/bass.mjs` does the same without a download. In a team, install the [npm package](https://www.npmjs.com/package/bass-tokens) with `npm i -D bass-tokens`, so everyone uses the same version. The command is then `npx bass`.
 
 ## With an agent
 

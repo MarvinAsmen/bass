@@ -107,6 +107,8 @@ npx bass-tokens check bass.theme.json
 npx bass-tokens build bass.theme.json --target css --out styles
 ```
 
+Working in a team? `npm i -D bass-tokens` adds the [npm package](https://www.npmjs.com/package/bass-tokens) to your project, so everyone uses the same version. The command is then `npx bass`.
+
 ```html
 <section class="bg-contrast-primary">
   <h2>Title</h2>
