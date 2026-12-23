@@ -1,0 +1,25 @@
+{
+  "name": "bass",
+  "description": "BASS: Background-Aware Semantic Styling",
+  "owner": {
+    "name": "Marvin Asmen Arduç"
+  },
+  "plugins": [
+    {
+      "name": "bass",
+      "source": "./skills/bass",
+      "description": "Background-Aware Semantic Styling: the background decides which colours apply inside it. Sets up, checks and builds themes for web, iOS, Android, Figma and Penpot.",
+      "author": {
+        "name": "Marvin Asmen Arduç"
+      },
+      "homepage": "https://marvinasmen.github.io/bass/",
+      "repository": "https://github.com/MarvinAsmen/bass",
+      "license": "MIT",
+      "keywords": [
+        "design-tokens",
+        "theming",
+        "dark-mode"
+      ]
+    }
+  ]
+}

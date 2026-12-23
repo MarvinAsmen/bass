@@ -10,7 +10,7 @@ bass.theme.json  ──build──▶  Figma or Penpot
        └──────────import────────────┘
 ```
 
-`bass` stands for `node path/to/skills/bass/scripts/bass.mjs`.
+`bass` is short for `npx github:MarvinAsmen/bass`.
 
 > **What has been tried.** In Figma: importing, the links between the collections, updating a mode and exporting, all with one mode per collection. Several modes and frames that follow their surface have not been tried yet. In Penpot: importing, switching the theme on the canvas, changing a colour, the exported format and importing again. Please [report](../CONTRIBUTING.md) what you find.
 

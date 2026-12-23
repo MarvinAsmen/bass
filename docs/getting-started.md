@@ -2,15 +2,17 @@
 
 [← BASS](../README.md) · [The concept](concept.md)
 
-You need Node 20 or later. In the commands below, `bass` stands for:
+You need Node 20 or later. In the commands below, `bass` is short for:
 
 ```bash
-node path/to/skills/bass/scripts/bass.mjs
+npx github:MarvinAsmen/bass
 ```
+
+If the skill is already in your project, `node .claude/skills/bass/scripts/bass.mjs` does the same without a download.
 
 ## With an agent
 
-1. Copy the folder [`skills/bass`](../skills/bass) to where your agent looks for skills. For Claude Code that is `.claude/skills/bass` in your project.
+1. Run `npx skills add MarvinAsmen/bass` in your project. You can also copy the folder [`skills/bass`](../skills/bass) to where your agent looks for skills, for Claude Code that is `.claude/skills/bass`.
 2. Tell it what you want:
    - *"Set up BASS with the colours from our Tailwind config."*
    - *"Convert the settings page to BASS. Do not change how it looks."*

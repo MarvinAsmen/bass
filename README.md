@@ -71,7 +71,7 @@ bass import bass.theme.json export.zip --write   # from Figma or Penpot into the
 bass build  bass.theme.json                      # from the theme into every app
 ```
 
-(`bass` stands for the script in this repository, see [By hand](#by-hand).) It also works the other way round: `bass build --target figma` sends the theme to the design tool. [Set it up](docs/design-tools.md)
+(`bass` is short for `npx github:MarvinAsmen/bass`, see [By hand](#by-hand).) It also works the other way round: `bass build --target figma` sends the theme to the design tool. [Set it up](docs/design-tools.md)
 
 ## Use it
 
@@ -79,13 +79,21 @@ You describe your colours once, in a theme file. An adapter turns it into code f
 
 ### With an AI agent
 
-This repository contains an [agent skill](skills/bass/SKILL.md). Copy it into your project, here for Claude Code:
+Add the [skill](skills/bass/SKILL.md) to your project. This works with Claude Code, Cursor, Codex and other agents that support skills:
 
 ```bash
-git clone https://github.com/MarvinAsmen/bass
-mkdir -p my-project/.claude/skills
-cp -r bass/skills/bass my-project/.claude/skills/
+npx skills add MarvinAsmen/bass
 ```
+
+<details>
+<summary>Or as a Claude Code plugin</summary>
+
+```
+/plugin marketplace add MarvinAsmen/bass
+/plugin install bass@bass
+```
+
+</details>
 
 Then ask for what you want, for example:
 
@@ -94,9 +102,9 @@ Then ask for what you want, for example:
 ### By hand
 
 ```bash
-node bass/skills/bass/scripts/bass.mjs init  bass.theme.json
-node bass/skills/bass/scripts/bass.mjs check bass.theme.json
-node bass/skills/bass/scripts/bass.mjs build bass.theme.json --target css --out styles
+npx github:MarvinAsmen/bass init  bass.theme.json
+npx github:MarvinAsmen/bass check bass.theme.json
+npx github:MarvinAsmen/bass build bass.theme.json --target css --out styles
 ```
 
 ```html

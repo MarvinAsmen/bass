@@ -5,10 +5,33 @@
   "description": "Background-Aware Semantic Styling: the background decides which colours apply inside it",
   "license": "MIT",
   "author": "Marvin Asmen Arduç",
+  "homepage": "https://marvinasmen.github.io/bass/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarvinAsmen/bass.git"
+  },
+  "bugs": "https://github.com/MarvinAsmen/bass/issues",
+  "keywords": [
+    "design-tokens",
+    "theming",
+    "dark-mode",
+    "colors",
+    "css",
+    "tailwindcss",
+    "swiftui",
+    "jetpack-compose",
+    "figma",
+    "penpot",
+    "agent-skill"
+  ],
   "type": "module",
   "bin": {
-    "bass": "skills/bass/scripts/bass.mjs"
+    "bass": "skills/bass/scripts/bass.mjs",
+    "bass-tokens": "skills/bass/scripts/bass.mjs"
   },
+  "files": [
+    "skills/bass"
+  ],
   "scripts": {
     "test": "node --test 'test/*.test.mjs'",
     "test:android": "node test/android.mjs",
