@@ -63,9 +63,10 @@ function expandModes(json, fail) {
 /**
  * Normal form:
  * { name, defaultText, roles: { fg, border }, actions, surfaces, schemes: { [mode]: 'light' | 'dark' }, modes: { [mode]: { [surface]: {
- *   bg: { colors, css }, hover: same | null, fg: { [role]: { color, css } }, border, actions: { [action]: surface }, shadow: { [name]: layers }, filled: [] } } }, fixed, minimums }
+ *   bg: { colors, css }, hover: same, with "surface" if it turns into one | null, fg: { [role]: { color, css } }, border, actions: { [action]: surface }, shadow: { [name]: layers }, filled: [] } } }, fixed, minimums }
+ * "live": colours from the palette stay references to CSS variables, var(--ink), so that a page can change them at runtime.
  */
-export function normalize(json, { fill = json.fill === true } = {}) {
+export function normalize(json, { fill = json.fill === true, live = false } = {}) {
   const errors = []
   let palette = json.palette ?? {}
   const fail = m => errors.push(m)
@@ -78,24 +79,28 @@ export function normalize(json, { fill = json.fill === true } = {}) {
       if (seen.includes(ref)) return fail(`${where}: "{${ref}}" refers to itself`), null
       if (!Object.hasOwn(palette, ref)) return fail(`${where}: "{${ref}}" is not in the palette`), null
       const found = color(palette[ref], where, [...seen, ref])
-      if (!found || percent === undefined) return found
+      if (!found) return null
+      // Which palette colours the value stands for, for outputs that look them up at runtime.
+      const refs = share => [{ name: ref, share }, ...(found.refs ?? []).map(r => ({ ...r, share: r.share * share }))]
+      if (percent === undefined) return { ...found, ...live && { css: `var(--${ref})` }, refs: refs(1) }
       if (percent > 100) return fail(`${where}: "${value}" is more than 100%`), null
       const faded = { ...found.color, a: found.color.a * percent / 100 }
-      return { color: faded, css: toHex(faded) }
+      return { color: faded, css: live ? `color-mix(in srgb, var(--${ref}) ${percent}%, transparent)` : toHex(faded), refs: refs(percent / 100) }
     }
     const parsed = parse(value)
-    if (!parsed) return fail(`${where}: "${value}" is not a colour BASS can read (use hex, rgb(), oklch() or a basic name)`), null
+    if (!parsed) return fail(`${where}: "${value}" is not a colour BASS can read (use hex, rgb(), hsl(), oklch() or a basic name)`), null
     return { color: parsed, css: value.trim() }
   }
   const background = (value, where) => {
     if (value && typeof value === 'object') {
+      if (value.surface !== undefined && where.endsWith('/hover')) return known.has(value.surface) ? { surface: value.surface } : (fail(`${where}: there is no surface "${value.surface}"`), null)
       if (!Array.isArray(value.gradient) || value.gradient.length < 2) return fail(`${where}: a gradient needs at least two colours`), null
       if (value.angle !== undefined && !Number.isFinite(value.angle)) return fail(`${where}: "angle" must be a number`), null
       const stops = value.gradient.map((c, i) => color(c, `${where} stop ${i + 1}`)), angle = value.angle ?? 90
-      return stops.every(Boolean) ? { colors: stops.map(s => s.color), angle, gradient: true, stops: stops.map(s => s.css), css: stops[0].css, image: `linear-gradient(${angle}deg, ${stops.map(s => s.css).join(', ')})` } : null
+      return stops.every(Boolean) ? { colors: stops.map(s => s.color), refs: stops.map(s => s.refs), angle, gradient: true, stops: stops.map(s => s.css), css: stops[0].css, image: `linear-gradient(${angle}deg, ${stops.map(s => s.css).join(', ')})` } : null
     }
     const c = color(value, where)
-    return c && { colors: [c.color], gradient: false, css: c.css, image: 'none' }
+    return c && { colors: [c.color], refs: [c.refs], gradient: false, css: c.css, image: 'none' }
   }
 
   /** Layers as in CSS box-shadow, the first one on top. "none" is an empty list. */
@@ -137,12 +142,18 @@ export function normalize(json, { fill = json.fill === true } = {}) {
   palette = json.palette ?? {}
   const fixed = Object.fromEntries(Object.entries(json.fixed ?? {}).map(([k, v]) => { checkName(k, 'fixed'); return [k, color(v, `fixed/${k}`)] }))
   for (const k in fixed) if (modeNames.some(m => KINDS.some(kind => Object.values(expanded[m].surfaces).some(s => s[kind]?.[`fixed-${k}`])))) fail(`fixed/${k}: "fixed-${k}" is also used as a role`)
+  const palettes = !live ? null : modeNames.map(m => { palette = expanded[m].palette; return Object.fromEntries(Object.entries(palette).map(([k, v]) => [k, color(v, `${m}/palette/${k}`)?.css])) })
+  // Only for outputs that need the palette itself. An entry that nothing uses may be unreadable.
+  const before = errors.length, values = modeNames.map(m => { palette = expanded[m].palette; return Object.fromEntries(Object.entries(palette).map(([k, v]) => [k, color(v, `${m}/palette/${k}`)?.color]).filter(([, c]) => c)) })
+  errors.length = before
   if (errors.length) throw new ThemeError(errors.join('\n'))
 
   const union = pick => [...new Set(modeNames.flatMap(m => Object.values(modes[m]).flatMap(pick)))]
   const theme = { name: json.name ?? 'theme', defaultText, modes, modeNames, outputs: json.outputs ?? [],
-    schemes: Object.fromEntries(modeNames.map(m => [m, expanded[m].scheme])), distinct: Object.fromEntries(modeNames.map(m => [m, expanded[m].distinct])), surfaces: [...known], fixed, minimums: json.minimums ?? {},
+    palettes, values, schemes: Object.fromEntries(modeNames.map(m => [m, expanded[m].scheme])), distinct: Object.fromEntries(modeNames.map(m => [m, expanded[m].distinct])), surfaces: [...known], fixed, minimums: json.minimums ?? {},
     roles: { fg: [...new Set([defaultText, ...union(s => Object.keys(s.fg))])], border: union(s => Object.keys(s.border)) }, actions: union(s => Object.keys(s.actions)), shadows: union(s => Object.keys(s.shadow)) }
+  // A hover that turns into another surface takes over its background. Its text and borders are looked up there.
+  for (const m of modeNames) for (const s of Object.values(modes[m])) if (s.hover?.surface) s.hover = { ...surfaceIn(theme, m, s.hover.surface).bg, surface: s.hover.surface }
   const ids = new Set(KINDS.flatMap(k => theme.roles[k].map(r => `${k}-${r}`)))
   const unknown = Object.keys(theme.minimums).filter(k => !ids.has(k) && !theme.actions.some(a => k === `action-${a}`)).map(k => `minimums: there is no role "${k}" (write it as "fg-${defaultText}", or "action-<name>")`)
   for (const m of modeNames) for (const pair of theme.distinct[m]) {
@@ -210,7 +221,7 @@ export function check(theme) {
       const id = `${kind}-${role}`
       if (!s[kind][role]) { warn('gap', `${at}/${id}`, `not set; shows fg-${theme.defaultText}`); continue }
       const min = theme.minimums[id] ?? (kind === 'fg' ? 4.5 : 0)
-      const low = [['', s.bg], ['on hover ', s.hover]].filter(([, bg]) => bg).map(([state, bg]) => [state, worstContrast(s[kind][role].color, bg.colors), bg]).filter(([, r]) => r < min)
+      const low = [['', s.bg], ['on hover ', s.hover]].filter(([, bg]) => bg && !bg.surface).map(([state, bg]) => [state, worstContrast(s[kind][role].color, bg.colors), bg]).filter(([, r]) => r < min)
       const unsure = low.length && low.every(([, , bg]) => bg.colors.some(c => c.a < 1))
       if (low.length) warn('contrast', `${at}/${id}`, `${unsure ? 'depends on what lies behind this translucent surface, at worst' : 'hard to read:'} ${low.map(([state, r]) => `${state}${r.toFixed(2)}:1`).join(', ')}, recommended ${min}:1`)
     }

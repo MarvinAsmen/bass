@@ -19,11 +19,16 @@ export function parse(text) {
     const [r, g, b, a = 255] = full.match(/../g).map(p => parseInt(p, 16))
     return { r, g, b, a: a / 255 }
   }
-  const fn = s.match(/^(rgba?|oklch)\(([^()]+)\)$/)
+  const fn = s.match(/^(rgba?|hsla?|oklch)\(([^()]+)\)$/)
   if (!fn) return null
   const parts = fn[2].split(/[\s,/]+/).filter(Boolean)
   if (parts.length < 3 || parts.length > 4 || parts.some(p => !/^-?[\d.]+(%|deg)?$/.test(p) || Number.isNaN(parseFloat(p)))) return null
   if (fn[1] === 'oklch') return fromOklch(parts)
+  if (fn[1].startsWith('hsl')) {
+    const h = ((parseFloat(parts[0]) % 360) + 360) % 360, [S, l] = parts.slice(1, 3).map(p => parseFloat(p) / 100), spread = S * Math.min(l, 1 - l)
+    const channel = n => { const k = (n + h / 30) % 12; return 255 * (l - spread * Math.max(-1, Math.min(k - 3, 9 - k, 1))) }
+    return { r: channel(0), g: channel(8), b: channel(4), a: number(parts[3] ?? '1') }
+  }
   const [r, g, b] = parts.map(p => number(p, 255))
   return { r, g, b, a: number(parts[3] ?? '1') }
 }
@@ -32,7 +37,7 @@ export const over = (top, bottom) => ({ r: bottom.r + (top.r - bottom.r) * top.a
 export const mix = (a, b, t) => ({ r: a.r + (b.r - a.r) * t, g: a.g + (b.g - a.g) * t, b: a.b + (b.b - a.b) * t, a: 1 })
 export const BLACK = { r: 0, g: 0, b: 0, a: 1 }, WHITE = { r: 255, g: 255, b: 255, a: 1 }
 
-const luminance = c => {
+export const luminance = c => {
   const [r, g, b] = [c.r, c.g, c.b].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
   return .2126 * r + .7152 * g + .0722 * b
 }

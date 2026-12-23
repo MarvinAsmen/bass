@@ -5,7 +5,8 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { extendTailwindMerge } from 'tailwind-merge'
 import { normalize } from '../skills/bass/scripts/theme.mjs'
-import { css, tailwind } from '../skills/bass/scripts/adapters/css.mjs'
+import { css, tailwind, shadcn } from '../skills/bass/scripts/adapters/css.mjs'
+import { fromShadcn, leftovers } from '../skills/bass/scripts/shadcn.mjs'
 import { conformance, temp, chrome, inBrowser, pixels, near } from './helpers.mjs'
 
 const theme = normalize(conformance.theme), rgb = c => `rgb(${c.join(', ')})`
@@ -72,10 +73,11 @@ test('tailwind-merge resolves conflicts between surfaces and between text roles'
   const dir = temp(), file = path.join(dir, 'm.mjs'); fs.writeFileSync(file, tailwind(theme)['bass.merge.js'])
   const merge = extendTailwindMerge((await import(file)).bassMerge)
   assert.equal(merge('bg-base-primary p-2 bg-contrast-primary'), 'p-2 bg-contrast-primary'); assert.equal(merge('bg-base-primary bg-action-primary'), 'bg-action-primary')
+  assert.equal(merge('bg-base-primary bg-night/50'), 'bg-night/50'); assert.match(tailwind(theme)['bass.merge.d.ts'], /bassMerge/)
   assert.equal(merge('fg-base-primary text-sm fg-accent-primary'), 'text-sm fg-accent-primary')
 })
 test('without style queries, buttons still follow the surface they are on', { skip: !chrome && 'Chrome not found' }, async () => {
-  const old = css(theme)['bass.css'].split('\n').filter(l => !l.trimStart().startsWith('@container style(')).join('\n')
+  const old = css(theme)['bass.css'].split('\n').filter(l => !l.trimStart().startsWith('@container ')).join('\n')
   assert.ok(!old.includes('@container'))
   const r = await inBrowser(page(old), temp())
   // A button inside a button needs the queries.
@@ -95,4 +97,88 @@ document.getElementById('out').textContent = JSON.stringify({ la: line('la'), lb
   assert.equal(r.la, 'rgb(255, 0, 0)'); assert.equal(r.lb, 'rgb(0, 255, 0)'); assert.match(r.half, /0\.5\)/)
   assert.match(r.both, /rgb\(255, 0, 0\) 0px 0px 0px 2px/); assert.match(r.both, /rgb\(0, 0, 255\) 0px 3px/); assert.doesNotMatch(r.inner, /255, 0, 0/, 'the ring is not inherited')
   assert.match(r.outer, /rgb\(255, 255, 255\) 0px 0px 0px 2px/); assert.match(r.outer, /rgb\(0, 0, 255\) 0px 3px/)
+})
+
+/** A real Tailwind build of a page body. */
+function build(css, body) {
+  const dir = temp(); fs.writeFileSync(path.join(dir, 'c.html'), body); fs.symlinkSync(path.resolve('node_modules'), path.join(dir, 'node_modules'))
+  fs.writeFileSync(path.join(dir, 'in.css'), `@import "tailwindcss" source(none);\n@source "./c.html";\n${css}`)
+  return [execFileSync(process.execPath, [path.resolve('node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', 'in.css'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }), dir]
+}
+/** Text and background colour of every element with an id. */
+const looks = (style, body, dir, html = '') => inBrowser(`<!doctype html><html ${html}><head><style>${style}</style></head>${body}<pre id="out"></pre><script>
+document.getElementById('out').textContent = JSON.stringify(Object.fromEntries([...document.querySelectorAll('[id]:not(#out)')].map(e => [e.id, [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]])))</script></html>`, dir)
+
+test('Tailwind: a surface with an opacity step is still a surface', { skip: !chrome && 'Chrome not found' }, async () => {
+  const body = '<body class="bg-paper"><div id="half" class="bg-night/50"><p id="in" class="fg-base-primary">x</p></div><div id="full" class="bg-night">x</div><div id="low" class="bg-night/10">x</div></body>'
+  const [style, dir] = build(tailwind(theme)['bass.tailwind.css'], body), r = await looks(style, body, dir, 'data-theme="light"')
+  assert.equal(r.half[0], 'rgb(255, 255, 255)'); assert.equal(r.in[0], 'rgb(255, 255, 255)'); assert.match(r.half[1], /0\.5\)$/); assert.equal(r.full[1], 'rgb(0, 0, 0)'); assert.deepEqual(r.low, ['rgb(0, 0, 0)', 'rgba(0, 0, 0, 0)'], 'below 50 % it is not a surface')
+})
+test('hover can turn a surface into another one, with everything on it', { skip: !chrome && 'Chrome not found' }, async () => {
+  const body = '<body class="bg-paper"><div id="off" class="bg-turning hoverable">x</div><div id="on" class="bg-turning hoverable now">x<p id="in" class="fg-base-primary">x</p><b id="button" class="bg-action-primary">x</b></div><div id="plain" class="bg-base-primary hoverable now">x</div></body>'
+  const { bg, fg } = conformance.pressedInto, held = s => s.replaceAll(':hover', '.now'), [style, dir] = build(tailwind(theme)['bass.tailwind.css'], body)
+  for (const s of [css(theme)['bass.css'], style]) {
+    const r = await looks(held(s), body, dir, 'data-theme="light"')
+    assert.deepEqual(r.off, ['rgb(0, 0, 0)', 'rgb(255, 255, 255)']); assert.deepEqual(r.on, [rgb(fg), rgb(bg)]); assert.equal(r.in[0], rgb(fg))
+    assert.deepEqual(r.button, ['rgb(0, 0, 255)', 'rgb(255, 0, 0)'], 'buttons on it follow'); assert.deepEqual(r.plain, ['rgb(0, 0, 255)', 'rgb(128, 0, 0)'])
+  }
+})
+test('the CSS writes shared values once, also with nested modes', { skip: !chrome && 'Chrome not found' }, async () => {
+  const fg = { strong: 'black', muted: 'gray' }, t = normalize({ defaultText: 'strong', modes: { light: { page: { bg: 'white', fg }, card: { $extends: 'page', bg: '#eeeeee' } }, dark: { $extends: 'light', page: { bg: 'black', fg: { strong: 'white' } } }, third: { $extends: 'light', page: { bg: 'red' } } } })
+  const small = css(t)['bass.css'], full = css(t, { full: true })['bass.css']
+  assert.ok(!small.includes('--bass-card--fg-strong')); assert.equal(small.split('--bass-page--fg-muted: ').length, 2, 'the same in every mode: written once')
+  assert.ok(full.split('--bass-card--fg-strong: ').length > 3)
+  const body = '<body class="bg-page"><section data-theme="dark"><p id="a" class="bg-card">x</p><div data-theme="light"><p id="b" class="bg-card">x</p><p id="c" class="bg-page">x</p></div><div data-theme="third"><p id="d" class="bg-page">x</p></div></section></body>'
+  const [a, b] = await Promise.all([small, full].map(s => looks(s, body, temp()))); assert.deepEqual(a, b)
+  assert.deepEqual(a, { a: ['rgb(255, 255, 255)', 'rgb(238, 238, 238)'], b: ['rgb(0, 0, 0)', 'rgb(238, 238, 238)'], c: ['rgb(0, 0, 0)', 'rgb(255, 255, 255)'], d: ['rgb(0, 0, 0)', 'rgb(255, 0, 0)'] })
+})
+test('modes can be switched with classes', () => {
+  const out = css(theme, { switch: 'class' })['bass.css']
+  assert.match(out, /:root, \.light \{/); assert.match(out, /\n\.dark \{/); assert.doesNotMatch(out, /data-theme|prefers-color-scheme/); assert.throws(() => css(theme, { switch: 'x' }), /"switch"/)
+})
+test('"live" lets a page replace the palette at runtime, on :root and further down', { skip: !chrome && 'Chrome not found' }, async () => {
+  const json = { defaultText: 'strong', palette: { ink: '#111111', paper: '#ffffff', brand: '#0000ff', quiet: '{ink/50%}' }, modes: { light: { page: { bg: '{paper}', fg: { strong: '{ink}', muted: '{quiet}' } }, brand: { bg: '{brand}', fg: { strong: 'white', muted: '{paper/80%}' } } }, dark: { $extends: 'light', $palette: { ink: '#eeeeee', paper: '#000000' }, brand: { fg: { strong: 'yellow' } } } } }
+  const plain = normalize(json), live = normalize(json, { live: true }), body = '<body class="bg-page"><p id="a" class="fg-muted">x</p><div class="bg-brand"><p id="b">x</p><p id="c" class="fg-muted">x</p></div><section style="--ink:#00ff00;--paper:#ff0000"><div class="bg-page"><p id="d" class="fg-strong">x</p><i id="e" class="bg-page">x</i></div></section></body>'
+  for (const mode of ['light', 'dark']) { const [x, y] = await Promise.all([plain, live].map(t => looks(css(t)['bass.css'], body.replace(/ style="[^"]*"/, ''), temp(), `data-theme="${mode}"`))); assert.deepEqual(Object.keys(x), Object.keys(y)); for (const k of ['b', 'd', 'e']) assert.deepEqual(y[k], x[k], `${mode} ${k}: looks the same as without "live"`) }
+  const [style, at] = build(tailwind(live)['bass.tailwind.css'], body)
+  for (const [s, dir] of [[css(live)['bass.css'], temp()], [style, at]]) {
+    const r = await looks(s + ':root { --ink: #123456; --brand: #ff00ff }', body, dir, 'data-theme="light"')
+    assert.equal(r.e[0], 'rgb(0, 255, 0)'); assert.equal(r.e[1], 'rgb(255, 0, 0)'); assert.equal(r.d[0], 'rgb(0, 255, 0)'); assert.equal(r.b[0], 'rgb(255, 255, 255)', 'its own value stays')
+    const page = await looks(s + ':root { --ink: #123456 }', body.replace('fg-muted">x</p><div', 'fg-strong">x</p><div'), dir, 'data-theme="light"'); assert.equal(page.a[0], 'rgb(18, 52, 86)')
+  }
+})
+test('a shadcn/ui project follows its surfaces without touching a component', { skip: !chrome && 'Chrome not found' }, async () => {
+  const dir = temp(), file = path.join(dir, 'globals.css'), base = `
+:root { --radius: 1rem; --background: hsl(0 0% 100%); --foreground: #000000; --primary: #0000ff; --primary-foreground: #ffff00; --muted: #eeeeee; --muted-foreground: #777777; --destructive: #ff0000; --warning: #ffaa00; --warning-foreground: #331100; --success: #008844; --border: #cccccc; --chart-1: red; }
+.dark { --background: #000000; --foreground: #ffffff; --primary: #ffffff; --primary-foreground: #000000; --muted-foreground: #aaaaaa; }
+@media print { :root { --background: red; } }
+@theme inline { ${['background', 'foreground', 'primary', 'primary-foreground', 'muted', 'muted-foreground', 'destructive', 'border'].map(n => `--color-${n}: var(--${n});`).join(' ')} }`
+  fs.writeFileSync(path.join(dir, 'vars.css'), base); fs.writeFileSync(file, '@import "tailwindcss";\n@import "./vars.css";\n')
+  const { theme: json, notes } = fromShadcn(file, path.join(dir, 'bass.theme.json')), t = normalize(json)
+  assert.deepEqual(t.surfaces, ['background', 'muted', 'primary', 'destructive', 'warning']); assert.equal(notes.length, 4); assert.deepEqual(json.outputs.map(o => [o.target, o.out, o.switch, o.live]), [['tailwind', 'bass', 'class', true], ['shadcn', 'bass', 'class', true]])
+  assert.deepEqual(leftovers(dir, ['background', 'primary']), [[path.join(dir, 'vars.css'), ['background', 'primary']]])
+  const { light: l } = json.modes; assert.equal(l.background.fg.success, '{success}'); assert.equal(l.background.border.warning, '{warning}'); assert.equal(l.primary.fg.success, '{primary-foreground}'); assert.equal(l.warning.fg.warning, '{warning-foreground}')
+  assert.equal(l.primary.fg.muted, '{primary-foreground/80%}'); assert.equal(l.destructive.fg.muted, 'white', 'no weaker step of plain white'); assert.match(notes.join(), /primary.* at 80 %/)
+  assert.deepEqual([l.background, l.primary, l.muted].map(s => s.actions?.primary), ['primary', 'background', undefined]); assert.match(notes.join(), /main button .* primary/)
+  const body = '<body class="bg-background text-foreground"><p id="page" class="text-muted-foreground">x</p><div class="bg-primary/90"><p id="muted" class="text-muted-foreground">x</p><p id="own" class="text-primary-foreground/50">x</p><p id="link" class="text-primary">x</p></div><i id="line" class="bg-border"></i><div class="bg-warning"><i id="line2" class="bg-border"></i></div><i id="direct" style="color:var(--primary)">x</i><i id="soft" class="bg-destructive/10 text-destructive">x</i><i id="warn" class="bg-warning">x</i><b id="go" class="bg-action-primary">x</b><div class="bg-primary"><b id="go2" class="bg-action-primary">x</b></div></body>'
+  const by = { switch: 'class' }, [style, at] = build(tailwind(t, by)['bass.tailwind.css'] + shadcn(t, by)['bass.shadcn.css'] + base, body)
+  // Browsers write mixed colours as color(srgb …), it is the same colour.
+  const plain = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.map(c => c.replace(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+) \/ ([\d.]+)\)$/, (_, r, g, b, a) => `rgba(${[r, g, b].map(x => Math.round(x * 255)).join(', ')}, ${a})`))]))
+  const light = await looks(style, body, at), dark = await looks(style, body, at, 'class="dark"')
+  const live = normalize(json, { live: true }), [liveStyle, liveAt] = build(tailwind(live, by)['bass.tailwind.css'] + shadcn(live, by)['bass.shadcn.css'] + base, body)
+  assert.deepEqual(plain(await looks(liveStyle, body, liveAt)), light, '"live" looks the same'); assert.deepEqual(plain(await looks(liveStyle, body, liveAt, 'class="dark"')), dark); assert.ok(liveStyle.length < style.length)
+  json.modes.dark.background = { border: { border: '#123456' } }; const own = normalize(json, { live: true })
+  assert.doesNotMatch(shadcn(own, by)['bass.shadcn.css'], /--border: var\(--bass-background--border-border\)/, 'would be circular, because light refers to --border')
+  const customer = plain(await looks(`${liveStyle} :root { --primary: #008000; --primary-foreground: #00ffff }`, body, liveAt)); assert.deepEqual(['muted', 'direct'].map(k => customer[k][0]), ['rgba(0, 255, 255, 0.8)', 'rgb(0, 128, 0)'])
+  assert.deepEqual(['page', 'muted', 'link', 'direct', 'warn'].map(k => light[k][0]), ['rgb(119, 119, 119)', 'rgba(255, 255, 0, 0.8)', 'rgb(255, 255, 0)', 'rgb(0, 0, 255)', 'rgb(51, 17, 0)']); assert.match(light.own[0], /0\.5\)$/)
+  assert.deepEqual([light, dark].map(r => [r.go[1], r.go2[1]]), [['rgb(0, 0, 255)', 'rgb(255, 255, 255)'], ['rgb(255, 255, 255)', 'rgb(0, 0, 0)']], 'the main button stands out on its own colour')
+  assert.equal(light.line[1], 'rgb(204, 204, 204)'); assert.notEqual(light.line2[1], light.line[1], 'a separator is a line of the surface it is on')
+  assert.equal(light.soft[0], 'rgb(255, 0, 0)'); assert.match(light.soft[1], /0\.1\)$/)
+  assert.deepEqual(['page', 'muted', 'direct'].map(k => dark[k][0]), ['rgb(170, 170, 170)', 'rgba(0, 0, 0, 0.8)', 'rgb(255, 255, 255)'])
+  // Lines of the page that vanish on a filled surface are drawn in its text colour, those the project chose stay.
+  fs.writeFileSync(file, ':root { --background: #fff; --foreground: #000; --primary: #00f; --primary-foreground: #fff; --border: #ccc; --ring: #00f; --sidebar: #00c; --sidebar-foreground: #fff; --sidebar-ring: #00d; } .dark { --background: #000; --foreground: #fff; --sidebar: #111 }')
+  const lines = fromShadcn(file, file), { light: m, dark: d } = lines.theme.modes; assert.deepEqual(m.primary.border, { ring: '{primary-foreground/70%}' }); assert.deepEqual(m.sidebar.border, { ring: '{sidebar-ring}' })
+  assert.equal(m.sidebar.actions.primary, 'background'); assert.equal(d.sidebar.actions.primary, 'primary', 'each mode gets what stands out there'); normalize(lines.theme)
+  fs.writeFileSync(file, ':root { --background: 0 0% 100%; --foreground: 0 0% 0%; }'); assert.throws(() => fromShadcn(file, file), /Tailwind v3/)
+  fs.writeFileSync(file, 'p { color: red }'); assert.throws(() => fromShadcn(file, file), /--background/)
 })

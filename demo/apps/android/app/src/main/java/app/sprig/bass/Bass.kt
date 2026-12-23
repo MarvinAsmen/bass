@@ -58,6 +58,8 @@ class BassPaint(val colors: List<Color>, val angle: Double) {
 class BassValues(
     val background: BassPaint,
     val hover: BassPaint,
+    /** Set if hovering turns this surface into another one. */
+    val hoverSurface: String? = null,
     val fg: Map<String, Color>,
     val border: Map<String, Color>,
     val actions: Map<String, String>,
@@ -442,6 +444,14 @@ object BassSurfaces {
     val actionCelebrate = BassSurfaceName("action-celebrate")
 }
 
+/** Background and default text colour of a surface, for components that draw it themselves. Put their content into [BassOn]. */
+val BassSurfaceName.container: Color @Composable @ReadOnlyComposable get() = Bass.values(resolve(this)).background.colors[0]
+val BassSurfaceName.content: Color @Composable @ReadOnlyComposable get() = Bass.values(resolve(this)).fg.getValue("strong")
+
+@Composable
+@ReadOnlyComposable
+private fun resolve(surface: BassSurfaceName): String = Bass.current.actions[surface.name] ?: surface.name
+
 /** How far an element is lifted. The surface it sits on decides what its shadow looks like. */
 @JvmInline
 value class BassShadowName(val name: String)
@@ -451,6 +461,16 @@ object BassShadows {
     val raised = BassShadowName("raised")
     val floating = BassShadowName("floating")
 }
+
+@Composable
+private fun Inside(name: String?, content: @Composable () -> Unit) = CompositionLocalProvider(
+    LocalBassSurface provides name,
+    LocalContentColor provides Bass.values(name).fg.getValue("strong"),
+) { content() }
+
+/** Tells the content which surface it is on, without drawing one. For components that draw their background themselves, such as Material's Card. */
+@Composable
+fun BassOn(surface: BassSurfaceName?, content: @Composable () -> Unit) = Inside(if (surface == null) LocalBassSurface.current else resolve(surface), content)
 
 /**
  * Opens a surface: fills the background and makes every BASS colour inside resolve against it.
@@ -479,16 +499,16 @@ fun BassSurface(
     val hovered by source.collectIsHoveredAsState()
     val pressed by source.collectIsPressedAsState()
 
+    val active = hoverable && enabled && (hovered || pressed)
+    val inner = if (active) values.hoverSurface ?: name else name
+
     var box = modifier
     if (shadow != null) Bass.values(outer).shadows[shadow.name]?.asReversed()?.forEach { box = box.dropShadow(shape, it) }
     if (onClick != null) box = box.clip(shape)
-    if (hoverable && enabled && (hovered || pressed)) box = box.background(values.hover.brush, shape)
+    if (active) box = box.background(values.hover.brush, shape)
     else if (surface != null) box = box.background(values.background.brush, shape)
     if (onClick != null) box = box.clickable(source, LocalIndication.current, enabled = enabled, role = role, onClick = onClick)
     else if (hoverable && enabled) box = box.hoverable(source)
 
-    CompositionLocalProvider(
-        LocalBassSurface provides name,
-        LocalContentColor provides values.fg.getValue("strong"),
-    ) { Box(if (border == null) box else box.border(borderWidth, border(), shape), contentAlignment, content = content) }
+    Inside(inner) { Box(if (border == null) box else box.border(borderWidth, border(), shape), contentAlignment, content = content) }
 }

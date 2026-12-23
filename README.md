@@ -125,8 +125,9 @@ Working in a team? `npm i -D bass-tokens` adds the [npm package](https://www.npm
 |---|---|
 | CSS | included |
 | Tailwind CSS v4 | included |
+| shadcn/ui | [included, components stay as they are](docs/getting-started.md#in-a-shadcnui-project) |
 | SwiftUI | included |
-| Jetpack Compose | included |
+| Jetpack Compose | [included, Material 3 components follow along](docs/getting-started.md#in-an-android-project-with-material-3) |
 | Figma, Penpot (both directions) | [new, tried in both](docs/design-tools.md) |
 | Flutter, React Native and others | [open for contributions](CONTRIBUTING.md) |
 
@@ -143,7 +144,7 @@ An adapter is possible wherever a value can be passed down the UI tree. **Built 
 
 ## Limitations
 
-- **It is early.** This is version 0.2. See the [changelog](CHANGELOG.md).
+- **It is early.** This is version 0.3. See the [changelog](CHANGELOG.md).
 - **More decisions up front.** A theme answers every role for every surface. Few surfaces keep it small, and similar ones can build on each other. For a small app with a single look, BASS is probably too much.
 - **It follows the structure, not the picture.** If an element visually overlaps another surface without being inside it, give it its own surface. The same goes for dialogs, sheets and popovers.
 - **Photos and videos** have no single background colour. Put text on a surface there.

@@ -8,11 +8,11 @@ import { css } from '../skills/bass/scripts/adapters/css.mjs'
 const root = path.resolve(import.meta.dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8')
 
 test('the playground uses the current output of its theme (npm run playground)', () => {
-  assert.equal(read('docs/bass.css'), css(loadTheme(path.join(root, 'docs/bass.theme.json')))['bass.css'])
+  assert.equal(read('docs/bass.css'), css(loadTheme(path.join(root, 'docs/bass.theme.json')), { full: true })['bass.css'])
 })
 
 test('links and images in the documentation exist', () => {
-  for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'docs/concept.md', 'docs/getting-started.md', 'docs/design-tools.md', 'demo/README.md']) {
+  for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'docs/concept.md', 'docs/getting-started.md', 'docs/design-tools.md', 'demo/README.md', ...fs.readdirSync(path.join(root, 'skills/bass')).filter(f => f.endsWith('.md')).map(f => `skills/bass/${f}`)]) {
     for (const [, a, b] of read(file).matchAll(/\]\(([^)]+)\)|(?:src|href)="([^"]+)"/g)) {
       const link = (a ?? b).replace(/#.*/, '')
       if (link && !/^https?:/.test(link)) assert.ok(fs.existsSync(path.join(root, path.dirname(file), link)), `${file}: ${link}`)

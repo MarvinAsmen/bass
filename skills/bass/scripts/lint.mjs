@@ -1,5 +1,6 @@
 // Looks for colours outside the theme. A heuristic: it reads literal text, not the result of running the code.
-import { ThemeError, actionTarget } from './theme.mjs'
+import { ThemeError, actionTarget, surfaceIn, valueOf } from './theme.mjs'
+import { worstContrast } from './color.mjs'
 
 const TAG = /<(\/?)([A-Za-z][\w.-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{])*?)(\/?)>/g
 const VOID = new Set(['input', 'img', 'br', 'hr', 'meta', 'link', 'source', 'area', 'col', 'embed', 'wbr'])
@@ -32,17 +33,19 @@ export function lint(source, theme, type = 'html') {
   if (MARKUP.has(type)) lintMarkup(source, theme, add, type)
   else {
     const text = blank(blank(source, /\/\*[\s\S]*?\*\//g), type === 'css' ? /$^/g : /(?<!:)\/\/.*$/gm)
-    const pattern = NATIVE[type] ?? RAW_STYLE
-    text.split('\n').forEach((l, i) => { const m = l.match(pattern); if (m) add(i + 1, `"${m[0].trim()}" is a colour outside the theme`)
+    const pattern = NATIVE[type] ?? RAW_STYLE, material = type === 'kt' && viaMaterial(theme), native = type === 'swift' && theme.outputs.some(o => o.target === 'swiftui' && o.native)
+    text.split('\n').forEach((l, i) => { const m = (material ? l.replace(/\bMaterialTheme\.colorScheme\b/g, '') : native ? l.replace(/(?:\bColor)?\.primary\b/g, '') : l).match(pattern); if (m) add(i + 1, `"${m[0].trim()}" is a colour outside the theme`)
       if (theme.shadows.length && NATIVE[type] && /\.shadow\((?!s\b)/.test(l)) add(i + 1, 'a shadow outside the theme') })
   }
   return [...found.values()].sort((a, b) => a.line - b.line)
 }
 
+/** With "material" in the Compose output, Material's colour scheme belongs to the surface it is read on. */
+const viaMaterial = theme => theme.outputs.some(o => o.target === 'compose' && o.material)
 const COMMENT = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g
 const lineIn = text => i => text.slice(0, i).split('\n').length
-/** A class without variants such as "hover:", without "!" and without the opacity of a role. */
-const bare = c => c.replace(/^((?:\*{1,2}|[\w@-]+|[\w-]*\[[^\]]*\])(?:\/[\w-]+)?:)+/, '').replace(/^!|!$/g, '').replace(/^((?:fg|border|divide|ring|outline)-[\w-]+)\/\d+$/, '$1')
+/** A class without variants such as "hover:", without "!" and without an opacity step such as "/50". A background below 50 % is not a surface. */
+const bare = c => c.replace(/^((?:\*{1,2}|[\w@-]+|[\w-]*\[[^\]]*\])(?:\/[\w-]+)?:)+/, '').replace(/^!|!$/g, '').replace(/^((?:bg(?=-[\w-]+\/[5-9]\d$)|text|fill|stroke|fg|border|divide|ring|outline)-[\w-]+)\/\d+$/, '$1')
 
 /** All tags with their classes, their surface and the nearest surface around them in this file. "\0" stands for something that is only known at runtime. */
 function* elements(text, surfaces) {
@@ -56,16 +59,16 @@ function* elements(text, surfaces) {
     const classes = literal.split(/\s+/).filter(Boolean)
     // Strings inside `${...}`, e.g. `p-2 ${on ? "bg-a" : "bg-b"}`: each of them is possible.
     const optional = [...(value?.[3] ?? '').matchAll(/\$\{((?:[^{}]|\{[^{}]*\})*)\}/g)].flatMap(x => [...x[1].matchAll(/"([^"]*)"|'([^']*)'/g)]).flatMap(x => (x[1] ?? x[2]).split(/\s+/)).filter(Boolean)
-    const isSurface = c => c.startsWith('bg-') && surfaces.has(c.slice(3))
+    const whole = c => c.replace(/^(bg-[\w-]+)\/[5-9]\d$/, '$1'), isSurface = c => c.startsWith('bg-') && surfaces.has(whole(c).slice(3))
     const dynamic = classes.some(c => c.startsWith('bg-\0') || (c.startsWith('bg-') && c.includes('\0'))) || (value?.[3] !== undefined && !classes.length) || optional.map(bare).some(isSurface)
-    const surface = classes.find(isSurface)?.slice(3) ?? (dynamic ? '\0' : undefined)
+    const found = classes.find(isSurface), surface = found ? whole(found).slice(3) : dynamic ? '\0' : undefined
     // Every surface the element can have, e.g. "bg-a hover:bg-b". Empty: only known at runtime.
     const every = [...classes, ...optional], own = [...new Set(every.map(bare).filter(isSurface).map(c => c.slice(3)))]
     const around = stack.findLast(e => e.surface)
     // A component in between, such as <Card>, may bring its own surface.
     const component = /^[A-Z]|[.-]/.test(tag) && !self && text.includes(`</${tag}`)
     const hidden = stack.slice(around ? stack.indexOf(around) + 1 : 0).some(e => e.component)
-    const element = { id: id++, attrs, line: lineAt(m.index), classes, every, surface, own, outer: around?.surface, around, hidden, component: component && !surface, value: value && [m.index + m[0].indexOf(value[0]), value[0].length] }
+    const element = { id: id++, tag, self: !!self, attrs, line: lineAt(m.index), classes, every, surface, own, outer: around?.surface, around, hidden, component: component && !surface, value: value && [m.index + m[0].indexOf(value[0]), value[0].length] }
     yield element
     if (!self && !VOID.has(tag.toLowerCase())) stack.push({ tag, ...element })
   }
@@ -114,23 +117,33 @@ const camel = name => name.replace(/-+(\w)/g, (_, c) => c.toUpperCase())
  * - together: pairs that meet, such as "card/fg-muted"
  * - surfaces: everything that appears
  * - loose: { slot: places } for text, borders and actions whose surface is not in the same file. They can lie on any surface.
+ * - faint: text with a step such as "/40", as { name, role, step, at, surfaces }. No surfaces: not known.
+ * - lost: components such as <Button> that have the surface they sit on, as { tag, surface, at }
  */
 export function usage(files, theme) {
-  const together = new Set(), surfaces = new Set(), loose = new Map()
+  const together = new Set(), surfaces = new Set(), loose = new Map(), faint = [], lost = []
   const names = new Set([...theme.surfaces, ...theme.actions.map(a => `action-${a}`)])
   const known = new Set([...theme.roles.fg.map(r => `fg-${r}`), ...theme.roles.border.map(r => `border-${r}`), ...theme.shadows.map(k => `shadow-${k}`), ...theme.actions.map(a => `action-${a}`)])
   const isSurface = c => c.startsWith('bg-') && names.has(c.slice(3))
   const open = name => { surfaces.add(name); together.add(`${name}/fg-${theme.defaultText}`) }
-  const slotOf = c => { const b = bare(c).replace(/^(?:divide|ring|outline)-/, 'border-').replace(/^bg-action-/, 'action-'); return known.has(b) ? b : null }
+  // shadcn/ui has its own names for the roles.
+  const shadcn = theme.outputs.some(o => o.target === 'shadcn'), translate = c => !shadcn ? c
+    : c.replace(/^(?:text|fill|stroke)-(?:[a-z-]+-)?foreground$/, m => m.endsWith('-muted-foreground') && known.has('fg-muted') ? 'fg-muted' : 'fg-foreground').replace(/^(?:text|fill|stroke)-/, 'fg-').replace(/^(border|ring)-sidebar-/, '$1-')
+  const slotOf = c => { const b = translate(bare(c)).replace(/^(?:divide|ring|outline)-/, 'border-').replace(/^bg-action-/, 'action-'); return known.has(b) ? b : null }
   /** Real surfaces behind names that may be actions. An action depends on what is around it. */
   const real = (own, outers) => [...new Set(own.flatMap(name => !name.startsWith('action-') ? [name]
     : (outers.length ? outers : theme.surfaces).flatMap(o => theme.modeNames.map(m => actionTarget(theme, m, o, name.slice(7))))))]
+  const components = new Map(files.filter(f => MARKUP.has(f.type)).flatMap(f => variantsOf(f.source, theme.surfaces)))
   for (const { name: file, source, type } of files) {
     if (/Generated by BASS/.test(source.slice(0, 200))) continue
     const free = (slot, line) => { const at = line ? `${file}:${line}` : file; if (!loose.get(slot)?.includes(at)) loose.set(slot, [...loose.get(slot) ?? [], at]) }
     if (NATIVE[type]) {
       const has = (kind, name) => new RegExp(type === 'swift' ? String.raw`\b${camel(`${kind}-${name}`)}\b` : String.raw`\bBass${kind === 'fg' ? 'Fg' : 'Border'}\.${camel(name)}\b`).test(source)
       for (const kind of ['fg', 'border']) for (const r of theme.roles[kind]) if (has(kind, r)) free(`${kind}-${r}`)
+      if (type === 'kt' && viaMaterial(theme)) for (const [, slot] of source.matchAll(/\bcolorScheme\.(\w+)/g)) {
+        const role = { onSurface: `fg-${theme.defaultText}`, onBackground: `fg-${theme.defaultText}`, onSurfaceVariant: 'fg-muted', outline: 'border-outline', outlineVariant: 'border-outline-variant' }[slot] ?? `fg-${slot}`
+        if (known.has(role)) free(role)
+      }
       const word = name => new RegExp(String.raw`\.${camel(name)}\b`).test(source)
       for (const n of theme.surfaces) if (word(n)) open(n)
       for (const k of theme.shadows) if (word(k)) free(`shadow-${k}`)
@@ -155,9 +168,17 @@ export function usage(files, theme) {
       }
       return inner
     }
+    const fade = (e, outers) => {
+      if (e.self || /aria-hidden/.test(e.attrs) || /^(svg|path|i)$/.test(e.tag)) return          // icons and decoration may be faint
+      for (const c of e.classes) { const m = c.match(/^((?:text|fg)-[\w-]+)\/(\d+)$/), slot = m && slotOf(m[1]); if (slot?.startsWith('fg-')) faint.push({ name: c, role: slot.slice(3), step: +m[2], at: `${file}:${e.line}`, surfaces: e.own.length ? real(e.own, outers) : e.hidden || e.around?.vague ? [] : outers }) }
+    }
     const inside = new Map(), read = []          // element -> the surfaces its content can lie on
     for (const e of elements(text, names)) {
       const outers = inside.get(e.around?.id) ?? []
+      const looks = components.get(e.tag), chosen = e.attrs.match(/\bvariant=["'{]+([\w-]+)/)?.[1], open = /\bvariant=\{(?!["'])/.test(e.attrs)
+      const has = looks && !open && !e.own.length && looks.get(chosen ?? looks.default)
+      if (has && !e.hidden && outers.length === 1 && has === outers[0]) lost.push({ tag: e.tag, surface: has, at: `${file}:${e.line}` })
+      fade(e, outers)
       const inner = look(e.every, e.own, outers, e.hidden || e.around?.vague, e.line)
       // Something like `bg-${x}` can be more than what is written there.
       e.vague = e.surface === '\0' && !e.own.length
@@ -171,13 +192,39 @@ export function usage(files, theme) {
       look(classes, classes.map(bare).filter(isSurface).map(c => c.slice(3)), [], true, lineAt(m.index))
     }
   }
-  return { together, surfaces, loose }
+  return { together, surfaces, loose, faint, lost }
 }
 
-/** Sorts warnings: "found" in the code, "maybe" (depends on where a component is placed) or "unused" (the code does not contain it). */
+/** Components made with cva(), as shadcn/ui writes them: [name, Map of variant -> surface]. Variants with an edge are left out, their shape is always visible. A tiny shadow is no edge. */
+function variantsOf(source, surfaces) {
+  const text = blank(source, COMMENT), block = text.match(/\bcva\([\s\S]*?\bvariant:\s*\{([\s\S]*?)\}/)?.[1]
+  if (!block) return []
+  const looks = new Map()
+  for (const m of block.matchAll(/([\w-]+)["']?\s*:\s*(["'`])([\s\S]*?)\2/g)) {
+    const classes = m[3].split(/\s+/), surface = classes.find(c => c.startsWith('bg-') && surfaces.includes(c.slice(3)))
+    if (surface && !classes.some(c => /^(border|ring|shadow|outline)(-|$)/.test(c) && !/^shadow-(2?xs|sm)$/.test(c))) looks.set(m[1], surface.slice(3))
+  }
+  looks.default = text.match(/defaultVariants:\s*\{[^}]*\bvariant:\s*["'`]([\w-]+)/)?.[1] ?? 'default'
+  return [...text.matchAll(/(?:function|const)\s+([A-Z]\w*)[\s\S]*?(?=\n(?:export\s+)?(?:function|const)\s|$)/g)].filter(m => /Variants\(/.test(m[0])).map(m => [m[1], looks])
+}
+
+/** What only the code shows: text made too faint with a step, and components that vanish on their own surface. */
+export function inCode(theme, used) {
+  const out = new Map(), put = (message, at) => out.set(message, [...out.get(message) ?? [], at])
+  for (const { name, role, step, at, surfaces } of used.faint) {
+    const low = [], min = theme.minimums[`fg-${role}`] ?? 4.5, on = surfaces.length ? surfaces : [...used.surfaces]
+    for (const n of on) { const each = theme.modeNames.map(m => { const s = surfaceIn(theme, m, n), c = valueOf(theme, s, 'fg', role).color; return worstContrast({ ...c, a: c.a * step / 100 }, s.bg.colors) }), worst = Math.min(...each); if (worst < min) low.push([n, worst]) }
+    // Without a known surface it is only certain if it fails everywhere.
+    if (low.length && (surfaces.length || low.length === on.length)) put(`"${name}" is hard to read on ${surfaces.length ? low.map(([n, r]) => `${n} (${r.toFixed(1)}:1)`).join(', ') : `every surface (at best ${Math.max(...low.map(x => x[1])).toFixed(1)}:1)`}, recommended ${min}:1`, at)
+  }
+  for (const { tag, surface, at } of used.lost) put(`<${tag}> is a "${surface}" surface on "${surface}", so its shape is invisible. ${theme.actions.length ? `Use an action (bg-action-${theme.actions[0]}) or another variant` : 'Use another variant, or add an action to the theme'}`, at)
+  return [...out].map(([message, at]) => ({ message, at }))
+}
+
+/** Sorts warnings: "found" in the code, "maybe" (depends on where a component is placed), "elsewhere" (its surface is not in these files) or "unused" (the code does not contain it). */
 export function relevance(warning, used) {
   const [, surface, slot] = warning.where.split('/')
   if (warning.type === 'distinct') return 'found'
   if (!slot) return used.surfaces.has(surface) ? 'found' : 'unused'
-  return used.together.has(`${surface}/${slot}`) ? 'found' : used.surfaces.has(surface) && used.loose.has(slot) ? 'maybe' : 'unused'
+  return used.together.has(`${surface}/${slot}`) ? 'found' : !used.loose.has(slot) ? 'unused' : used.surfaces.has(surface) ? 'maybe' : 'elsewhere'
 }

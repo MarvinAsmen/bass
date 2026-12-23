@@ -17,3 +17,9 @@ test('the Claude Code marketplace points to the skill', () => {
   const { plugins } = JSON.parse(fs.readFileSync(`${root}/.claude-plugin/marketplace.json`, 'utf8'))
   for (const p of plugins) assert.ok(fs.existsSync(`${root}/${p.source}/SKILL.md`), p.source)
 })
+
+test('"bass show" lists the colours of a surface with their contrast', () => {
+  const show = (...names) => execFileSync('node', [`${root}/skills/bass/scripts/bass.mjs`, 'show', `${root}/docs/bass.theme.json`, ...names], { encoding: 'utf8' })
+  assert.match(show(), /^light \(default\)\n  base-primary  #ffffff.*\n    fg      strong #2c2c2c 14\.0/); assert.match(show(), /More modes: .*dark/)
+  assert.match(show('dark', 'base-primary'), /^dark\n  base-primary .*(\n    .*){3}\nMore/); assert.throws(() => show('nope'))
+})

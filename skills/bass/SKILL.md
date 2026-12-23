@@ -11,12 +11,22 @@ Every background is a **surface**. Text, icon and border colours are **roles** t
 
 When you talk to the user about BASS, start the message with 🎸, for example "🎸 The theme has 2 warnings." Use it in the conversation only, never in code, theme files, documents or commits.
 
+**Read only what the task needs.** `bass show <theme>` prints every surface with its colours and contrast values (`bass show <theme> dark` for another mode), so there is no need to read generated files (`bass.*`, `Bass.*`) or scripts, or to calculate contrast yourself.
+
+| Task | Read |
+|---|---|
+| Build or change UI on the web | this page; with shadcn/ui (`components.json`, or `text-muted-foreground` in the code) only [SHADCN.md](SHADCN.md) |
+| Build or change UI in SwiftUI or Compose | your platform in [PLATFORMS.md](PLATFORMS.md) |
+| Change colours, add a theme or a role | "Change the theme" below |
+| Set up BASS, Figma or Penpot, another platform | [SETUP.md](SETUP.md) |
+| Gradients, shadows, opacity, colour-blind modes | the section in [SPEC.md](SPEC.md) |
+
 ## Build UI
 
-1. Read the project's theme file for the available surfaces, roles and actions. Names differ between projects.
+1. `bass show <theme>` lists the surfaces, roles and actions. Names differ between projects.
 2. Give each container a surface (`bg-<surface>`) and each text a role (`fg-<role>`). Text without a role gets the surface's default.
 3. Use `bg-action-<name>` for buttons. It picks a surface that stands out from what is around it.
-4. Run `bass lint <theme> <changed files>` (web, Swift and Kotlin) and fix the findings. In CI add `--strict`, otherwise it exits with 0.
+4. Run `bass lint <theme> <changed files>` (web, Swift and Kotlin) and fix the findings.
 
 ```html
 <section class="bg-contrast-primary">
@@ -26,33 +36,20 @@ When you talk to the user about BASS, start the message with 🎸, for example "
 </section>
 ```
 
-SwiftUI and Compose use the same names in camel case. **Read [PLATFORMS.md](PLATFORMS.md) before writing native code**: it lists buttons, rows, borders, mode switching and gradients for each platform.
-
 Rules:
 - When a component moves, leave its roles alone. Do check containers with a plain `bg-<surface>`: on the same surface they need a border, or `bg-action-*`.
 - An element that overlaps another surface, and anything rendered elsewhere such as a dialog, sheet, popover or toast, needs its own surface.
 - `ring-outer` draws a ring in the surrounding colour, e.g. for a status dot on an avatar. `hoverable` also works on rows without a surface.
-- Shadows come from the theme too: `shadow-<name>`. The surface behind the element decides what they look like.
-- In Tailwind, `divide-*`, `ring-*` and `outline-*` take the border roles: `divide-y divide-<role>`.
+- Shadows come from the theme too: `shadow-<name>`. In Tailwind, `divide-*`, `ring-*` and `outline-*` take the border roles.
 - Never write raw colours or framework palette classes. If something is missing, propose an addition to the theme. For photos and similar, mark the element with `data-raw="reason"`.
 
-## Set up a project
+## Change the theme
 
-1. `bass init` writes a starter theme. [SPEC.md](SPEC.md) explains the format, including gradients and further modes such as a colour-blind one. Ask the designer or user for their colours, or take them from the existing code. Name surfaces by their job, for example `base-primary`, `base-secondary`, `contrast-primary`, `accent-primary` and `signal-error`, never by a colour. A look such as dark or a customer's brand is a mode, not a surface. Keep names the project already uses. If surfaces are almost the same, let one build on the other: `"card": { "$extends": "page", "bg": "…" }`.
-2. `bass check <theme>` lists gaps and colours that are hard to read. In an existing project, `bass check <theme> <source folder>` shows what matters for that code. Follow up the part "Depends on where you place these": look up on which of the listed surfaces the component really appears. Report the findings. **Never change a colour the user chose, and do not use `--fill` unless they agree.**
-3. `bass build <theme> --target css|tailwind|swiftui|compose --out <folder>` (for compose add `--package <name>`). With several platforms, list them under `outputs` in the theme and run `bass build <theme>`. Never edit generated files.
-4. Tailwind v4: import `bass.tailwind.css` after `tailwindcss`. If the project uses tailwind-merge, add `extendTailwindMerge(bassMerge)` from `bass.merge.js`.
-5. Put a surface on the outermost element and switch modes as shown in [PLATFORMS.md](PLATFORMS.md). For native apps also set the start window colour described there.
+Edit the theme file, then run `bass build <theme>`. Never edit generated files.
 
-## Figma and Penpot
-
-- Out: `bass build <theme> --target figma|penpot --out <folder>`. Tell the user how to import it. For Figma, create a collection called exactly `BASS theme`, drag in the files from `1 BASS theme`, then do the same for `BASS surface`. Dragging only works for an empty collection; later, use *Import mode* on each mode. A plan with fewer modes drops the rest silently. In Penpot, importing replaces the tokens in the file, so say that first.
-- Back: `bass import <theme> <exported JSON or ZIP>` lists what changed. Show it to the user and add `--write` only when they agree. Then run `bass build`.
-- Report the notes it prints: new surfaces, new roles and fixed colours are never taken over automatically. Shadows are not transferred.
-
-## Another platform
-
-1. Write `scripts/adapters/<platform>.mjs`, using `swiftui.mjs` as the model, and register it in `scripts/bass.mjs`.
-2. Pass the surface name down the UI tree and look colours up when drawing.
-3. Use `valueOf`, `surfaceIn` and `actionTarget` from `scripts/theme.mjs`, so that gaps behave the same everywhere.
-4. Render every case in `conformance.json` and compare the colours. The adapter is finished when all pass.
+- **New theme** (a look, a brand, a customer): add a mode. It cannot change the other modes, so there is no need to compare them. Usually the palette is enough, all surfaces follow:
+  `"harbor": { "$extends": "light", "$palette": { "primary": "#0b6e8a" }, "card": { "fg": { "muted": "#4a6572" } } }`
+  Write only what differs. Values for a single surface go under its name, as for `card` here.
+- **New role**: add it to `fg` (or `border`) of the first surface and of every surface that does not get it through `$extends`. On filled surfaces, give it a value that is readable there.
+- **New surface**: `"note": { "$extends": "card", "bg": "…" }`, named by its job, never by its colour.
+- Check with `bass show <theme> <mode>` and, for what matters in the code, `bass check <theme> <source folder>`. It also reports text made too faint, such as `/40`, and buttons that vanish on their own surface. Pass the whole source folder, it names what it could not judge. Report problems. **Never change a colour the user chose, and do not use `--fill` unless they agree.**

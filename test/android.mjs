@@ -7,6 +7,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { normalize } from '../skills/bass/scripts/theme.mjs'
 import { compose, androidResources } from '../skills/bass/scripts/adapters/compose.mjs'
+import { fromMaterial } from '../skills/bass/scripts/material.mjs'
 import { conformance, temp, near } from './helpers.mjs'
 
 const sdk = process.env.ANDROID_HOME ?? path.join(os.homedir(), 'Library/Android/sdk'), adb = path.join(sdk, 'platform-tools/adb')
@@ -22,6 +23,10 @@ fs.cpSync(new URL('android', import.meta.url), dir, { recursive: true }); fs.mkd
 // The default theme is compiled too, as a check for a realistic size.
 const starter = JSON.parse(fs.readFileSync(new URL('../skills/bass/themes/default.json', import.meta.url), 'utf8'))
 fs.writeFileSync(path.join(code, 'Starter.kt'), compose(normalize(starter), { package: 'bass.starter' })['Bass.kt'])
+// With Material: once a theme with its own names, once one taken from a Material project.
+fs.writeFileSync(path.join(code, 'Material.kt'), compose(normalize(starter), { package: 'bass.material', material: true })['Bass.kt'])
+const project = path.join(temp(), 'theme'); fs.mkdirSync(project); fs.writeFileSync(path.join(project, 'Theme.kt'), 'package app\nval Light = lightColorScheme(primary = Color(0xFF8B418F))\nval Dark = darkColorScheme(primary = Color(0xFFFFA9FE))')
+fs.writeFileSync(path.join(code, 'Taken.kt'), compose(normalize(fromMaterial(project, path.join(project, 'bass.theme.json')).theme), { package: 'bass.taken', material: true })['Bass.kt'])
 const theme = structuredClone(conformance.theme)
 fs.writeFileSync(path.join(code, 'Bass.kt'), compose(normalize(theme))['Bass.kt'])
 

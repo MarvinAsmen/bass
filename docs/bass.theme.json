@@ -1,4 +1,5 @@
 {
+  "outputs": [{ "target": "css", "out": ".", "full": true }],
   "name": "Playground",
   "defaultText": "strong",
   "palette": {

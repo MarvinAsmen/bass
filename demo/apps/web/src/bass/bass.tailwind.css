@@ -23,43 +23,18 @@
   --bass-page--shadow-raised: 0px 2px 8px 0px #17211c14;
   --bass-page--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-card--bg: #ffffff;
-  --bass-card--image: none;
   --bass-card--hover: #f3f7f4;
-  --bass-card--hover-image: none;
-  --bass-card--fg-strong: #0c1310;
-  --bass-card--fg-muted: #465750;
-  --bass-card--fg-brand: #14613b;
-  --bass-card--fg-success: #14613b;
-  --bass-card--fg-warning: #6b4500;
-  --bass-card--fg-error: #a02616;
-  --bass-card--fg-info: #1d5a7d;
-  --bass-card--fg-disabled: #8b9c92;
-  --bass-card--border-strong: #64766c;
   --bass-card--border-subtle: #d3ddd6;
-  --bass-card--border-error: #c4321f;
-  --bass-card--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-card--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-inset--bg: #e6ede8;
-  --bass-inset--image: none;
   --bass-inset--hover: #d3ddd6;
-  --bass-inset--hover-image: none;
-  --bass-inset--fg-strong: #0c1310;
   --bass-inset--fg-muted: #33423b;
   --bass-inset--fg-brand: #14613b;
   --bass-inset--fg-success: #14613b;
-  --bass-inset--fg-warning: #6b4500;
-  --bass-inset--fg-error: #a02616;
-  --bass-inset--fg-info: #1d5a7d;
   --bass-inset--fg-disabled: #64766c;
   --bass-inset--border-strong: #64766c;
   --bass-inset--border-subtle: #b7c5bc;
-  --bass-inset--border-error: #c4321f;
-  --bass-inset--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-inset--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-inverse--bg: #17211c;
-  --bass-inverse--image: none;
   --bass-inverse--hover: #22302a;
-  --bass-inverse--hover-image: none;
   --bass-inverse--fg-strong: #ffffff;
   --bass-inverse--fg-muted: #b7c5bc;
   --bass-inverse--fg-brand: #7ad6a0;
@@ -71,30 +46,14 @@
   --bass-inverse--border-strong: #8b9c92;
   --bass-inverse--border-subtle: #33423b;
   --bass-inverse--border-error: #f4978a;
-  --bass-inverse--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-inverse--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-inverse-inset--bg: #22302a;
-  --bass-inverse-inset--image: none;
   --bass-inverse-inset--hover: #33423b;
-  --bass-inverse-inset--hover-image: none;
-  --bass-inverse-inset--fg-strong: #ffffff;
   --bass-inverse-inset--fg-muted: #d3ddd6;
   --bass-inverse-inset--fg-brand: #a5dfbd;
   --bass-inverse-inset--fg-success: #a5dfbd;
-  --bass-inverse-inset--fg-warning: #f6d58c;
-  --bass-inverse-inset--fg-error: #f7b3aa;
-  --bass-inverse-inset--fg-info: #a9d3ea;
-  --bass-inverse-inset--fg-disabled: #8b9c92;
-  --bass-inverse-inset--border-strong: #8b9c92;
   --bass-inverse-inset--border-subtle: #465750;
-  --bass-inverse-inset--border-error: #f4978a;
-  --bass-inverse-inset--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-inverse-inset--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-brand--bg: #1c7a4c;
-  --bass-brand--image: none;
   --bass-brand--hover: #14613b;
-  --bass-brand--hover-image: none;
-  --bass-brand--fg-strong: #ffffff;
   --bass-brand--fg-muted: #ffffff;
   --bass-brand--fg-brand: #ffffff;
   --bass-brand--fg-success: #ffffff;
@@ -105,25 +64,10 @@
   --bass-brand--border-strong: #ffffff;
   --bass-brand--border-subtle: #a5dfbd;
   --bass-brand--border-error: #ffffff;
-  --bass-brand--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-brand--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-brand-soft--bg: #e0f4e8;
-  --bass-brand-soft--image: none;
   --bass-brand-soft--hover: #ffffff;
-  --bass-brand-soft--hover-image: none;
-  --bass-brand-soft--fg-strong: #0c1310;
-  --bass-brand-soft--fg-muted: #33423b;
-  --bass-brand-soft--fg-brand: #14613b;
-  --bass-brand-soft--fg-success: #14613b;
-  --bass-brand-soft--fg-warning: #6b4500;
-  --bass-brand-soft--fg-error: #a02616;
-  --bass-brand-soft--fg-info: #1d5a7d;
-  --bass-brand-soft--fg-disabled: #64766c;
   --bass-brand-soft--border-strong: #1c7a4c;
   --bass-brand-soft--border-subtle: #a5dfbd;
-  --bass-brand-soft--border-error: #c4321f;
-  --bass-brand-soft--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-brand-soft--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-glow--bg: #c6eb62;
   --bass-glow--image: linear-gradient(90deg, #c6eb62, #58cd86, #2cb9ac);
   --bass-glow--stop-1: #c6eb62;
@@ -142,80 +86,18 @@
   --bass-glow--border-strong: #0c1310;
   --bass-glow--border-subtle: #33423b;
   --bass-glow--border-error: #0c1310;
-  --bass-glow--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-glow--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-success-soft--bg: #e0f4e8;
-  --bass-success-soft--image: none;
-  --bass-success-soft--hover: #ffffff;
-  --bass-success-soft--hover-image: none;
-  --bass-success-soft--fg-strong: #0c1310;
-  --bass-success-soft--fg-muted: #33423b;
-  --bass-success-soft--fg-brand: #14613b;
-  --bass-success-soft--fg-success: #14613b;
-  --bass-success-soft--fg-warning: #6b4500;
-  --bass-success-soft--fg-error: #a02616;
-  --bass-success-soft--fg-info: #1d5a7d;
-  --bass-success-soft--fg-disabled: #64766c;
-  --bass-success-soft--border-strong: #1c7a4c;
-  --bass-success-soft--border-subtle: #a5dfbd;
-  --bass-success-soft--border-error: #c4321f;
-  --bass-success-soft--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-success-soft--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-warning-soft--bg: #fdf0d3;
-  --bass-warning-soft--image: none;
-  --bass-warning-soft--hover: #ffffff;
-  --bass-warning-soft--hover-image: none;
-  --bass-warning-soft--fg-strong: #0c1310;
-  --bass-warning-soft--fg-muted: #33423b;
-  --bass-warning-soft--fg-brand: #14613b;
-  --bass-warning-soft--fg-success: #14613b;
-  --bass-warning-soft--fg-warning: #6b4500;
-  --bass-warning-soft--fg-error: #a02616;
-  --bass-warning-soft--fg-info: #1d5a7d;
-  --bass-warning-soft--fg-disabled: #64766c;
   --bass-warning-soft--border-strong: #6b4500;
   --bass-warning-soft--border-subtle: #f6d58c;
-  --bass-warning-soft--border-error: #c4321f;
-  --bass-warning-soft--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-warning-soft--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-error-soft--bg: #fde8e4;
-  --bass-error-soft--image: none;
-  --bass-error-soft--hover: #ffffff;
-  --bass-error-soft--hover-image: none;
-  --bass-error-soft--fg-strong: #0c1310;
-  --bass-error-soft--fg-muted: #33423b;
-  --bass-error-soft--fg-brand: #14613b;
-  --bass-error-soft--fg-success: #14613b;
-  --bass-error-soft--fg-warning: #6b4500;
-  --bass-error-soft--fg-error: #a02616;
-  --bass-error-soft--fg-info: #1d5a7d;
-  --bass-error-soft--fg-disabled: #64766c;
   --bass-error-soft--border-strong: #c4321f;
   --bass-error-soft--border-subtle: #f7b3aa;
-  --bass-error-soft--border-error: #c4321f;
-  --bass-error-soft--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-error-soft--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-info-soft--bg: #e2eff7;
-  --bass-info-soft--image: none;
-  --bass-info-soft--hover: #ffffff;
-  --bass-info-soft--hover-image: none;
-  --bass-info-soft--fg-strong: #0c1310;
-  --bass-info-soft--fg-muted: #33423b;
-  --bass-info-soft--fg-brand: #14613b;
-  --bass-info-soft--fg-success: #14613b;
-  --bass-info-soft--fg-warning: #6b4500;
-  --bass-info-soft--fg-error: #a02616;
-  --bass-info-soft--fg-info: #1d5a7d;
-  --bass-info-soft--fg-disabled: #64766c;
   --bass-info-soft--border-strong: #1d5a7d;
   --bass-info-soft--border-subtle: #a9d3ea;
-  --bass-info-soft--border-error: #c4321f;
-  --bass-info-soft--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-info-soft--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-error--bg: #c4321f;
-  --bass-error--image: none;
   --bass-error--hover: #a02616;
-  --bass-error--hover-image: none;
   --bass-error--fg-strong: #ffffff;
   --bass-error--fg-muted: #ffffff;
   --bass-error--fg-brand: #ffffff;
@@ -227,50 +109,34 @@
   --bass-error--border-strong: #ffffff;
   --bass-error--border-subtle: #f7b3aa;
   --bass-error--border-error: #ffffff;
-  --bass-error--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-error--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-scrim--bg: #08100cb8;
-  --bass-scrim--image: none;
-  --bass-scrim--hover: #08100cb8;
-  --bass-scrim--hover-image: none;
-  --bass-scrim--fg-strong: #ffffff;
-  --bass-scrim--fg-muted: #ffffff;
-  --bass-scrim--fg-brand: #ffffff;
-  --bass-scrim--fg-success: #ffffff;
-  --bass-scrim--fg-warning: #ffffff;
-  --bass-scrim--fg-error: #ffffff;
-  --bass-scrim--fg-info: #ffffff;
   --bass-scrim--fg-disabled: #b7c5bc;
-  --bass-scrim--border-strong: #ffffff;
   --bass-scrim--border-subtle: #b7c5bc;
-  --bass-scrim--border-error: #ffffff;
-  --bass-scrim--shadow-raised: 0px 2px 8px 0px #17211c14;
-  --bass-scrim--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
   --bass-glow--on-primary-bg: var(--bass-inverse--bg);
-  --bass-glow--on-primary-image: var(--bass-inverse--image);
   --bass-glow--on-primary-hover: var(--bass-inverse--hover);
-  --bass-glow--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-primary-image: var(--bass-page--image);
+  --bass-glow--on-primary-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-primary-fg: var(--bass-inverse--fg-strong);
   --bass-glow--on-danger-bg: var(--bass-inverse--bg);
-  --bass-glow--on-danger-image: var(--bass-inverse--image);
   --bass-glow--on-danger-hover: var(--bass-inverse--hover);
-  --bass-glow--on-danger-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-danger-image: var(--bass-page--image);
+  --bass-glow--on-danger-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-danger-fg: var(--bass-inverse--fg-strong);
   --bass-glow--on-celebrate-bg: var(--bass-inverse--bg);
-  --bass-glow--on-celebrate-image: var(--bass-inverse--image);
   --bass-glow--on-celebrate-hover: var(--bass-inverse--hover);
-  --bass-glow--on-celebrate-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-celebrate-image: var(--bass-page--image);
+  --bass-glow--on-celebrate-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-celebrate-fg: var(--bass-inverse--fg-strong);
   --bass-scrim--on-primary-bg: var(--bass-card--bg);
-  --bass-scrim--on-primary-image: var(--bass-card--image);
   --bass-scrim--on-primary-hover: var(--bass-card--hover);
-  --bass-scrim--on-primary-hover-image: var(--bass-card--hover-image);
-  --bass-scrim--on-primary-fg: var(--bass-card--fg-strong);
+  --bass-scrim--on-primary-image: var(--bass-page--image);
+  --bass-scrim--on-primary-hover-image: var(--bass-page--hover-image);
+  --bass-scrim--on-primary-fg: var(--bass-page--fg-strong);
   --bass-scrim--on-secondary-bg: var(--bass-card--bg);
-  --bass-scrim--on-secondary-image: var(--bass-card--image);
   --bass-scrim--on-secondary-hover: var(--bass-card--hover);
-  --bass-scrim--on-secondary-hover-image: var(--bass-card--hover-image);
-  --bass-scrim--on-secondary-fg: var(--bass-card--fg-strong);
+  --bass-scrim--on-secondary-image: var(--bass-page--image);
+  --bass-scrim--on-secondary-hover-image: var(--bass-page--hover-image);
+  --bass-scrim--on-secondary-fg: var(--bass-page--fg-strong);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -278,9 +144,7 @@
   color-scheme: dark;
   --bass-mode: dark;
   --bass-page--bg: #0c1310;
-  --bass-page--image: none;
   --bass-page--hover: #17211c;
-  --bass-page--hover-image: none;
   --bass-page--fg-strong: #ffffff;
   --bass-page--fg-muted: #b7c5bc;
   --bass-page--fg-brand: #7ad6a0;
@@ -295,43 +159,18 @@
   --bass-page--shadow-raised: 0px 2px 8px 0px #0c131080;
   --bass-page--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-card--bg: #17211c;
-  --bass-card--image: none;
   --bass-card--hover: #22302a;
-  --bass-card--hover-image: none;
-  --bass-card--fg-strong: #ffffff;
-  --bass-card--fg-muted: #b7c5bc;
-  --bass-card--fg-brand: #7ad6a0;
-  --bass-card--fg-success: #7ad6a0;
-  --bass-card--fg-warning: #f6d58c;
-  --bass-card--fg-error: #f7b3aa;
-  --bass-card--fg-info: #a9d3ea;
-  --bass-card--fg-disabled: #64766c;
-  --bass-card--border-strong: #64766c;
   --bass-card--border-subtle: #33423b;
-  --bass-card--border-error: #f4978a;
-  --bass-card--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-card--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-inset--bg: #22302a;
-  --bass-inset--image: none;
   --bass-inset--hover: #33423b;
-  --bass-inset--hover-image: none;
-  --bass-inset--fg-strong: #ffffff;
   --bass-inset--fg-muted: #d3ddd6;
   --bass-inset--fg-brand: #a5dfbd;
   --bass-inset--fg-success: #a5dfbd;
-  --bass-inset--fg-warning: #f6d58c;
-  --bass-inset--fg-error: #f7b3aa;
-  --bass-inset--fg-info: #a9d3ea;
   --bass-inset--fg-disabled: #8b9c92;
   --bass-inset--border-strong: #8b9c92;
   --bass-inset--border-subtle: #465750;
-  --bass-inset--border-error: #f4978a;
-  --bass-inset--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-inset--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-inverse--bg: #e6ede8;
-  --bass-inverse--image: none;
   --bass-inverse--hover: #ffffff;
-  --bass-inverse--hover-image: none;
   --bass-inverse--fg-strong: #0c1310;
   --bass-inverse--fg-muted: #33423b;
   --bass-inverse--fg-brand: #14613b;
@@ -343,30 +182,14 @@
   --bass-inverse--border-strong: #64766c;
   --bass-inverse--border-subtle: #b7c5bc;
   --bass-inverse--border-error: #c4321f;
-  --bass-inverse--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-inverse--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-inverse-inset--bg: #d3ddd6;
-  --bass-inverse-inset--image: none;
   --bass-inverse-inset--hover: #e6ede8;
-  --bass-inverse-inset--hover-image: none;
-  --bass-inverse-inset--fg-strong: #0c1310;
   --bass-inverse-inset--fg-muted: #33423b;
   --bass-inverse-inset--fg-brand: #14613b;
   --bass-inverse-inset--fg-success: #14613b;
-  --bass-inverse-inset--fg-warning: #6b4500;
-  --bass-inverse-inset--fg-error: #a02616;
-  --bass-inverse-inset--fg-info: #1d5a7d;
-  --bass-inverse-inset--fg-disabled: #64766c;
-  --bass-inverse-inset--border-strong: #64766c;
   --bass-inverse-inset--border-subtle: #b7c5bc;
-  --bass-inverse-inset--border-error: #c4321f;
-  --bass-inverse-inset--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-inverse-inset--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-brand--bg: #46c282;
-  --bass-brand--image: none;
   --bass-brand--hover: #7ad6a0;
-  --bass-brand--hover-image: none;
-  --bass-brand--fg-strong: #0c1310;
   --bass-brand--fg-muted: #0c1310;
   --bass-brand--fg-brand: #0c1310;
   --bass-brand--fg-success: #0c1310;
@@ -377,25 +200,10 @@
   --bass-brand--border-strong: #0c1310;
   --bass-brand--border-subtle: #1c7a4c;
   --bass-brand--border-error: #0c1310;
-  --bass-brand--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-brand--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-brand-soft--bg: #0b3020;
-  --bass-brand-soft--image: none;
   --bass-brand-soft--hover: #17211c;
-  --bass-brand-soft--hover-image: none;
-  --bass-brand-soft--fg-strong: #ffffff;
-  --bass-brand-soft--fg-muted: #d3ddd6;
-  --bass-brand-soft--fg-brand: #a5dfbd;
-  --bass-brand-soft--fg-success: #a5dfbd;
-  --bass-brand-soft--fg-warning: #f6d58c;
-  --bass-brand-soft--fg-error: #f7b3aa;
-  --bass-brand-soft--fg-info: #a9d3ea;
-  --bass-brand-soft--fg-disabled: #8b9c92;
   --bass-brand-soft--border-strong: #46c282;
   --bass-brand-soft--border-subtle: #14613b;
-  --bass-brand-soft--border-error: #f4978a;
-  --bass-brand-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-brand-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-glow--bg: #c6eb62;
   --bass-glow--image: linear-gradient(90deg, #c6eb62, #58cd86, #2cb9ac);
   --bass-glow--stop-1: #c6eb62;
@@ -414,134 +222,44 @@
   --bass-glow--border-strong: #0c1310;
   --bass-glow--border-subtle: #33423b;
   --bass-glow--border-error: #0c1310;
-  --bass-glow--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-glow--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-success-soft--bg: #0b3020;
-  --bass-success-soft--image: none;
-  --bass-success-soft--hover: #17211c;
-  --bass-success-soft--hover-image: none;
-  --bass-success-soft--fg-strong: #ffffff;
-  --bass-success-soft--fg-muted: #d3ddd6;
-  --bass-success-soft--fg-brand: #a5dfbd;
-  --bass-success-soft--fg-success: #a5dfbd;
-  --bass-success-soft--fg-warning: #f6d58c;
-  --bass-success-soft--fg-error: #f7b3aa;
-  --bass-success-soft--fg-info: #a9d3ea;
-  --bass-success-soft--fg-disabled: #8b9c92;
-  --bass-success-soft--border-strong: #46c282;
-  --bass-success-soft--border-subtle: #14613b;
-  --bass-success-soft--border-error: #f4978a;
-  --bass-success-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-success-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-warning-soft--bg: #38270b;
-  --bass-warning-soft--image: none;
-  --bass-warning-soft--hover: #17211c;
-  --bass-warning-soft--hover-image: none;
-  --bass-warning-soft--fg-strong: #ffffff;
-  --bass-warning-soft--fg-muted: #d3ddd6;
-  --bass-warning-soft--fg-brand: #a5dfbd;
-  --bass-warning-soft--fg-success: #a5dfbd;
-  --bass-warning-soft--fg-warning: #f6d58c;
-  --bass-warning-soft--fg-error: #f7b3aa;
-  --bass-warning-soft--fg-info: #a9d3ea;
-  --bass-warning-soft--fg-disabled: #8b9c92;
   --bass-warning-soft--border-strong: #f0b429;
   --bass-warning-soft--border-subtle: #855600;
-  --bass-warning-soft--border-error: #f4978a;
-  --bass-warning-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-warning-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-error-soft--bg: #42150e;
-  --bass-error-soft--image: none;
-  --bass-error-soft--hover: #17211c;
-  --bass-error-soft--hover-image: none;
-  --bass-error-soft--fg-strong: #ffffff;
-  --bass-error-soft--fg-muted: #d3ddd6;
-  --bass-error-soft--fg-brand: #a5dfbd;
-  --bass-error-soft--fg-success: #a5dfbd;
-  --bass-error-soft--fg-warning: #f6d58c;
-  --bass-error-soft--fg-error: #f7b3aa;
-  --bass-error-soft--fg-info: #a9d3ea;
-  --bass-error-soft--fg-disabled: #8b9c92;
   --bass-error-soft--border-strong: #f4978a;
   --bass-error-soft--border-subtle: #a02616;
-  --bass-error-soft--border-error: #f4978a;
-  --bass-error-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-error-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-info-soft--bg: #10293a;
-  --bass-info-soft--image: none;
-  --bass-info-soft--hover: #17211c;
-  --bass-info-soft--hover-image: none;
-  --bass-info-soft--fg-strong: #ffffff;
-  --bass-info-soft--fg-muted: #d3ddd6;
-  --bass-info-soft--fg-brand: #a5dfbd;
-  --bass-info-soft--fg-success: #a5dfbd;
-  --bass-info-soft--fg-warning: #f6d58c;
-  --bass-info-soft--fg-error: #f7b3aa;
-  --bass-info-soft--fg-info: #a9d3ea;
-  --bass-info-soft--fg-disabled: #8b9c92;
   --bass-info-soft--border-strong: #a9d3ea;
   --bass-info-soft--border-subtle: #1d5a7d;
-  --bass-info-soft--border-error: #f4978a;
-  --bass-info-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-info-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-error--bg: #c4321f;
-  --bass-error--image: none;
   --bass-error--hover: #a02616;
-  --bass-error--hover-image: none;
-  --bass-error--fg-strong: #ffffff;
-  --bass-error--fg-muted: #ffffff;
-  --bass-error--fg-brand: #ffffff;
-  --bass-error--fg-success: #ffffff;
-  --bass-error--fg-warning: #ffffff;
-  --bass-error--fg-error: #ffffff;
-  --bass-error--fg-info: #ffffff;
   --bass-error--fg-disabled: #f7b3aa;
-  --bass-error--border-strong: #ffffff;
   --bass-error--border-subtle: #f7b3aa;
-  --bass-error--border-error: #ffffff;
-  --bass-error--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-error--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
-  --bass-scrim--bg: #08100cb8;
-  --bass-scrim--image: none;
-  --bass-scrim--hover: #08100cb8;
-  --bass-scrim--hover-image: none;
-  --bass-scrim--fg-strong: #ffffff;
-  --bass-scrim--fg-muted: #ffffff;
-  --bass-scrim--fg-brand: #ffffff;
-  --bass-scrim--fg-success: #ffffff;
-  --bass-scrim--fg-warning: #ffffff;
-  --bass-scrim--fg-error: #ffffff;
-  --bass-scrim--fg-info: #ffffff;
-  --bass-scrim--fg-disabled: #b7c5bc;
-  --bass-scrim--border-strong: #ffffff;
-  --bass-scrim--border-subtle: #b7c5bc;
-  --bass-scrim--border-error: #ffffff;
-  --bass-scrim--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-scrim--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-glow--on-primary-bg: var(--bass-page--bg);
-  --bass-glow--on-primary-image: var(--bass-page--image);
   --bass-glow--on-primary-hover: var(--bass-page--hover);
+  --bass-glow--on-primary-image: var(--bass-page--image);
   --bass-glow--on-primary-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-primary-fg: var(--bass-page--fg-strong);
   --bass-glow--on-danger-bg: var(--bass-page--bg);
-  --bass-glow--on-danger-image: var(--bass-page--image);
   --bass-glow--on-danger-hover: var(--bass-page--hover);
+  --bass-glow--on-danger-image: var(--bass-page--image);
   --bass-glow--on-danger-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-danger-fg: var(--bass-page--fg-strong);
   --bass-glow--on-celebrate-bg: var(--bass-page--bg);
-  --bass-glow--on-celebrate-image: var(--bass-page--image);
   --bass-glow--on-celebrate-hover: var(--bass-page--hover);
+  --bass-glow--on-celebrate-image: var(--bass-page--image);
   --bass-glow--on-celebrate-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-celebrate-fg: var(--bass-page--fg-strong);
   --bass-scrim--on-primary-bg: var(--bass-inverse--bg);
-  --bass-scrim--on-primary-image: var(--bass-inverse--image);
   --bass-scrim--on-primary-hover: var(--bass-inverse--hover);
-  --bass-scrim--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-primary-image: var(--bass-page--image);
+  --bass-scrim--on-primary-hover-image: var(--bass-page--hover-image);
   --bass-scrim--on-primary-fg: var(--bass-inverse--fg-strong);
   --bass-scrim--on-secondary-bg: var(--bass-inverse--bg);
-  --bass-scrim--on-secondary-image: var(--bass-inverse--image);
   --bass-scrim--on-secondary-hover: var(--bass-inverse--hover);
-  --bass-scrim--on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-secondary-image: var(--bass-page--image);
+  --bass-scrim--on-secondary-hover-image: var(--bass-page--hover-image);
   --bass-scrim--on-secondary-fg: var(--bass-inverse--fg-strong);
 }
 }
@@ -549,9 +267,7 @@
   color-scheme: dark;
   --bass-mode: dark;
   --bass-page--bg: #0c1310;
-  --bass-page--image: none;
   --bass-page--hover: #17211c;
-  --bass-page--hover-image: none;
   --bass-page--fg-strong: #ffffff;
   --bass-page--fg-muted: #b7c5bc;
   --bass-page--fg-brand: #7ad6a0;
@@ -566,43 +282,18 @@
   --bass-page--shadow-raised: 0px 2px 8px 0px #0c131080;
   --bass-page--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-card--bg: #17211c;
-  --bass-card--image: none;
   --bass-card--hover: #22302a;
-  --bass-card--hover-image: none;
-  --bass-card--fg-strong: #ffffff;
-  --bass-card--fg-muted: #b7c5bc;
-  --bass-card--fg-brand: #7ad6a0;
-  --bass-card--fg-success: #7ad6a0;
-  --bass-card--fg-warning: #f6d58c;
-  --bass-card--fg-error: #f7b3aa;
-  --bass-card--fg-info: #a9d3ea;
-  --bass-card--fg-disabled: #64766c;
-  --bass-card--border-strong: #64766c;
   --bass-card--border-subtle: #33423b;
-  --bass-card--border-error: #f4978a;
-  --bass-card--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-card--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-inset--bg: #22302a;
-  --bass-inset--image: none;
   --bass-inset--hover: #33423b;
-  --bass-inset--hover-image: none;
-  --bass-inset--fg-strong: #ffffff;
   --bass-inset--fg-muted: #d3ddd6;
   --bass-inset--fg-brand: #a5dfbd;
   --bass-inset--fg-success: #a5dfbd;
-  --bass-inset--fg-warning: #f6d58c;
-  --bass-inset--fg-error: #f7b3aa;
-  --bass-inset--fg-info: #a9d3ea;
   --bass-inset--fg-disabled: #8b9c92;
   --bass-inset--border-strong: #8b9c92;
   --bass-inset--border-subtle: #465750;
-  --bass-inset--border-error: #f4978a;
-  --bass-inset--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-inset--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-inverse--bg: #e6ede8;
-  --bass-inverse--image: none;
   --bass-inverse--hover: #ffffff;
-  --bass-inverse--hover-image: none;
   --bass-inverse--fg-strong: #0c1310;
   --bass-inverse--fg-muted: #33423b;
   --bass-inverse--fg-brand: #14613b;
@@ -614,30 +305,14 @@
   --bass-inverse--border-strong: #64766c;
   --bass-inverse--border-subtle: #b7c5bc;
   --bass-inverse--border-error: #c4321f;
-  --bass-inverse--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-inverse--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-inverse-inset--bg: #d3ddd6;
-  --bass-inverse-inset--image: none;
   --bass-inverse-inset--hover: #e6ede8;
-  --bass-inverse-inset--hover-image: none;
-  --bass-inverse-inset--fg-strong: #0c1310;
   --bass-inverse-inset--fg-muted: #33423b;
   --bass-inverse-inset--fg-brand: #14613b;
   --bass-inverse-inset--fg-success: #14613b;
-  --bass-inverse-inset--fg-warning: #6b4500;
-  --bass-inverse-inset--fg-error: #a02616;
-  --bass-inverse-inset--fg-info: #1d5a7d;
-  --bass-inverse-inset--fg-disabled: #64766c;
-  --bass-inverse-inset--border-strong: #64766c;
   --bass-inverse-inset--border-subtle: #b7c5bc;
-  --bass-inverse-inset--border-error: #c4321f;
-  --bass-inverse-inset--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-inverse-inset--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-brand--bg: #46c282;
-  --bass-brand--image: none;
   --bass-brand--hover: #7ad6a0;
-  --bass-brand--hover-image: none;
-  --bass-brand--fg-strong: #0c1310;
   --bass-brand--fg-muted: #0c1310;
   --bass-brand--fg-brand: #0c1310;
   --bass-brand--fg-success: #0c1310;
@@ -648,25 +323,10 @@
   --bass-brand--border-strong: #0c1310;
   --bass-brand--border-subtle: #1c7a4c;
   --bass-brand--border-error: #0c1310;
-  --bass-brand--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-brand--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-brand-soft--bg: #0b3020;
-  --bass-brand-soft--image: none;
   --bass-brand-soft--hover: #17211c;
-  --bass-brand-soft--hover-image: none;
-  --bass-brand-soft--fg-strong: #ffffff;
-  --bass-brand-soft--fg-muted: #d3ddd6;
-  --bass-brand-soft--fg-brand: #a5dfbd;
-  --bass-brand-soft--fg-success: #a5dfbd;
-  --bass-brand-soft--fg-warning: #f6d58c;
-  --bass-brand-soft--fg-error: #f7b3aa;
-  --bass-brand-soft--fg-info: #a9d3ea;
-  --bass-brand-soft--fg-disabled: #8b9c92;
   --bass-brand-soft--border-strong: #46c282;
   --bass-brand-soft--border-subtle: #14613b;
-  --bass-brand-soft--border-error: #f4978a;
-  --bass-brand-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-brand-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-glow--bg: #c6eb62;
   --bass-glow--image: linear-gradient(90deg, #c6eb62, #58cd86, #2cb9ac);
   --bass-glow--stop-1: #c6eb62;
@@ -685,134 +345,44 @@
   --bass-glow--border-strong: #0c1310;
   --bass-glow--border-subtle: #33423b;
   --bass-glow--border-error: #0c1310;
-  --bass-glow--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-glow--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-success-soft--bg: #0b3020;
-  --bass-success-soft--image: none;
-  --bass-success-soft--hover: #17211c;
-  --bass-success-soft--hover-image: none;
-  --bass-success-soft--fg-strong: #ffffff;
-  --bass-success-soft--fg-muted: #d3ddd6;
-  --bass-success-soft--fg-brand: #a5dfbd;
-  --bass-success-soft--fg-success: #a5dfbd;
-  --bass-success-soft--fg-warning: #f6d58c;
-  --bass-success-soft--fg-error: #f7b3aa;
-  --bass-success-soft--fg-info: #a9d3ea;
-  --bass-success-soft--fg-disabled: #8b9c92;
-  --bass-success-soft--border-strong: #46c282;
-  --bass-success-soft--border-subtle: #14613b;
-  --bass-success-soft--border-error: #f4978a;
-  --bass-success-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-success-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-warning-soft--bg: #38270b;
-  --bass-warning-soft--image: none;
-  --bass-warning-soft--hover: #17211c;
-  --bass-warning-soft--hover-image: none;
-  --bass-warning-soft--fg-strong: #ffffff;
-  --bass-warning-soft--fg-muted: #d3ddd6;
-  --bass-warning-soft--fg-brand: #a5dfbd;
-  --bass-warning-soft--fg-success: #a5dfbd;
-  --bass-warning-soft--fg-warning: #f6d58c;
-  --bass-warning-soft--fg-error: #f7b3aa;
-  --bass-warning-soft--fg-info: #a9d3ea;
-  --bass-warning-soft--fg-disabled: #8b9c92;
   --bass-warning-soft--border-strong: #f0b429;
   --bass-warning-soft--border-subtle: #855600;
-  --bass-warning-soft--border-error: #f4978a;
-  --bass-warning-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-warning-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-error-soft--bg: #42150e;
-  --bass-error-soft--image: none;
-  --bass-error-soft--hover: #17211c;
-  --bass-error-soft--hover-image: none;
-  --bass-error-soft--fg-strong: #ffffff;
-  --bass-error-soft--fg-muted: #d3ddd6;
-  --bass-error-soft--fg-brand: #a5dfbd;
-  --bass-error-soft--fg-success: #a5dfbd;
-  --bass-error-soft--fg-warning: #f6d58c;
-  --bass-error-soft--fg-error: #f7b3aa;
-  --bass-error-soft--fg-info: #a9d3ea;
-  --bass-error-soft--fg-disabled: #8b9c92;
   --bass-error-soft--border-strong: #f4978a;
   --bass-error-soft--border-subtle: #a02616;
-  --bass-error-soft--border-error: #f4978a;
-  --bass-error-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-error-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-info-soft--bg: #10293a;
-  --bass-info-soft--image: none;
-  --bass-info-soft--hover: #17211c;
-  --bass-info-soft--hover-image: none;
-  --bass-info-soft--fg-strong: #ffffff;
-  --bass-info-soft--fg-muted: #d3ddd6;
-  --bass-info-soft--fg-brand: #a5dfbd;
-  --bass-info-soft--fg-success: #a5dfbd;
-  --bass-info-soft--fg-warning: #f6d58c;
-  --bass-info-soft--fg-error: #f7b3aa;
-  --bass-info-soft--fg-info: #a9d3ea;
-  --bass-info-soft--fg-disabled: #8b9c92;
   --bass-info-soft--border-strong: #a9d3ea;
   --bass-info-soft--border-subtle: #1d5a7d;
-  --bass-info-soft--border-error: #f4978a;
-  --bass-info-soft--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-info-soft--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-error--bg: #c4321f;
-  --bass-error--image: none;
   --bass-error--hover: #a02616;
-  --bass-error--hover-image: none;
-  --bass-error--fg-strong: #ffffff;
-  --bass-error--fg-muted: #ffffff;
-  --bass-error--fg-brand: #ffffff;
-  --bass-error--fg-success: #ffffff;
-  --bass-error--fg-warning: #ffffff;
-  --bass-error--fg-error: #ffffff;
-  --bass-error--fg-info: #ffffff;
   --bass-error--fg-disabled: #f7b3aa;
-  --bass-error--border-strong: #ffffff;
   --bass-error--border-subtle: #f7b3aa;
-  --bass-error--border-error: #ffffff;
-  --bass-error--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-error--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
-  --bass-scrim--bg: #08100cb8;
-  --bass-scrim--image: none;
-  --bass-scrim--hover: #08100cb8;
-  --bass-scrim--hover-image: none;
-  --bass-scrim--fg-strong: #ffffff;
-  --bass-scrim--fg-muted: #ffffff;
-  --bass-scrim--fg-brand: #ffffff;
-  --bass-scrim--fg-success: #ffffff;
-  --bass-scrim--fg-warning: #ffffff;
-  --bass-scrim--fg-error: #ffffff;
-  --bass-scrim--fg-info: #ffffff;
-  --bass-scrim--fg-disabled: #b7c5bc;
-  --bass-scrim--border-strong: #ffffff;
-  --bass-scrim--border-subtle: #b7c5bc;
-  --bass-scrim--border-error: #ffffff;
-  --bass-scrim--shadow-raised: 0px 2px 8px 0px #0c131080;
-  --bass-scrim--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
   --bass-glow--on-primary-bg: var(--bass-page--bg);
-  --bass-glow--on-primary-image: var(--bass-page--image);
   --bass-glow--on-primary-hover: var(--bass-page--hover);
+  --bass-glow--on-primary-image: var(--bass-page--image);
   --bass-glow--on-primary-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-primary-fg: var(--bass-page--fg-strong);
   --bass-glow--on-danger-bg: var(--bass-page--bg);
-  --bass-glow--on-danger-image: var(--bass-page--image);
   --bass-glow--on-danger-hover: var(--bass-page--hover);
+  --bass-glow--on-danger-image: var(--bass-page--image);
   --bass-glow--on-danger-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-danger-fg: var(--bass-page--fg-strong);
   --bass-glow--on-celebrate-bg: var(--bass-page--bg);
-  --bass-glow--on-celebrate-image: var(--bass-page--image);
   --bass-glow--on-celebrate-hover: var(--bass-page--hover);
+  --bass-glow--on-celebrate-image: var(--bass-page--image);
   --bass-glow--on-celebrate-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-celebrate-fg: var(--bass-page--fg-strong);
   --bass-scrim--on-primary-bg: var(--bass-inverse--bg);
-  --bass-scrim--on-primary-image: var(--bass-inverse--image);
   --bass-scrim--on-primary-hover: var(--bass-inverse--hover);
-  --bass-scrim--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-primary-image: var(--bass-page--image);
+  --bass-scrim--on-primary-hover-image: var(--bass-page--hover-image);
   --bass-scrim--on-primary-fg: var(--bass-inverse--fg-strong);
   --bass-scrim--on-secondary-bg: var(--bass-inverse--bg);
-  --bass-scrim--on-secondary-image: var(--bass-inverse--image);
   --bass-scrim--on-secondary-hover: var(--bass-inverse--hover);
-  --bass-scrim--on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-secondary-image: var(--bass-page--image);
+  --bass-scrim--on-secondary-hover-image: var(--bass-page--hover-image);
   --bass-scrim--on-secondary-fg: var(--bass-inverse--fg-strong);
 }
 
@@ -820,9 +390,7 @@
   color-scheme: light;
   --bass-mode: colorblind;
   --bass-page--bg: #f2f5fa;
-  --bass-page--image: none;
   --bass-page--hover: #e4eaf3;
-  --bass-page--hover-image: none;
   --bass-page--fg-strong: #08111f;
   --bass-page--fg-muted: #425066;
   --bass-page--fg-brand: #004f85;
@@ -837,43 +405,18 @@
   --bass-page--shadow-raised: 0px 2px 8px 0px #101f3814;
   --bass-page--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-card--bg: #ffffff;
-  --bass-card--image: none;
   --bass-card--hover: #f2f5fa;
-  --bass-card--hover-image: none;
-  --bass-card--fg-strong: #08111f;
-  --bass-card--fg-muted: #425066;
-  --bass-card--fg-brand: #004f85;
-  --bass-card--fg-success: #004f85;
-  --bass-card--fg-warning: #5f4b00;
-  --bass-card--fg-error: #8f3900;
-  --bass-card--fg-info: #2f3c50;
-  --bass-card--fg-disabled: #8695a9;
-  --bass-card--border-strong: #5d6c81;
   --bass-card--border-subtle: #cfd9e6;
-  --bass-card--border-error: #b84a00;
-  --bass-card--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-card--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-inset--bg: #e4eaf3;
-  --bass-inset--image: none;
   --bass-inset--hover: #cfd9e6;
-  --bass-inset--hover-image: none;
-  --bass-inset--fg-strong: #08111f;
   --bass-inset--fg-muted: #2f3c50;
   --bass-inset--fg-brand: #004f85;
   --bass-inset--fg-success: #004f85;
-  --bass-inset--fg-warning: #5f4b00;
-  --bass-inset--fg-error: #8f3900;
-  --bass-inset--fg-info: #2f3c50;
   --bass-inset--fg-disabled: #5d6c81;
   --bass-inset--border-strong: #5d6c81;
   --bass-inset--border-subtle: #adbbcd;
-  --bass-inset--border-error: #b84a00;
-  --bass-inset--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-inset--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-inverse--bg: #101f38;
-  --bass-inverse--image: none;
   --bass-inverse--hover: #1d2d49;
-  --bass-inverse--hover-image: none;
   --bass-inverse--fg-strong: #ffffff;
   --bass-inverse--fg-muted: #cfd9e6;
   --bass-inverse--fg-brand: #9fcdf0;
@@ -885,30 +428,14 @@
   --bass-inverse--border-strong: #adbbcd;
   --bass-inverse--border-subtle: #425066;
   --bass-inverse--border-error: #ffc08a;
-  --bass-inverse--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-inverse--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-inverse-inset--bg: #1d2d49;
-  --bass-inverse-inset--image: none;
   --bass-inverse-inset--hover: #2f3c50;
-  --bass-inverse-inset--hover-image: none;
-  --bass-inverse-inset--fg-strong: #ffffff;
   --bass-inverse-inset--fg-muted: #cfd9e6;
   --bass-inverse-inset--fg-brand: #9fcdf0;
   --bass-inverse-inset--fg-success: #9fcdf0;
-  --bass-inverse-inset--fg-warning: #f7d455;
-  --bass-inverse-inset--fg-error: #ffc08a;
-  --bass-inverse-inset--fg-info: #cfd9e6;
-  --bass-inverse-inset--fg-disabled: #8695a9;
-  --bass-inverse-inset--border-strong: #adbbcd;
   --bass-inverse-inset--border-subtle: #5d6c81;
-  --bass-inverse-inset--border-error: #ffc08a;
-  --bass-inverse-inset--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-inverse-inset--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-brand--bg: #0067a8;
-  --bass-brand--image: none;
   --bass-brand--hover: #004f85;
-  --bass-brand--hover-image: none;
-  --bass-brand--fg-strong: #ffffff;
   --bass-brand--fg-muted: #ffffff;
   --bass-brand--fg-brand: #ffffff;
   --bass-brand--fg-success: #ffffff;
@@ -919,25 +446,10 @@
   --bass-brand--border-strong: #ffffff;
   --bass-brand--border-subtle: #9fcdf0;
   --bass-brand--border-error: #ffffff;
-  --bass-brand--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-brand--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-brand-soft--bg: #deeefb;
-  --bass-brand-soft--image: none;
   --bass-brand-soft--hover: #ffffff;
-  --bass-brand-soft--hover-image: none;
-  --bass-brand-soft--fg-strong: #08111f;
-  --bass-brand-soft--fg-muted: #2f3c50;
-  --bass-brand-soft--fg-brand: #004f85;
-  --bass-brand-soft--fg-success: #004f85;
-  --bass-brand-soft--fg-warning: #5f4b00;
-  --bass-brand-soft--fg-error: #8f3900;
-  --bass-brand-soft--fg-info: #2f3c50;
-  --bass-brand-soft--fg-disabled: #5d6c81;
   --bass-brand-soft--border-strong: #0067a8;
   --bass-brand-soft--border-subtle: #9fcdf0;
-  --bass-brand-soft--border-error: #b84a00;
-  --bass-brand-soft--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-brand-soft--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-glow--bg: #63b8ec;
   --bass-glow--image: linear-gradient(90deg, #63b8ec, #d5e9f2, #f7cf4d);
   --bass-glow--stop-1: #63b8ec;
@@ -956,135 +468,553 @@
   --bass-glow--border-strong: #08111f;
   --bass-glow--border-subtle: #2f3c50;
   --bass-glow--border-error: #08111f;
-  --bass-glow--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-glow--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-success-soft--bg: #deeefb;
-  --bass-success-soft--image: none;
-  --bass-success-soft--hover: #ffffff;
-  --bass-success-soft--hover-image: none;
-  --bass-success-soft--fg-strong: #08111f;
-  --bass-success-soft--fg-muted: #2f3c50;
-  --bass-success-soft--fg-brand: #004f85;
-  --bass-success-soft--fg-success: #004f85;
-  --bass-success-soft--fg-warning: #5f4b00;
-  --bass-success-soft--fg-error: #8f3900;
-  --bass-success-soft--fg-info: #2f3c50;
-  --bass-success-soft--fg-disabled: #5d6c81;
-  --bass-success-soft--border-strong: #0067a8;
-  --bass-success-soft--border-subtle: #9fcdf0;
-  --bass-success-soft--border-error: #b84a00;
-  --bass-success-soft--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-success-soft--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-warning-soft--bg: #fff5c2;
-  --bass-warning-soft--image: none;
-  --bass-warning-soft--hover: #ffffff;
-  --bass-warning-soft--hover-image: none;
-  --bass-warning-soft--fg-strong: #08111f;
-  --bass-warning-soft--fg-muted: #2f3c50;
-  --bass-warning-soft--fg-brand: #004f85;
-  --bass-warning-soft--fg-success: #004f85;
-  --bass-warning-soft--fg-warning: #5f4b00;
-  --bass-warning-soft--fg-error: #8f3900;
-  --bass-warning-soft--fg-info: #2f3c50;
-  --bass-warning-soft--fg-disabled: #5d6c81;
   --bass-warning-soft--border-strong: #5f4b00;
   --bass-warning-soft--border-subtle: #f7d455;
-  --bass-warning-soft--border-error: #b84a00;
-  --bass-warning-soft--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-warning-soft--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-error-soft--bg: #ffe9d6;
-  --bass-error-soft--image: none;
-  --bass-error-soft--hover: #ffffff;
-  --bass-error-soft--hover-image: none;
-  --bass-error-soft--fg-strong: #08111f;
-  --bass-error-soft--fg-muted: #2f3c50;
-  --bass-error-soft--fg-brand: #004f85;
-  --bass-error-soft--fg-success: #004f85;
-  --bass-error-soft--fg-warning: #5f4b00;
-  --bass-error-soft--fg-error: #8f3900;
-  --bass-error-soft--fg-info: #2f3c50;
-  --bass-error-soft--fg-disabled: #5d6c81;
   --bass-error-soft--border-strong: #b84a00;
   --bass-error-soft--border-subtle: #ffc08a;
-  --bass-error-soft--border-error: #b84a00;
-  --bass-error-soft--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-error-soft--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-info-soft--bg: #e4eaf3;
-  --bass-info-soft--image: none;
-  --bass-info-soft--hover: #ffffff;
-  --bass-info-soft--hover-image: none;
-  --bass-info-soft--fg-strong: #08111f;
-  --bass-info-soft--fg-muted: #2f3c50;
-  --bass-info-soft--fg-brand: #004f85;
-  --bass-info-soft--fg-success: #004f85;
-  --bass-info-soft--fg-warning: #5f4b00;
-  --bass-info-soft--fg-error: #8f3900;
-  --bass-info-soft--fg-info: #2f3c50;
-  --bass-info-soft--fg-disabled: #5d6c81;
   --bass-info-soft--border-strong: #425066;
   --bass-info-soft--border-subtle: #adbbcd;
-  --bass-info-soft--border-error: #b84a00;
-  --bass-info-soft--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-info-soft--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-error--bg: #b84a00;
-  --bass-error--image: none;
   --bass-error--hover: #8f3900;
-  --bass-error--hover-image: none;
-  --bass-error--fg-strong: #ffffff;
-  --bass-error--fg-muted: #ffffff;
-  --bass-error--fg-brand: #ffffff;
-  --bass-error--fg-success: #ffffff;
-  --bass-error--fg-warning: #ffffff;
-  --bass-error--fg-error: #ffffff;
-  --bass-error--fg-info: #ffffff;
   --bass-error--fg-disabled: #ffc08a;
-  --bass-error--border-strong: #ffffff;
   --bass-error--border-subtle: #ffc08a;
-  --bass-error--border-error: #ffffff;
-  --bass-error--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-error--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
-  --bass-scrim--bg: #08100cb8;
-  --bass-scrim--image: none;
-  --bass-scrim--hover: #08100cb8;
-  --bass-scrim--hover-image: none;
-  --bass-scrim--fg-strong: #ffffff;
-  --bass-scrim--fg-muted: #ffffff;
-  --bass-scrim--fg-brand: #ffffff;
-  --bass-scrim--fg-success: #ffffff;
-  --bass-scrim--fg-warning: #ffffff;
-  --bass-scrim--fg-error: #ffffff;
-  --bass-scrim--fg-info: #ffffff;
-  --bass-scrim--fg-disabled: #b7c5bc;
-  --bass-scrim--border-strong: #ffffff;
-  --bass-scrim--border-subtle: #b7c5bc;
-  --bass-scrim--border-error: #ffffff;
-  --bass-scrim--shadow-raised: 0px 2px 8px 0px #101f3814;
-  --bass-scrim--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
   --bass-glow--on-primary-bg: var(--bass-inverse--bg);
-  --bass-glow--on-primary-image: var(--bass-inverse--image);
   --bass-glow--on-primary-hover: var(--bass-inverse--hover);
-  --bass-glow--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-primary-image: var(--bass-page--image);
+  --bass-glow--on-primary-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-primary-fg: var(--bass-inverse--fg-strong);
   --bass-glow--on-danger-bg: var(--bass-inverse--bg);
-  --bass-glow--on-danger-image: var(--bass-inverse--image);
   --bass-glow--on-danger-hover: var(--bass-inverse--hover);
-  --bass-glow--on-danger-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-danger-image: var(--bass-page--image);
+  --bass-glow--on-danger-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-danger-fg: var(--bass-inverse--fg-strong);
   --bass-glow--on-celebrate-bg: var(--bass-inverse--bg);
-  --bass-glow--on-celebrate-image: var(--bass-inverse--image);
   --bass-glow--on-celebrate-hover: var(--bass-inverse--hover);
-  --bass-glow--on-celebrate-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-celebrate-image: var(--bass-page--image);
+  --bass-glow--on-celebrate-hover-image: var(--bass-page--hover-image);
   --bass-glow--on-celebrate-fg: var(--bass-inverse--fg-strong);
   --bass-scrim--on-primary-bg: var(--bass-card--bg);
-  --bass-scrim--on-primary-image: var(--bass-card--image);
   --bass-scrim--on-primary-hover: var(--bass-card--hover);
-  --bass-scrim--on-primary-hover-image: var(--bass-card--hover-image);
-  --bass-scrim--on-primary-fg: var(--bass-card--fg-strong);
+  --bass-scrim--on-primary-image: var(--bass-page--image);
+  --bass-scrim--on-primary-hover-image: var(--bass-page--hover-image);
+  --bass-scrim--on-primary-fg: var(--bass-page--fg-strong);
   --bass-scrim--on-secondary-bg: var(--bass-card--bg);
-  --bass-scrim--on-secondary-image: var(--bass-card--image);
   --bass-scrim--on-secondary-hover: var(--bass-card--hover);
-  --bass-scrim--on-secondary-hover-image: var(--bass-card--hover-image);
-  --bass-scrim--on-secondary-fg: var(--bass-card--fg-strong);
+  --bass-scrim--on-secondary-image: var(--bass-page--image);
+  --bass-scrim--on-secondary-hover-image: var(--bass-page--hover-image);
+  --bass-scrim--on-secondary-fg: var(--bass-page--fg-strong);
+}
+
+@theme inline {
+  --bass-at-0-page: var(--bass-brand--bg);
+  --bass-at-0-card: var(--bass-brand--bg);
+  --bass-at-0-inset: var(--bass-brand--bg);
+  --bass-at-0-inverse: var(--bass-brand--bg);
+  --bass-at-0-inverse-inset: var(--bass-brand--bg);
+  --bass-at-0-brand: var(--bass-card--bg);
+  --bass-at-0-brand-soft: var(--bass-brand--bg);
+  --bass-at-0-glow: var(--bass-glow--on-primary-bg);
+  --bass-at-0-success-soft: var(--bass-brand--bg);
+  --bass-at-0-warning-soft: var(--bass-inverse--bg);
+  --bass-at-0-error-soft: var(--bass-error--bg);
+  --bass-at-0-info-soft: var(--bass-inverse--bg);
+  --bass-at-0-error: var(--bass-card--bg);
+  --bass-at-0-scrim: var(--bass-scrim--on-primary-bg);
+  --bass-at-1-page: var(--bass-brand--hover);
+  --bass-at-1-card: var(--bass-brand--hover);
+  --bass-at-1-inset: var(--bass-brand--hover);
+  --bass-at-1-inverse: var(--bass-brand--hover);
+  --bass-at-1-inverse-inset: var(--bass-brand--hover);
+  --bass-at-1-brand: var(--bass-card--hover);
+  --bass-at-1-brand-soft: var(--bass-brand--hover);
+  --bass-at-1-glow: var(--bass-glow--on-primary-hover);
+  --bass-at-1-success-soft: var(--bass-brand--hover);
+  --bass-at-1-warning-soft: var(--bass-inverse--hover);
+  --bass-at-1-error-soft: var(--bass-error--hover);
+  --bass-at-1-info-soft: var(--bass-inverse--hover);
+  --bass-at-1-error: var(--bass-card--hover);
+  --bass-at-1-scrim: var(--bass-scrim--on-primary-hover);
+  --bass-at-2-page: var(--bass-page--image);
+  --bass-at-2-card: var(--bass-page--image);
+  --bass-at-2-inset: var(--bass-page--image);
+  --bass-at-2-inverse: var(--bass-page--image);
+  --bass-at-2-inverse-inset: var(--bass-page--image);
+  --bass-at-2-brand: var(--bass-page--image);
+  --bass-at-2-brand-soft: var(--bass-page--image);
+  --bass-at-2-glow: var(--bass-glow--on-primary-image);
+  --bass-at-2-success-soft: var(--bass-page--image);
+  --bass-at-2-warning-soft: var(--bass-page--image);
+  --bass-at-2-error-soft: var(--bass-page--image);
+  --bass-at-2-info-soft: var(--bass-page--image);
+  --bass-at-2-error: var(--bass-page--image);
+  --bass-at-2-scrim: var(--bass-scrim--on-primary-image);
+  --bass-at-3-page: var(--bass-page--hover-image);
+  --bass-at-3-card: var(--bass-page--hover-image);
+  --bass-at-3-inset: var(--bass-page--hover-image);
+  --bass-at-3-inverse: var(--bass-page--hover-image);
+  --bass-at-3-inverse-inset: var(--bass-page--hover-image);
+  --bass-at-3-brand: var(--bass-page--hover-image);
+  --bass-at-3-brand-soft: var(--bass-page--hover-image);
+  --bass-at-3-glow: var(--bass-glow--on-primary-hover-image);
+  --bass-at-3-success-soft: var(--bass-page--hover-image);
+  --bass-at-3-warning-soft: var(--bass-page--hover-image);
+  --bass-at-3-error-soft: var(--bass-page--hover-image);
+  --bass-at-3-info-soft: var(--bass-page--hover-image);
+  --bass-at-3-error: var(--bass-page--hover-image);
+  --bass-at-3-scrim: var(--bass-scrim--on-primary-hover-image);
+  --bass-at-4-page: var(--bass-inverse--fg-strong);
+  --bass-at-4-card: var(--bass-inverse--fg-strong);
+  --bass-at-4-inset: var(--bass-inverse--fg-strong);
+  --bass-at-4-inverse: var(--bass-inverse--fg-strong);
+  --bass-at-4-inverse-inset: var(--bass-inverse--fg-strong);
+  --bass-at-4-brand: var(--bass-page--fg-strong);
+  --bass-at-4-brand-soft: var(--bass-inverse--fg-strong);
+  --bass-at-4-glow: var(--bass-glow--on-primary-fg);
+  --bass-at-4-success-soft: var(--bass-inverse--fg-strong);
+  --bass-at-4-warning-soft: var(--bass-inverse--fg-strong);
+  --bass-at-4-error-soft: var(--bass-error--fg-strong);
+  --bass-at-4-info-soft: var(--bass-inverse--fg-strong);
+  --bass-at-4-error: var(--bass-page--fg-strong);
+  --bass-at-4-scrim: var(--bass-scrim--on-primary-fg);
+  --bass-at-5-page: var(--bass-inverse--bg);
+  --bass-at-5-card: var(--bass-inverse--bg);
+  --bass-at-5-inset: var(--bass-inverse--bg);
+  --bass-at-5-inverse: var(--bass-card--bg);
+  --bass-at-5-inverse-inset: var(--bass-card--bg);
+  --bass-at-5-brand: var(--bass-inverse--bg);
+  --bass-at-5-brand-soft: var(--bass-inverse--bg);
+  --bass-at-5-glow: var(--bass-card--bg);
+  --bass-at-5-success-soft: var(--bass-inverse--bg);
+  --bass-at-5-warning-soft: var(--bass-inverse--bg);
+  --bass-at-5-error-soft: var(--bass-inverse--bg);
+  --bass-at-5-info-soft: var(--bass-inverse--bg);
+  --bass-at-5-error: var(--bass-inverse--bg);
+  --bass-at-5-scrim: var(--bass-scrim--on-secondary-bg);
+  --bass-at-6-page: var(--bass-inverse--hover);
+  --bass-at-6-card: var(--bass-inverse--hover);
+  --bass-at-6-inset: var(--bass-inverse--hover);
+  --bass-at-6-inverse: var(--bass-card--hover);
+  --bass-at-6-inverse-inset: var(--bass-card--hover);
+  --bass-at-6-brand: var(--bass-inverse--hover);
+  --bass-at-6-brand-soft: var(--bass-inverse--hover);
+  --bass-at-6-glow: var(--bass-card--hover);
+  --bass-at-6-success-soft: var(--bass-inverse--hover);
+  --bass-at-6-warning-soft: var(--bass-inverse--hover);
+  --bass-at-6-error-soft: var(--bass-inverse--hover);
+  --bass-at-6-info-soft: var(--bass-inverse--hover);
+  --bass-at-6-error: var(--bass-inverse--hover);
+  --bass-at-6-scrim: var(--bass-scrim--on-secondary-hover);
+  --bass-at-7-page: var(--bass-page--image);
+  --bass-at-7-card: var(--bass-page--image);
+  --bass-at-7-inset: var(--bass-page--image);
+  --bass-at-7-inverse: var(--bass-page--image);
+  --bass-at-7-inverse-inset: var(--bass-page--image);
+  --bass-at-7-brand: var(--bass-page--image);
+  --bass-at-7-brand-soft: var(--bass-page--image);
+  --bass-at-7-glow: var(--bass-page--image);
+  --bass-at-7-success-soft: var(--bass-page--image);
+  --bass-at-7-warning-soft: var(--bass-page--image);
+  --bass-at-7-error-soft: var(--bass-page--image);
+  --bass-at-7-info-soft: var(--bass-page--image);
+  --bass-at-7-error: var(--bass-page--image);
+  --bass-at-7-scrim: var(--bass-scrim--on-secondary-image);
+  --bass-at-8-page: var(--bass-page--hover-image);
+  --bass-at-8-card: var(--bass-page--hover-image);
+  --bass-at-8-inset: var(--bass-page--hover-image);
+  --bass-at-8-inverse: var(--bass-page--hover-image);
+  --bass-at-8-inverse-inset: var(--bass-page--hover-image);
+  --bass-at-8-brand: var(--bass-page--hover-image);
+  --bass-at-8-brand-soft: var(--bass-page--hover-image);
+  --bass-at-8-glow: var(--bass-page--hover-image);
+  --bass-at-8-success-soft: var(--bass-page--hover-image);
+  --bass-at-8-warning-soft: var(--bass-page--hover-image);
+  --bass-at-8-error-soft: var(--bass-page--hover-image);
+  --bass-at-8-info-soft: var(--bass-page--hover-image);
+  --bass-at-8-error: var(--bass-page--hover-image);
+  --bass-at-8-scrim: var(--bass-scrim--on-secondary-hover-image);
+  --bass-at-9-page: var(--bass-inverse--fg-strong);
+  --bass-at-9-card: var(--bass-inverse--fg-strong);
+  --bass-at-9-inset: var(--bass-inverse--fg-strong);
+  --bass-at-9-inverse: var(--bass-page--fg-strong);
+  --bass-at-9-inverse-inset: var(--bass-page--fg-strong);
+  --bass-at-9-brand: var(--bass-inverse--fg-strong);
+  --bass-at-9-brand-soft: var(--bass-inverse--fg-strong);
+  --bass-at-9-glow: var(--bass-page--fg-strong);
+  --bass-at-9-success-soft: var(--bass-inverse--fg-strong);
+  --bass-at-9-warning-soft: var(--bass-inverse--fg-strong);
+  --bass-at-9-error-soft: var(--bass-inverse--fg-strong);
+  --bass-at-9-info-soft: var(--bass-inverse--fg-strong);
+  --bass-at-9-error: var(--bass-inverse--fg-strong);
+  --bass-at-9-scrim: var(--bass-scrim--on-secondary-fg);
+  --bass-at-10-page: var(--bass-error--bg);
+  --bass-at-10-card: var(--bass-error--bg);
+  --bass-at-10-inset: var(--bass-error--bg);
+  --bass-at-10-inverse: var(--bass-error--bg);
+  --bass-at-10-inverse-inset: var(--bass-error--bg);
+  --bass-at-10-brand: var(--bass-card--bg);
+  --bass-at-10-brand-soft: var(--bass-error--bg);
+  --bass-at-10-glow: var(--bass-glow--on-danger-bg);
+  --bass-at-10-success-soft: var(--bass-error--bg);
+  --bass-at-10-warning-soft: var(--bass-error--bg);
+  --bass-at-10-error-soft: var(--bass-error--bg);
+  --bass-at-10-info-soft: var(--bass-error--bg);
+  --bass-at-10-error: var(--bass-card--bg);
+  --bass-at-10-scrim: var(--bass-error--bg);
+  --bass-at-11-page: var(--bass-error--hover);
+  --bass-at-11-card: var(--bass-error--hover);
+  --bass-at-11-inset: var(--bass-error--hover);
+  --bass-at-11-inverse: var(--bass-error--hover);
+  --bass-at-11-inverse-inset: var(--bass-error--hover);
+  --bass-at-11-brand: var(--bass-card--hover);
+  --bass-at-11-brand-soft: var(--bass-error--hover);
+  --bass-at-11-glow: var(--bass-glow--on-danger-hover);
+  --bass-at-11-success-soft: var(--bass-error--hover);
+  --bass-at-11-warning-soft: var(--bass-error--hover);
+  --bass-at-11-error-soft: var(--bass-error--hover);
+  --bass-at-11-info-soft: var(--bass-error--hover);
+  --bass-at-11-error: var(--bass-card--hover);
+  --bass-at-11-scrim: var(--bass-error--hover);
+  --bass-at-12-page: var(--bass-page--image);
+  --bass-at-12-card: var(--bass-page--image);
+  --bass-at-12-inset: var(--bass-page--image);
+  --bass-at-12-inverse: var(--bass-page--image);
+  --bass-at-12-inverse-inset: var(--bass-page--image);
+  --bass-at-12-brand: var(--bass-page--image);
+  --bass-at-12-brand-soft: var(--bass-page--image);
+  --bass-at-12-glow: var(--bass-glow--on-danger-image);
+  --bass-at-12-success-soft: var(--bass-page--image);
+  --bass-at-12-warning-soft: var(--bass-page--image);
+  --bass-at-12-error-soft: var(--bass-page--image);
+  --bass-at-12-info-soft: var(--bass-page--image);
+  --bass-at-12-error: var(--bass-page--image);
+  --bass-at-12-scrim: var(--bass-page--image);
+  --bass-at-13-page: var(--bass-page--hover-image);
+  --bass-at-13-card: var(--bass-page--hover-image);
+  --bass-at-13-inset: var(--bass-page--hover-image);
+  --bass-at-13-inverse: var(--bass-page--hover-image);
+  --bass-at-13-inverse-inset: var(--bass-page--hover-image);
+  --bass-at-13-brand: var(--bass-page--hover-image);
+  --bass-at-13-brand-soft: var(--bass-page--hover-image);
+  --bass-at-13-glow: var(--bass-glow--on-danger-hover-image);
+  --bass-at-13-success-soft: var(--bass-page--hover-image);
+  --bass-at-13-warning-soft: var(--bass-page--hover-image);
+  --bass-at-13-error-soft: var(--bass-page--hover-image);
+  --bass-at-13-info-soft: var(--bass-page--hover-image);
+  --bass-at-13-error: var(--bass-page--hover-image);
+  --bass-at-13-scrim: var(--bass-page--hover-image);
+  --bass-at-14-page: var(--bass-error--fg-strong);
+  --bass-at-14-card: var(--bass-error--fg-strong);
+  --bass-at-14-inset: var(--bass-error--fg-strong);
+  --bass-at-14-inverse: var(--bass-error--fg-strong);
+  --bass-at-14-inverse-inset: var(--bass-error--fg-strong);
+  --bass-at-14-brand: var(--bass-page--fg-strong);
+  --bass-at-14-brand-soft: var(--bass-error--fg-strong);
+  --bass-at-14-glow: var(--bass-glow--on-danger-fg);
+  --bass-at-14-success-soft: var(--bass-error--fg-strong);
+  --bass-at-14-warning-soft: var(--bass-error--fg-strong);
+  --bass-at-14-error-soft: var(--bass-error--fg-strong);
+  --bass-at-14-info-soft: var(--bass-error--fg-strong);
+  --bass-at-14-error: var(--bass-page--fg-strong);
+  --bass-at-14-scrim: var(--bass-error--fg-strong);
+  --bass-at-15-page: var(--bass-glow--bg);
+  --bass-at-15-card: var(--bass-glow--bg);
+  --bass-at-15-inset: var(--bass-glow--bg);
+  --bass-at-15-inverse: var(--bass-glow--bg);
+  --bass-at-15-inverse-inset: var(--bass-glow--bg);
+  --bass-at-15-brand: var(--bass-glow--bg);
+  --bass-at-15-brand-soft: var(--bass-glow--bg);
+  --bass-at-15-glow: var(--bass-glow--on-celebrate-bg);
+  --bass-at-15-success-soft: var(--bass-glow--bg);
+  --bass-at-15-warning-soft: var(--bass-glow--bg);
+  --bass-at-15-error-soft: var(--bass-glow--bg);
+  --bass-at-15-info-soft: var(--bass-glow--bg);
+  --bass-at-15-error: var(--bass-glow--bg);
+  --bass-at-15-scrim: var(--bass-glow--bg);
+  --bass-at-16-page: var(--bass-glow--hover);
+  --bass-at-16-card: var(--bass-glow--hover);
+  --bass-at-16-inset: var(--bass-glow--hover);
+  --bass-at-16-inverse: var(--bass-glow--hover);
+  --bass-at-16-inverse-inset: var(--bass-glow--hover);
+  --bass-at-16-brand: var(--bass-glow--hover);
+  --bass-at-16-brand-soft: var(--bass-glow--hover);
+  --bass-at-16-glow: var(--bass-glow--on-celebrate-hover);
+  --bass-at-16-success-soft: var(--bass-glow--hover);
+  --bass-at-16-warning-soft: var(--bass-glow--hover);
+  --bass-at-16-error-soft: var(--bass-glow--hover);
+  --bass-at-16-info-soft: var(--bass-glow--hover);
+  --bass-at-16-error: var(--bass-glow--hover);
+  --bass-at-16-scrim: var(--bass-glow--hover);
+  --bass-at-17-page: var(--bass-glow--image);
+  --bass-at-17-card: var(--bass-glow--image);
+  --bass-at-17-inset: var(--bass-glow--image);
+  --bass-at-17-inverse: var(--bass-glow--image);
+  --bass-at-17-inverse-inset: var(--bass-glow--image);
+  --bass-at-17-brand: var(--bass-glow--image);
+  --bass-at-17-brand-soft: var(--bass-glow--image);
+  --bass-at-17-glow: var(--bass-glow--on-celebrate-image);
+  --bass-at-17-success-soft: var(--bass-glow--image);
+  --bass-at-17-warning-soft: var(--bass-glow--image);
+  --bass-at-17-error-soft: var(--bass-glow--image);
+  --bass-at-17-info-soft: var(--bass-glow--image);
+  --bass-at-17-error: var(--bass-glow--image);
+  --bass-at-17-scrim: var(--bass-glow--image);
+  --bass-at-18-page: var(--bass-glow--hover-image);
+  --bass-at-18-card: var(--bass-glow--hover-image);
+  --bass-at-18-inset: var(--bass-glow--hover-image);
+  --bass-at-18-inverse: var(--bass-glow--hover-image);
+  --bass-at-18-inverse-inset: var(--bass-glow--hover-image);
+  --bass-at-18-brand: var(--bass-glow--hover-image);
+  --bass-at-18-brand-soft: var(--bass-glow--hover-image);
+  --bass-at-18-glow: var(--bass-glow--on-celebrate-hover-image);
+  --bass-at-18-success-soft: var(--bass-glow--hover-image);
+  --bass-at-18-warning-soft: var(--bass-glow--hover-image);
+  --bass-at-18-error-soft: var(--bass-glow--hover-image);
+  --bass-at-18-info-soft: var(--bass-glow--hover-image);
+  --bass-at-18-error: var(--bass-glow--hover-image);
+  --bass-at-18-scrim: var(--bass-glow--hover-image);
+  --bass-at-19-page: var(--bass-glow--fg-strong);
+  --bass-at-19-card: var(--bass-glow--fg-strong);
+  --bass-at-19-inset: var(--bass-glow--fg-strong);
+  --bass-at-19-inverse: var(--bass-glow--fg-strong);
+  --bass-at-19-inverse-inset: var(--bass-glow--fg-strong);
+  --bass-at-19-brand: var(--bass-glow--fg-strong);
+  --bass-at-19-brand-soft: var(--bass-glow--fg-strong);
+  --bass-at-19-glow: var(--bass-glow--on-celebrate-fg);
+  --bass-at-19-success-soft: var(--bass-glow--fg-strong);
+  --bass-at-19-warning-soft: var(--bass-glow--fg-strong);
+  --bass-at-19-error-soft: var(--bass-glow--fg-strong);
+  --bass-at-19-info-soft: var(--bass-glow--fg-strong);
+  --bass-at-19-error: var(--bass-glow--fg-strong);
+  --bass-at-19-scrim: var(--bass-glow--fg-strong);
+  --bass-at-20-page: page;
+  --bass-at-20-card: card;
+  --bass-at-20-inset: inset;
+  --bass-at-20-inverse: inverse;
+  --bass-at-20-inverse-inset: inverse-inset;
+  --bass-at-20-brand: brand;
+  --bass-at-20-brand-soft: brand-soft;
+  --bass-at-20-glow: glow;
+  --bass-at-20-success-soft: success-soft;
+  --bass-at-20-warning-soft: warning-soft;
+  --bass-at-20-error-soft: error-soft;
+  --bass-at-20-info-soft: info-soft;
+  --bass-at-20-error: error;
+  --bass-at-20-scrim: scrim;
+  --bass-at-21-page: var(--bass-page--hover);
+  --bass-at-21-card: var(--bass-card--hover);
+  --bass-at-21-inset: var(--bass-inset--hover);
+  --bass-at-21-inverse: var(--bass-inverse--hover);
+  --bass-at-21-inverse-inset: var(--bass-inverse-inset--hover);
+  --bass-at-21-brand: var(--bass-brand--hover);
+  --bass-at-21-brand-soft: var(--bass-brand-soft--hover);
+  --bass-at-21-glow: var(--bass-glow--hover);
+  --bass-at-21-success-soft: var(--bass-brand-soft--hover);
+  --bass-at-21-warning-soft: var(--bass-brand-soft--hover);
+  --bass-at-21-error-soft: var(--bass-brand-soft--hover);
+  --bass-at-21-info-soft: var(--bass-brand-soft--hover);
+  --bass-at-21-error: var(--bass-error--hover);
+  --bass-at-21-scrim: var(--bass-scrim--bg);
+  --bass-at-22-page: var(--bass-page--hover-image);
+  --bass-at-22-card: var(--bass-page--hover-image);
+  --bass-at-22-inset: var(--bass-page--hover-image);
+  --bass-at-22-inverse: var(--bass-page--hover-image);
+  --bass-at-22-inverse-inset: var(--bass-page--hover-image);
+  --bass-at-22-brand: var(--bass-page--hover-image);
+  --bass-at-22-brand-soft: var(--bass-page--hover-image);
+  --bass-at-22-glow: var(--bass-glow--hover-image);
+  --bass-at-22-success-soft: var(--bass-page--hover-image);
+  --bass-at-22-warning-soft: var(--bass-page--hover-image);
+  --bass-at-22-error-soft: var(--bass-page--hover-image);
+  --bass-at-22-info-soft: var(--bass-page--hover-image);
+  --bass-at-22-error: var(--bass-page--hover-image);
+  --bass-at-22-scrim: var(--bass-page--hover-image);
+  --bass-at-23-page: var(--bass-page--fg-strong);
+  --bass-at-23-card: var(--bass-page--fg-strong);
+  --bass-at-23-inset: var(--bass-page--fg-strong);
+  --bass-at-23-inverse: var(--bass-inverse--fg-strong);
+  --bass-at-23-inverse-inset: var(--bass-inverse--fg-strong);
+  --bass-at-23-brand: var(--bass-inverse--fg-strong);
+  --bass-at-23-brand-soft: var(--bass-page--fg-strong);
+  --bass-at-23-glow: var(--bass-glow--fg-strong);
+  --bass-at-23-success-soft: var(--bass-page--fg-strong);
+  --bass-at-23-warning-soft: var(--bass-page--fg-strong);
+  --bass-at-23-error-soft: var(--bass-page--fg-strong);
+  --bass-at-23-info-soft: var(--bass-page--fg-strong);
+  --bass-at-23-error: var(--bass-error--fg-strong);
+  --bass-at-23-scrim: var(--bass-error--fg-strong);
+  --bass-at-24-page: var(--bass-page--fg-muted);
+  --bass-at-24-card: var(--bass-page--fg-muted);
+  --bass-at-24-inset: var(--bass-inset--fg-muted);
+  --bass-at-24-inverse: var(--bass-inverse--fg-muted);
+  --bass-at-24-inverse-inset: var(--bass-inverse-inset--fg-muted);
+  --bass-at-24-brand: var(--bass-brand--fg-muted);
+  --bass-at-24-brand-soft: var(--bass-inset--fg-muted);
+  --bass-at-24-glow: var(--bass-glow--fg-muted);
+  --bass-at-24-success-soft: var(--bass-inset--fg-muted);
+  --bass-at-24-warning-soft: var(--bass-inset--fg-muted);
+  --bass-at-24-error-soft: var(--bass-inset--fg-muted);
+  --bass-at-24-info-soft: var(--bass-inset--fg-muted);
+  --bass-at-24-error: var(--bass-error--fg-muted);
+  --bass-at-24-scrim: var(--bass-error--fg-muted);
+  --bass-at-25-page: var(--bass-page--fg-brand);
+  --bass-at-25-card: var(--bass-page--fg-brand);
+  --bass-at-25-inset: var(--bass-inset--fg-brand);
+  --bass-at-25-inverse: var(--bass-inverse--fg-brand);
+  --bass-at-25-inverse-inset: var(--bass-inverse-inset--fg-brand);
+  --bass-at-25-brand: var(--bass-brand--fg-brand);
+  --bass-at-25-brand-soft: var(--bass-inset--fg-brand);
+  --bass-at-25-glow: var(--bass-glow--fg-brand);
+  --bass-at-25-success-soft: var(--bass-inset--fg-brand);
+  --bass-at-25-warning-soft: var(--bass-inset--fg-brand);
+  --bass-at-25-error-soft: var(--bass-inset--fg-brand);
+  --bass-at-25-info-soft: var(--bass-inset--fg-brand);
+  --bass-at-25-error: var(--bass-error--fg-brand);
+  --bass-at-25-scrim: var(--bass-error--fg-brand);
+  --bass-at-26-page: var(--bass-page--fg-success);
+  --bass-at-26-card: var(--bass-page--fg-success);
+  --bass-at-26-inset: var(--bass-inset--fg-success);
+  --bass-at-26-inverse: var(--bass-inverse--fg-success);
+  --bass-at-26-inverse-inset: var(--bass-inverse-inset--fg-success);
+  --bass-at-26-brand: var(--bass-brand--fg-success);
+  --bass-at-26-brand-soft: var(--bass-inset--fg-success);
+  --bass-at-26-glow: var(--bass-glow--fg-success);
+  --bass-at-26-success-soft: var(--bass-inset--fg-success);
+  --bass-at-26-warning-soft: var(--bass-inset--fg-success);
+  --bass-at-26-error-soft: var(--bass-inset--fg-success);
+  --bass-at-26-info-soft: var(--bass-inset--fg-success);
+  --bass-at-26-error: var(--bass-error--fg-success);
+  --bass-at-26-scrim: var(--bass-error--fg-success);
+  --bass-at-27-page: var(--bass-page--fg-warning);
+  --bass-at-27-card: var(--bass-page--fg-warning);
+  --bass-at-27-inset: var(--bass-page--fg-warning);
+  --bass-at-27-inverse: var(--bass-inverse--fg-warning);
+  --bass-at-27-inverse-inset: var(--bass-inverse--fg-warning);
+  --bass-at-27-brand: var(--bass-brand--fg-warning);
+  --bass-at-27-brand-soft: var(--bass-page--fg-warning);
+  --bass-at-27-glow: var(--bass-glow--fg-warning);
+  --bass-at-27-success-soft: var(--bass-page--fg-warning);
+  --bass-at-27-warning-soft: var(--bass-page--fg-warning);
+  --bass-at-27-error-soft: var(--bass-page--fg-warning);
+  --bass-at-27-info-soft: var(--bass-page--fg-warning);
+  --bass-at-27-error: var(--bass-error--fg-warning);
+  --bass-at-27-scrim: var(--bass-error--fg-warning);
+  --bass-at-28-page: var(--bass-page--fg-error);
+  --bass-at-28-card: var(--bass-page--fg-error);
+  --bass-at-28-inset: var(--bass-page--fg-error);
+  --bass-at-28-inverse: var(--bass-inverse--fg-error);
+  --bass-at-28-inverse-inset: var(--bass-inverse--fg-error);
+  --bass-at-28-brand: var(--bass-brand--fg-error);
+  --bass-at-28-brand-soft: var(--bass-page--fg-error);
+  --bass-at-28-glow: var(--bass-glow--fg-error);
+  --bass-at-28-success-soft: var(--bass-page--fg-error);
+  --bass-at-28-warning-soft: var(--bass-page--fg-error);
+  --bass-at-28-error-soft: var(--bass-page--fg-error);
+  --bass-at-28-info-soft: var(--bass-page--fg-error);
+  --bass-at-28-error: var(--bass-error--fg-error);
+  --bass-at-28-scrim: var(--bass-error--fg-error);
+  --bass-at-29-page: var(--bass-page--fg-info);
+  --bass-at-29-card: var(--bass-page--fg-info);
+  --bass-at-29-inset: var(--bass-page--fg-info);
+  --bass-at-29-inverse: var(--bass-inverse--fg-info);
+  --bass-at-29-inverse-inset: var(--bass-inverse--fg-info);
+  --bass-at-29-brand: var(--bass-brand--fg-info);
+  --bass-at-29-brand-soft: var(--bass-page--fg-info);
+  --bass-at-29-glow: var(--bass-glow--fg-info);
+  --bass-at-29-success-soft: var(--bass-page--fg-info);
+  --bass-at-29-warning-soft: var(--bass-page--fg-info);
+  --bass-at-29-error-soft: var(--bass-page--fg-info);
+  --bass-at-29-info-soft: var(--bass-page--fg-info);
+  --bass-at-29-error: var(--bass-error--fg-info);
+  --bass-at-29-scrim: var(--bass-error--fg-info);
+  --bass-at-30-page: var(--bass-page--fg-disabled);
+  --bass-at-30-card: var(--bass-page--fg-disabled);
+  --bass-at-30-inset: var(--bass-inset--fg-disabled);
+  --bass-at-30-inverse: var(--bass-inverse--fg-disabled);
+  --bass-at-30-inverse-inset: var(--bass-page--fg-disabled);
+  --bass-at-30-brand: var(--bass-brand--fg-disabled);
+  --bass-at-30-brand-soft: var(--bass-inset--fg-disabled);
+  --bass-at-30-glow: var(--bass-glow--fg-disabled);
+  --bass-at-30-success-soft: var(--bass-inset--fg-disabled);
+  --bass-at-30-warning-soft: var(--bass-inset--fg-disabled);
+  --bass-at-30-error-soft: var(--bass-inset--fg-disabled);
+  --bass-at-30-info-soft: var(--bass-inset--fg-disabled);
+  --bass-at-30-error: var(--bass-error--fg-disabled);
+  --bass-at-30-scrim: var(--bass-scrim--fg-disabled);
+  --bass-at-31-page: var(--bass-page--border-strong);
+  --bass-at-31-card: var(--bass-page--border-strong);
+  --bass-at-31-inset: var(--bass-inset--border-strong);
+  --bass-at-31-inverse: var(--bass-inverse--border-strong);
+  --bass-at-31-inverse-inset: var(--bass-inverse--border-strong);
+  --bass-at-31-brand: var(--bass-brand--border-strong);
+  --bass-at-31-brand-soft: var(--bass-brand-soft--border-strong);
+  --bass-at-31-glow: var(--bass-glow--border-strong);
+  --bass-at-31-success-soft: var(--bass-brand-soft--border-strong);
+  --bass-at-31-warning-soft: var(--bass-warning-soft--border-strong);
+  --bass-at-31-error-soft: var(--bass-error-soft--border-strong);
+  --bass-at-31-info-soft: var(--bass-info-soft--border-strong);
+  --bass-at-31-error: var(--bass-error--border-strong);
+  --bass-at-31-scrim: var(--bass-error--border-strong);
+  --bass-at-32-page: var(--bass-page--border-subtle);
+  --bass-at-32-card: var(--bass-card--border-subtle);
+  --bass-at-32-inset: var(--bass-inset--border-subtle);
+  --bass-at-32-inverse: var(--bass-inverse--border-subtle);
+  --bass-at-32-inverse-inset: var(--bass-inverse-inset--border-subtle);
+  --bass-at-32-brand: var(--bass-brand--border-subtle);
+  --bass-at-32-brand-soft: var(--bass-brand-soft--border-subtle);
+  --bass-at-32-glow: var(--bass-glow--border-subtle);
+  --bass-at-32-success-soft: var(--bass-brand-soft--border-subtle);
+  --bass-at-32-warning-soft: var(--bass-warning-soft--border-subtle);
+  --bass-at-32-error-soft: var(--bass-error-soft--border-subtle);
+  --bass-at-32-info-soft: var(--bass-info-soft--border-subtle);
+  --bass-at-32-error: var(--bass-error--border-subtle);
+  --bass-at-32-scrim: var(--bass-scrim--border-subtle);
+  --bass-at-33-page: var(--bass-page--border-error);
+  --bass-at-33-card: var(--bass-page--border-error);
+  --bass-at-33-inset: var(--bass-page--border-error);
+  --bass-at-33-inverse: var(--bass-inverse--border-error);
+  --bass-at-33-inverse-inset: var(--bass-inverse--border-error);
+  --bass-at-33-brand: var(--bass-brand--border-error);
+  --bass-at-33-brand-soft: var(--bass-page--border-error);
+  --bass-at-33-glow: var(--bass-glow--border-error);
+  --bass-at-33-success-soft: var(--bass-page--border-error);
+  --bass-at-33-warning-soft: var(--bass-page--border-error);
+  --bass-at-33-error-soft: var(--bass-page--border-error);
+  --bass-at-33-info-soft: var(--bass-page--border-error);
+  --bass-at-33-error: var(--bass-error--border-error);
+  --bass-at-33-scrim: var(--bass-error--border-error);
+  --bass-at-34-page: var(--bass-page--bg);
+  --bass-at-34-card: var(--bass-card--bg);
+  --bass-at-34-inset: var(--bass-inset--bg);
+  --bass-at-34-inverse: var(--bass-inverse--bg);
+  --bass-at-34-inverse-inset: var(--bass-inverse-inset--bg);
+  --bass-at-34-brand: var(--bass-brand--bg);
+  --bass-at-34-brand-soft: var(--bass-brand-soft--bg);
+  --bass-at-34-glow: var(--bass-glow--bg);
+  --bass-at-34-success-soft: var(--bass-success-soft--bg);
+  --bass-at-34-warning-soft: var(--bass-warning-soft--bg);
+  --bass-at-34-error-soft: var(--bass-error-soft--bg);
+  --bass-at-34-info-soft: var(--bass-info-soft--bg);
+  --bass-at-34-error: var(--bass-error--bg);
+  --bass-at-34-scrim: var(--bass-scrim--bg);
+  --bass-at-35-page: var(--bass-page--image);
+  --bass-at-35-card: var(--bass-page--image);
+  --bass-at-35-inset: var(--bass-page--image);
+  --bass-at-35-inverse: var(--bass-page--image);
+  --bass-at-35-inverse-inset: var(--bass-page--image);
+  --bass-at-35-brand: var(--bass-page--image);
+  --bass-at-35-brand-soft: var(--bass-page--image);
+  --bass-at-35-glow: var(--bass-glow--image);
+  --bass-at-35-success-soft: var(--bass-page--image);
+  --bass-at-35-warning-soft: var(--bass-page--image);
+  --bass-at-35-error-soft: var(--bass-page--image);
+  --bass-at-35-info-soft: var(--bass-page--image);
+  --bass-at-35-error: var(--bass-page--image);
+  --bass-at-35-scrim: var(--bass-page--image);
+  --bass-step-50: 50%; --bass-step-51: 51%; --bass-step-52: 52%; --bass-step-53: 53%; --bass-step-54: 54%; --bass-step-55: 55%; --bass-step-56: 56%; --bass-step-57: 57%; --bass-step-58: 58%; --bass-step-59: 59%; --bass-step-60: 60%; --bass-step-61: 61%; --bass-step-62: 62%; --bass-step-63: 63%; --bass-step-64: 64%; --bass-step-65: 65%; --bass-step-66: 66%; --bass-step-67: 67%; --bass-step-68: 68%; --bass-step-69: 69%; --bass-step-70: 70%; --bass-step-71: 71%; --bass-step-72: 72%; --bass-step-73: 73%; --bass-step-74: 74%; --bass-step-75: 75%; --bass-step-76: 76%; --bass-step-77: 77%; --bass-step-78: 78%; --bass-step-79: 79%; --bass-step-80: 80%; --bass-step-81: 81%; --bass-step-82: 82%; --bass-step-83: 83%; --bass-step-84: 84%; --bass-step-85: 85%; --bass-step-86: 86%; --bass-step-87: 87%; --bass-step-88: 88%; --bass-step-89: 89%; --bass-step-90: 90%; --bass-step-91: 91%; --bass-step-92: 92%; --bass-step-93: 93%; --bass-step-94: 94%; --bass-step-95: 95%; --bass-step-96: 96%; --bass-step-97: 97%; --bass-step-98: 98%; --bass-step-99: 99%;
 }
 
 @theme inline {
@@ -1131,608 +1061,76 @@
 
 @theme { --shadow-floating: initial; }
 
-@utility bg-page {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: page;
-  --bass-hover: var(--bass-page--hover);
-  --bass-hover-image: var(--bass-page--hover-image);
-  --bass-fg-strong: var(--bass-page--fg-strong);
-  --bass-fg-muted: var(--bass-page--fg-muted);
-  --bass-fg-brand: var(--bass-page--fg-brand);
-  --bass-fg-success: var(--bass-page--fg-success);
-  --bass-fg-warning: var(--bass-page--fg-warning);
-  --bass-fg-error: var(--bass-page--fg-error);
-  --bass-fg-info: var(--bass-page--fg-info);
-  --bass-fg-disabled: var(--bass-page--fg-disabled);
-  --bass-border-strong: var(--bass-page--border-strong);
-  --bass-border-subtle: var(--bass-page--border-subtle);
-  --bass-border-error: var(--bass-page--border-error);
-  background-color: var(--bass-page--bg);
-  background-image: var(--bass-page--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-card {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: card;
-  --bass-hover: var(--bass-card--hover);
-  --bass-hover-image: var(--bass-card--hover-image);
-  --bass-fg-strong: var(--bass-card--fg-strong);
-  --bass-fg-muted: var(--bass-card--fg-muted);
-  --bass-fg-brand: var(--bass-card--fg-brand);
-  --bass-fg-success: var(--bass-card--fg-success);
-  --bass-fg-warning: var(--bass-card--fg-warning);
-  --bass-fg-error: var(--bass-card--fg-error);
-  --bass-fg-info: var(--bass-card--fg-info);
-  --bass-fg-disabled: var(--bass-card--fg-disabled);
-  --bass-border-strong: var(--bass-card--border-strong);
-  --bass-border-subtle: var(--bass-card--border-subtle);
-  --bass-border-error: var(--bass-card--border-error);
-  background-color: var(--bass-card--bg);
-  background-image: var(--bass-card--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-inset {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: inset;
-  --bass-hover: var(--bass-inset--hover);
-  --bass-hover-image: var(--bass-inset--hover-image);
-  --bass-fg-strong: var(--bass-inset--fg-strong);
-  --bass-fg-muted: var(--bass-inset--fg-muted);
-  --bass-fg-brand: var(--bass-inset--fg-brand);
-  --bass-fg-success: var(--bass-inset--fg-success);
-  --bass-fg-warning: var(--bass-inset--fg-warning);
-  --bass-fg-error: var(--bass-inset--fg-error);
-  --bass-fg-info: var(--bass-inset--fg-info);
-  --bass-fg-disabled: var(--bass-inset--fg-disabled);
-  --bass-border-strong: var(--bass-inset--border-strong);
-  --bass-border-subtle: var(--bass-inset--border-subtle);
-  --bass-border-error: var(--bass-inset--border-error);
-  background-color: var(--bass-inset--bg);
-  background-image: var(--bass-inset--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-inverse {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-card--bg);
-  --bass-on-secondary-image: var(--bass-card--image);
-  --bass-on-secondary-hover: var(--bass-card--hover);
-  --bass-on-secondary-hover-image: var(--bass-card--hover-image);
-  --bass-on-secondary-fg: var(--bass-card--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: inverse;
-  --bass-hover: var(--bass-inverse--hover);
-  --bass-hover-image: var(--bass-inverse--hover-image);
-  --bass-fg-strong: var(--bass-inverse--fg-strong);
-  --bass-fg-muted: var(--bass-inverse--fg-muted);
-  --bass-fg-brand: var(--bass-inverse--fg-brand);
-  --bass-fg-success: var(--bass-inverse--fg-success);
-  --bass-fg-warning: var(--bass-inverse--fg-warning);
-  --bass-fg-error: var(--bass-inverse--fg-error);
-  --bass-fg-info: var(--bass-inverse--fg-info);
-  --bass-fg-disabled: var(--bass-inverse--fg-disabled);
-  --bass-border-strong: var(--bass-inverse--border-strong);
-  --bass-border-subtle: var(--bass-inverse--border-subtle);
-  --bass-border-error: var(--bass-inverse--border-error);
-  background-color: var(--bass-inverse--bg);
-  background-image: var(--bass-inverse--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-inverse-inset {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-card--bg);
-  --bass-on-secondary-image: var(--bass-card--image);
-  --bass-on-secondary-hover: var(--bass-card--hover);
-  --bass-on-secondary-hover-image: var(--bass-card--hover-image);
-  --bass-on-secondary-fg: var(--bass-card--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: inverse-inset;
-  --bass-hover: var(--bass-inverse-inset--hover);
-  --bass-hover-image: var(--bass-inverse-inset--hover-image);
-  --bass-fg-strong: var(--bass-inverse-inset--fg-strong);
-  --bass-fg-muted: var(--bass-inverse-inset--fg-muted);
-  --bass-fg-brand: var(--bass-inverse-inset--fg-brand);
-  --bass-fg-success: var(--bass-inverse-inset--fg-success);
-  --bass-fg-warning: var(--bass-inverse-inset--fg-warning);
-  --bass-fg-error: var(--bass-inverse-inset--fg-error);
-  --bass-fg-info: var(--bass-inverse-inset--fg-info);
-  --bass-fg-disabled: var(--bass-inverse-inset--fg-disabled);
-  --bass-border-strong: var(--bass-inverse-inset--border-strong);
-  --bass-border-subtle: var(--bass-inverse-inset--border-subtle);
-  --bass-border-error: var(--bass-inverse-inset--border-error);
-  background-color: var(--bass-inverse-inset--bg);
-  background-image: var(--bass-inverse-inset--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-brand {
-  --bass-on-primary-bg: var(--bass-card--bg);
-  --bass-on-primary-image: var(--bass-card--image);
-  --bass-on-primary-hover: var(--bass-card--hover);
-  --bass-on-primary-hover-image: var(--bass-card--hover-image);
-  --bass-on-primary-fg: var(--bass-card--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-card--bg);
-  --bass-on-danger-image: var(--bass-card--image);
-  --bass-on-danger-hover: var(--bass-card--hover);
-  --bass-on-danger-hover-image: var(--bass-card--hover-image);
-  --bass-on-danger-fg: var(--bass-card--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: brand;
-  --bass-hover: var(--bass-brand--hover);
-  --bass-hover-image: var(--bass-brand--hover-image);
-  --bass-fg-strong: var(--bass-brand--fg-strong);
-  --bass-fg-muted: var(--bass-brand--fg-muted);
-  --bass-fg-brand: var(--bass-brand--fg-brand);
-  --bass-fg-success: var(--bass-brand--fg-success);
-  --bass-fg-warning: var(--bass-brand--fg-warning);
-  --bass-fg-error: var(--bass-brand--fg-error);
-  --bass-fg-info: var(--bass-brand--fg-info);
-  --bass-fg-disabled: var(--bass-brand--fg-disabled);
-  --bass-border-strong: var(--bass-brand--border-strong);
-  --bass-border-subtle: var(--bass-brand--border-subtle);
-  --bass-border-error: var(--bass-brand--border-error);
-  background-color: var(--bass-brand--bg);
-  background-image: var(--bass-brand--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-brand-soft {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: brand-soft;
-  --bass-hover: var(--bass-brand-soft--hover);
-  --bass-hover-image: var(--bass-brand-soft--hover-image);
-  --bass-fg-strong: var(--bass-brand-soft--fg-strong);
-  --bass-fg-muted: var(--bass-brand-soft--fg-muted);
-  --bass-fg-brand: var(--bass-brand-soft--fg-brand);
-  --bass-fg-success: var(--bass-brand-soft--fg-success);
-  --bass-fg-warning: var(--bass-brand-soft--fg-warning);
-  --bass-fg-error: var(--bass-brand-soft--fg-error);
-  --bass-fg-info: var(--bass-brand-soft--fg-info);
-  --bass-fg-disabled: var(--bass-brand-soft--fg-disabled);
-  --bass-border-strong: var(--bass-brand-soft--border-strong);
-  --bass-border-subtle: var(--bass-brand-soft--border-subtle);
-  --bass-border-error: var(--bass-brand-soft--border-error);
-  background-color: var(--bass-brand-soft--bg);
-  background-image: var(--bass-brand-soft--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-glow {
-  --bass-on-primary-bg: var(--bass-glow--on-primary-bg);
-  --bass-on-primary-image: var(--bass-glow--on-primary-image);
-  --bass-on-primary-hover: var(--bass-glow--on-primary-hover);
-  --bass-on-primary-hover-image: var(--bass-glow--on-primary-hover-image);
-  --bass-on-primary-fg: var(--bass-glow--on-primary-fg);
-  --bass-on-secondary-bg: var(--bass-card--bg);
-  --bass-on-secondary-image: var(--bass-card--image);
-  --bass-on-secondary-hover: var(--bass-card--hover);
-  --bass-on-secondary-hover-image: var(--bass-card--hover-image);
-  --bass-on-secondary-fg: var(--bass-card--fg-strong);
-  --bass-on-danger-bg: var(--bass-glow--on-danger-bg);
-  --bass-on-danger-image: var(--bass-glow--on-danger-image);
-  --bass-on-danger-hover: var(--bass-glow--on-danger-hover);
-  --bass-on-danger-hover-image: var(--bass-glow--on-danger-hover-image);
-  --bass-on-danger-fg: var(--bass-glow--on-danger-fg);
-  --bass-on-celebrate-bg: var(--bass-glow--on-celebrate-bg);
-  --bass-on-celebrate-image: var(--bass-glow--on-celebrate-image);
-  --bass-on-celebrate-hover: var(--bass-glow--on-celebrate-hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--on-celebrate-hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--on-celebrate-fg);
-  --bass-surface: glow;
-  --bass-hover: var(--bass-glow--hover);
-  --bass-hover-image: var(--bass-glow--hover-image);
-  --bass-fg-strong: var(--bass-glow--fg-strong);
-  --bass-fg-muted: var(--bass-glow--fg-muted);
-  --bass-fg-brand: var(--bass-glow--fg-brand);
-  --bass-fg-success: var(--bass-glow--fg-success);
-  --bass-fg-warning: var(--bass-glow--fg-warning);
-  --bass-fg-error: var(--bass-glow--fg-error);
-  --bass-fg-info: var(--bass-glow--fg-info);
-  --bass-fg-disabled: var(--bass-glow--fg-disabled);
-  --bass-border-strong: var(--bass-glow--border-strong);
-  --bass-border-subtle: var(--bass-glow--border-subtle);
-  --bass-border-error: var(--bass-glow--border-error);
-  background-color: var(--bass-glow--bg);
-  background-image: var(--bass-glow--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-success-soft {
-  --bass-on-primary-bg: var(--bass-brand--bg);
-  --bass-on-primary-image: var(--bass-brand--image);
-  --bass-on-primary-hover: var(--bass-brand--hover);
-  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
-  --bass-on-primary-fg: var(--bass-brand--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: success-soft;
-  --bass-hover: var(--bass-success-soft--hover);
-  --bass-hover-image: var(--bass-success-soft--hover-image);
-  --bass-fg-strong: var(--bass-success-soft--fg-strong);
-  --bass-fg-muted: var(--bass-success-soft--fg-muted);
-  --bass-fg-brand: var(--bass-success-soft--fg-brand);
-  --bass-fg-success: var(--bass-success-soft--fg-success);
-  --bass-fg-warning: var(--bass-success-soft--fg-warning);
-  --bass-fg-error: var(--bass-success-soft--fg-error);
-  --bass-fg-info: var(--bass-success-soft--fg-info);
-  --bass-fg-disabled: var(--bass-success-soft--fg-disabled);
-  --bass-border-strong: var(--bass-success-soft--border-strong);
-  --bass-border-subtle: var(--bass-success-soft--border-subtle);
-  --bass-border-error: var(--bass-success-soft--border-error);
-  background-color: var(--bass-success-soft--bg);
-  background-image: var(--bass-success-soft--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-warning-soft {
-  --bass-on-primary-bg: var(--bass-inverse--bg);
-  --bass-on-primary-image: var(--bass-inverse--image);
-  --bass-on-primary-hover: var(--bass-inverse--hover);
-  --bass-on-primary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-primary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: warning-soft;
-  --bass-hover: var(--bass-warning-soft--hover);
-  --bass-hover-image: var(--bass-warning-soft--hover-image);
-  --bass-fg-strong: var(--bass-warning-soft--fg-strong);
-  --bass-fg-muted: var(--bass-warning-soft--fg-muted);
-  --bass-fg-brand: var(--bass-warning-soft--fg-brand);
-  --bass-fg-success: var(--bass-warning-soft--fg-success);
-  --bass-fg-warning: var(--bass-warning-soft--fg-warning);
-  --bass-fg-error: var(--bass-warning-soft--fg-error);
-  --bass-fg-info: var(--bass-warning-soft--fg-info);
-  --bass-fg-disabled: var(--bass-warning-soft--fg-disabled);
-  --bass-border-strong: var(--bass-warning-soft--border-strong);
-  --bass-border-subtle: var(--bass-warning-soft--border-subtle);
-  --bass-border-error: var(--bass-warning-soft--border-error);
-  background-color: var(--bass-warning-soft--bg);
-  background-image: var(--bass-warning-soft--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-error-soft {
-  --bass-on-primary-bg: var(--bass-error--bg);
-  --bass-on-primary-image: var(--bass-error--image);
-  --bass-on-primary-hover: var(--bass-error--hover);
-  --bass-on-primary-hover-image: var(--bass-error--hover-image);
-  --bass-on-primary-fg: var(--bass-error--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: error-soft;
-  --bass-hover: var(--bass-error-soft--hover);
-  --bass-hover-image: var(--bass-error-soft--hover-image);
-  --bass-fg-strong: var(--bass-error-soft--fg-strong);
-  --bass-fg-muted: var(--bass-error-soft--fg-muted);
-  --bass-fg-brand: var(--bass-error-soft--fg-brand);
-  --bass-fg-success: var(--bass-error-soft--fg-success);
-  --bass-fg-warning: var(--bass-error-soft--fg-warning);
-  --bass-fg-error: var(--bass-error-soft--fg-error);
-  --bass-fg-info: var(--bass-error-soft--fg-info);
-  --bass-fg-disabled: var(--bass-error-soft--fg-disabled);
-  --bass-border-strong: var(--bass-error-soft--border-strong);
-  --bass-border-subtle: var(--bass-error-soft--border-subtle);
-  --bass-border-error: var(--bass-error-soft--border-error);
-  background-color: var(--bass-error-soft--bg);
-  background-image: var(--bass-error-soft--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-info-soft {
-  --bass-on-primary-bg: var(--bass-inverse--bg);
-  --bass-on-primary-image: var(--bass-inverse--image);
-  --bass-on-primary-hover: var(--bass-inverse--hover);
-  --bass-on-primary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-primary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: info-soft;
-  --bass-hover: var(--bass-info-soft--hover);
-  --bass-hover-image: var(--bass-info-soft--hover-image);
-  --bass-fg-strong: var(--bass-info-soft--fg-strong);
-  --bass-fg-muted: var(--bass-info-soft--fg-muted);
-  --bass-fg-brand: var(--bass-info-soft--fg-brand);
-  --bass-fg-success: var(--bass-info-soft--fg-success);
-  --bass-fg-warning: var(--bass-info-soft--fg-warning);
-  --bass-fg-error: var(--bass-info-soft--fg-error);
-  --bass-fg-info: var(--bass-info-soft--fg-info);
-  --bass-fg-disabled: var(--bass-info-soft--fg-disabled);
-  --bass-border-strong: var(--bass-info-soft--border-strong);
-  --bass-border-subtle: var(--bass-info-soft--border-subtle);
-  --bass-border-error: var(--bass-info-soft--border-error);
-  background-color: var(--bass-info-soft--bg);
-  background-image: var(--bass-info-soft--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-error {
-  --bass-on-primary-bg: var(--bass-card--bg);
-  --bass-on-primary-image: var(--bass-card--image);
-  --bass-on-primary-hover: var(--bass-card--hover);
-  --bass-on-primary-hover-image: var(--bass-card--hover-image);
-  --bass-on-primary-fg: var(--bass-card--fg-strong);
-  --bass-on-secondary-bg: var(--bass-inverse--bg);
-  --bass-on-secondary-image: var(--bass-inverse--image);
-  --bass-on-secondary-hover: var(--bass-inverse--hover);
-  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
-  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
-  --bass-on-danger-bg: var(--bass-card--bg);
-  --bass-on-danger-image: var(--bass-card--image);
-  --bass-on-danger-hover: var(--bass-card--hover);
-  --bass-on-danger-hover-image: var(--bass-card--hover-image);
-  --bass-on-danger-fg: var(--bass-card--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: error;
-  --bass-hover: var(--bass-error--hover);
-  --bass-hover-image: var(--bass-error--hover-image);
-  --bass-fg-strong: var(--bass-error--fg-strong);
-  --bass-fg-muted: var(--bass-error--fg-muted);
-  --bass-fg-brand: var(--bass-error--fg-brand);
-  --bass-fg-success: var(--bass-error--fg-success);
-  --bass-fg-warning: var(--bass-error--fg-warning);
-  --bass-fg-error: var(--bass-error--fg-error);
-  --bass-fg-info: var(--bass-error--fg-info);
-  --bass-fg-disabled: var(--bass-error--fg-disabled);
-  --bass-border-strong: var(--bass-error--border-strong);
-  --bass-border-subtle: var(--bass-error--border-subtle);
-  --bass-border-error: var(--bass-error--border-error);
-  background-color: var(--bass-error--bg);
-  background-image: var(--bass-error--image);
-  :where(&) { color: var(--bass-fg-strong); }
-}
-
-@utility bg-scrim {
-  --bass-on-primary-bg: var(--bass-scrim--on-primary-bg);
-  --bass-on-primary-image: var(--bass-scrim--on-primary-image);
-  --bass-on-primary-hover: var(--bass-scrim--on-primary-hover);
-  --bass-on-primary-hover-image: var(--bass-scrim--on-primary-hover-image);
-  --bass-on-primary-fg: var(--bass-scrim--on-primary-fg);
-  --bass-on-secondary-bg: var(--bass-scrim--on-secondary-bg);
-  --bass-on-secondary-image: var(--bass-scrim--on-secondary-image);
-  --bass-on-secondary-hover: var(--bass-scrim--on-secondary-hover);
-  --bass-on-secondary-hover-image: var(--bass-scrim--on-secondary-hover-image);
-  --bass-on-secondary-fg: var(--bass-scrim--on-secondary-fg);
-  --bass-on-danger-bg: var(--bass-error--bg);
-  --bass-on-danger-image: var(--bass-error--image);
-  --bass-on-danger-hover: var(--bass-error--hover);
-  --bass-on-danger-hover-image: var(--bass-error--hover-image);
-  --bass-on-danger-fg: var(--bass-error--fg-strong);
-  --bass-on-celebrate-bg: var(--bass-glow--bg);
-  --bass-on-celebrate-image: var(--bass-glow--image);
-  --bass-on-celebrate-hover: var(--bass-glow--hover);
-  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
-  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
-  --bass-surface: scrim;
-  --bass-hover: var(--bass-scrim--hover);
-  --bass-hover-image: var(--bass-scrim--hover-image);
-  --bass-fg-strong: var(--bass-scrim--fg-strong);
-  --bass-fg-muted: var(--bass-scrim--fg-muted);
-  --bass-fg-brand: var(--bass-scrim--fg-brand);
-  --bass-fg-success: var(--bass-scrim--fg-success);
-  --bass-fg-warning: var(--bass-scrim--fg-warning);
-  --bass-fg-error: var(--bass-scrim--fg-error);
-  --bass-fg-info: var(--bass-scrim--fg-info);
-  --bass-fg-disabled: var(--bass-scrim--fg-disabled);
-  --bass-border-strong: var(--bass-scrim--border-strong);
-  --bass-border-subtle: var(--bass-scrim--border-subtle);
-  --bass-border-error: var(--bass-scrim--border-error);
-  background-color: var(--bass-scrim--bg);
-  background-image: var(--bass-scrim--image);
+@utility bg-* {
+  --bass-on-primary-bg: --value(--bass-at-0-*);
+  --bass-on-primary-hover: --value(--bass-at-1-*);
+  --bass-on-primary-image: --value(--bass-at-2-*);
+  --bass-on-primary-hover-image: --value(--bass-at-3-*);
+  --bass-on-primary-fg: --value(--bass-at-4-*);
+  --bass-on-secondary-bg: --value(--bass-at-5-*);
+  --bass-on-secondary-hover: --value(--bass-at-6-*);
+  --bass-on-secondary-image: --value(--bass-at-7-*);
+  --bass-on-secondary-hover-image: --value(--bass-at-8-*);
+  --bass-on-secondary-fg: --value(--bass-at-9-*);
+  --bass-on-danger-bg: --value(--bass-at-10-*);
+  --bass-on-danger-hover: --value(--bass-at-11-*);
+  --bass-on-danger-image: --value(--bass-at-12-*);
+  --bass-on-danger-hover-image: --value(--bass-at-13-*);
+  --bass-on-danger-fg: --value(--bass-at-14-*);
+  --bass-on-celebrate-bg: --value(--bass-at-15-*);
+  --bass-on-celebrate-hover: --value(--bass-at-16-*);
+  --bass-on-celebrate-image: --value(--bass-at-17-*);
+  --bass-on-celebrate-hover-image: --value(--bass-at-18-*);
+  --bass-on-celebrate-fg: --value(--bass-at-19-*);
+  --bass-surface: --value(--bass-at-20-*);
+  --bass-hover: --value(--bass-at-21-*);
+  --bass-hover-image: --value(--bass-at-22-*);
+  --bass-fg-strong: --value(--bass-at-23-*);
+  --bass-fg-muted: --value(--bass-at-24-*);
+  --bass-fg-brand: --value(--bass-at-25-*);
+  --bass-fg-success: --value(--bass-at-26-*);
+  --bass-fg-warning: --value(--bass-at-27-*);
+  --bass-fg-error: --value(--bass-at-28-*);
+  --bass-fg-info: --value(--bass-at-29-*);
+  --bass-fg-disabled: --value(--bass-at-30-*);
+  --bass-border-strong: --value(--bass-at-31-*);
+  --bass-border-subtle: --value(--bass-at-32-*);
+  --bass-border-error: --value(--bass-at-33-*);
+  background-color: --value(--bass-at-34-*);
+  background-color: color-mix(in srgb, --value(--bass-at-34-*) --modifier(--bass-step-*), transparent);
+  background-image: --value(--bass-at-35-*);
   :where(&) { color: var(--bass-fg-strong); }
 }
 
 @utility bg-action-primary {
   --bass-surface: brand;
   --bass-hover: var(--bass-on-primary-hover, var(--bass-brand--hover));
-  --bass-hover-image: var(--bass-on-primary-hover-image, var(--bass-brand--hover-image));
-  --bass-fg-strong: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-muted: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-brand: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-success: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-warning: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-error: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-info: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-fg-disabled: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-border-strong: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-border-subtle: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
-  --bass-border-error: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-hover-image: var(--bass-on-primary-hover-image, var(--bass-page--hover-image));
+  --bass-fg-strong: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-muted: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-brand: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-success: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-warning: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-error: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-info: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-disabled: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-border-strong: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-border-subtle: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
+  --bass-border-error: var(--bass-on-primary-fg, var(--bass-inverse--fg-strong));
   background-color: var(--bass-on-primary-bg, var(--bass-brand--bg));
-  background-image: var(--bass-on-primary-image, var(--bass-brand--image));
+  background-image: var(--bass-on-primary-image, var(--bass-page--image));
   :where(&) { color: var(--bass-fg-strong); }
-  @container style(--bass-surface: page) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: card) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: inset) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: inverse) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: inverse-inset) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: brand) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: brand-soft) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: light) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: dark) { --bass-surface: page; --bass-hover: var(--bass-page--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-page--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-page--bg); background-image: var(--bass-page--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: colorblind) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: success-soft) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
-  @container style(--bass-surface: warning-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: error-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: info-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: error) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: scrim) and style(--bass-mode: light) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: scrim) and style(--bass-mode: dark) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: scrim) and style(--bass-mode: colorblind) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: brand-soft) or style(--bass-surface: success-soft) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-page--image); }
+  @container style(--bass-surface: brand) or style(--bass-surface: error) or (style(--bass-surface: scrim) and style(--bass-mode: light)) or (style(--bass-surface: scrim) and style(--bass-mode: colorblind)) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-page--image); }
+  @container (style(--bass-surface: glow) and style(--bass-mode: light)) or (style(--bass-surface: glow) and style(--bass-mode: colorblind)) or style(--bass-surface: warning-soft) or style(--bass-surface: info-soft) or (style(--bass-surface: scrim) and style(--bass-mode: dark)) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-page--image); }
+  @container (style(--bass-surface: glow) and style(--bass-mode: dark)) { --bass-surface: page; --bass-hover: var(--bass-page--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-page--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-page--bg); background-image: var(--bass-page--image); }
+  @container style(--bass-surface: error-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-page--image); }
 }
 
 @utility bg-action-secondary {
   --bass-surface: inverse;
   --bass-hover: var(--bass-on-secondary-hover, var(--bass-inverse--hover));
-  --bass-hover-image: var(--bass-on-secondary-hover-image, var(--bass-inverse--hover-image));
+  --bass-hover-image: var(--bass-on-secondary-hover-image, var(--bass-page--hover-image));
   --bass-fg-strong: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
   --bass-fg-muted: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
   --bass-fg-brand: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
@@ -1745,30 +1143,16 @@
   --bass-border-subtle: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
   --bass-border-error: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
   background-color: var(--bass-on-secondary-bg, var(--bass-inverse--bg));
-  background-image: var(--bass-on-secondary-image, var(--bass-inverse--image));
+  background-image: var(--bass-on-secondary-image, var(--bass-page--image));
   :where(&) { color: var(--bass-fg-strong); }
-  @container style(--bass-surface: page) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: card) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: inset) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: inverse) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: inverse-inset) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: brand) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: brand-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: glow) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: success-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: warning-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: error-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: info-soft) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: error) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: scrim) and style(--bass-mode: light) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: scrim) and style(--bass-mode: dark) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: scrim) and style(--bass-mode: colorblind) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: brand) or style(--bass-surface: brand-soft) or style(--bass-surface: success-soft) or style(--bass-surface: warning-soft) or style(--bass-surface: error-soft) or style(--bass-surface: info-soft) or style(--bass-surface: error) or (style(--bass-surface: scrim) and style(--bass-mode: dark)) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-page--image); }
+  @container style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: glow) or (style(--bass-surface: scrim) and style(--bass-mode: light)) or (style(--bass-surface: scrim) and style(--bass-mode: colorblind)) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-page--image); }
 }
 
 @utility bg-action-danger {
   --bass-surface: error;
   --bass-hover: var(--bass-on-danger-hover, var(--bass-error--hover));
-  --bass-hover-image: var(--bass-on-danger-hover-image, var(--bass-error--hover-image));
+  --bass-hover-image: var(--bass-on-danger-hover-image, var(--bass-page--hover-image));
   --bass-fg-strong: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
   --bass-fg-muted: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
   --bass-fg-brand: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
@@ -1781,24 +1165,12 @@
   --bass-border-subtle: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
   --bass-border-error: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
   background-color: var(--bass-on-danger-bg, var(--bass-error--bg));
-  background-image: var(--bass-on-danger-image, var(--bass-error--image));
+  background-image: var(--bass-on-danger-image, var(--bass-page--image));
   :where(&) { color: var(--bass-fg-strong); }
-  @container style(--bass-surface: page) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: card) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: inset) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: inverse) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: inverse-inset) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: brand) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: brand-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: light) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: dark) { --bass-surface: page; --bass-hover: var(--bass-page--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-page--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-page--bg); background-image: var(--bass-page--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: colorblind) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: success-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: warning-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: error-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: info-soft) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
-  @container style(--bass-surface: error) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-card--hover-image); --bass-fg-strong: var(--bass-card--fg-strong); --bass-fg-muted: var(--bass-card--fg-muted); --bass-fg-brand: var(--bass-card--fg-brand); --bass-fg-success: var(--bass-card--fg-success); --bass-fg-warning: var(--bass-card--fg-warning); --bass-fg-error: var(--bass-card--fg-error); --bass-fg-info: var(--bass-card--fg-info); --bass-fg-disabled: var(--bass-card--fg-disabled); --bass-border-strong: var(--bass-card--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-card--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-card--image); }
-  @container style(--bass-surface: scrim) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: brand-soft) or style(--bass-surface: success-soft) or style(--bass-surface: warning-soft) or style(--bass-surface: error-soft) or style(--bass-surface: info-soft) or style(--bass-surface: scrim) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-page--image); }
+  @container style(--bass-surface: brand) or style(--bass-surface: error) { --bass-surface: card; --bass-hover: var(--bass-card--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-card--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-card--bg); background-image: var(--bass-page--image); }
+  @container (style(--bass-surface: glow) and style(--bass-mode: light)) or (style(--bass-surface: glow) and style(--bass-mode: colorblind)) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-page--image); }
+  @container (style(--bass-surface: glow) and style(--bass-mode: dark)) { --bass-surface: page; --bass-hover: var(--bass-page--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-page--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-page--bg); background-image: var(--bass-page--image); }
 }
 
 @utility bg-action-celebrate {
@@ -1819,22 +1191,9 @@
   background-color: var(--bass-on-celebrate-bg, var(--bass-glow--bg));
   background-image: var(--bass-on-celebrate-image, var(--bass-glow--image));
   :where(&) { color: var(--bass-fg-strong); }
-  @container style(--bass-surface: page) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: card) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: inset) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: inverse) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: inverse-inset) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: brand) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: brand-soft) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: light) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: dark) { --bass-surface: page; --bass-hover: var(--bass-page--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-page--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-page--bg); background-image: var(--bass-page--image); }
-  @container style(--bass-surface: glow) and style(--bass-mode: colorblind) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
-  @container style(--bass-surface: success-soft) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: warning-soft) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: error-soft) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: info-soft) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: error) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
-  @container style(--bass-surface: scrim) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: brand) or style(--bass-surface: brand-soft) or style(--bass-surface: success-soft) or style(--bass-surface: warning-soft) or style(--bass-surface: error-soft) or style(--bass-surface: info-soft) or style(--bass-surface: error) or style(--bass-surface: scrim) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
+  @container (style(--bass-surface: glow) and style(--bass-mode: light)) or (style(--bass-surface: glow) and style(--bass-mode: colorblind)) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-page--image); }
+  @container (style(--bass-surface: glow) and style(--bass-mode: dark)) { --bass-surface: page; --bass-hover: var(--bass-page--hover); --bass-hover-image: var(--bass-page--hover-image); --bass-fg-strong: var(--bass-page--fg-strong); --bass-fg-muted: var(--bass-page--fg-muted); --bass-fg-brand: var(--bass-page--fg-brand); --bass-fg-success: var(--bass-page--fg-success); --bass-fg-warning: var(--bass-page--fg-warning); --bass-fg-error: var(--bass-page--fg-error); --bass-fg-info: var(--bass-page--fg-info); --bass-fg-disabled: var(--bass-page--fg-disabled); --bass-border-strong: var(--bass-page--border-strong); --bass-border-subtle: var(--bass-page--border-subtle); --bass-border-error: var(--bass-page--border-error); background-color: var(--bass-page--bg); background-image: var(--bass-page--image); }
 }
 
 @utility fg-* {
@@ -1850,39 +1209,13 @@
 @utility shadow-raised {
   --tw-shadow: var(--bass-page--shadow-raised);
   box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
-  @container style(--bass-surface: page) { --tw-shadow: var(--bass-page--shadow-raised); }
-  @container style(--bass-surface: card) { --tw-shadow: var(--bass-card--shadow-raised); }
-  @container style(--bass-surface: inset) { --tw-shadow: var(--bass-inset--shadow-raised); }
-  @container style(--bass-surface: inverse) { --tw-shadow: var(--bass-inverse--shadow-raised); }
-  @container style(--bass-surface: inverse-inset) { --tw-shadow: var(--bass-inverse-inset--shadow-raised); }
-  @container style(--bass-surface: brand) { --tw-shadow: var(--bass-brand--shadow-raised); }
-  @container style(--bass-surface: brand-soft) { --tw-shadow: var(--bass-brand-soft--shadow-raised); }
-  @container style(--bass-surface: glow) { --tw-shadow: var(--bass-glow--shadow-raised); }
-  @container style(--bass-surface: success-soft) { --tw-shadow: var(--bass-success-soft--shadow-raised); }
-  @container style(--bass-surface: warning-soft) { --tw-shadow: var(--bass-warning-soft--shadow-raised); }
-  @container style(--bass-surface: error-soft) { --tw-shadow: var(--bass-error-soft--shadow-raised); }
-  @container style(--bass-surface: info-soft) { --tw-shadow: var(--bass-info-soft--shadow-raised); }
-  @container style(--bass-surface: error) { --tw-shadow: var(--bass-error--shadow-raised); }
-  @container style(--bass-surface: scrim) { --tw-shadow: var(--bass-scrim--shadow-raised); }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: brand) or style(--bass-surface: brand-soft) or style(--bass-surface: glow) or style(--bass-surface: success-soft) or style(--bass-surface: warning-soft) or style(--bass-surface: error-soft) or style(--bass-surface: info-soft) or style(--bass-surface: error) or style(--bass-surface: scrim) { --tw-shadow: var(--bass-page--shadow-raised); }
 }
 
 @utility shadow-floating {
   --tw-shadow: var(--bass-page--shadow-floating);
   box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
-  @container style(--bass-surface: page) { --tw-shadow: var(--bass-page--shadow-floating); }
-  @container style(--bass-surface: card) { --tw-shadow: var(--bass-card--shadow-floating); }
-  @container style(--bass-surface: inset) { --tw-shadow: var(--bass-inset--shadow-floating); }
-  @container style(--bass-surface: inverse) { --tw-shadow: var(--bass-inverse--shadow-floating); }
-  @container style(--bass-surface: inverse-inset) { --tw-shadow: var(--bass-inverse-inset--shadow-floating); }
-  @container style(--bass-surface: brand) { --tw-shadow: var(--bass-brand--shadow-floating); }
-  @container style(--bass-surface: brand-soft) { --tw-shadow: var(--bass-brand-soft--shadow-floating); }
-  @container style(--bass-surface: glow) { --tw-shadow: var(--bass-glow--shadow-floating); }
-  @container style(--bass-surface: success-soft) { --tw-shadow: var(--bass-success-soft--shadow-floating); }
-  @container style(--bass-surface: warning-soft) { --tw-shadow: var(--bass-warning-soft--shadow-floating); }
-  @container style(--bass-surface: error-soft) { --tw-shadow: var(--bass-error-soft--shadow-floating); }
-  @container style(--bass-surface: info-soft) { --tw-shadow: var(--bass-info-soft--shadow-floating); }
-  @container style(--bass-surface: error) { --tw-shadow: var(--bass-error--shadow-floating); }
-  @container style(--bass-surface: scrim) { --tw-shadow: var(--bass-scrim--shadow-floating); }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: brand) or style(--bass-surface: brand-soft) or style(--bass-surface: glow) or style(--bass-surface: success-soft) or style(--bass-surface: warning-soft) or style(--bass-surface: error-soft) or style(--bass-surface: info-soft) or style(--bass-surface: error) or style(--bass-surface: scrim) { --tw-shadow: var(--bass-page--shadow-floating); }
 }
 
 @utility hoverable {
@@ -1910,18 +1243,8 @@
 
 @utility focus-ring {
   &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  @container style(--bass-surface: page) { &:focus-visible { outline-color: var(--bass-page--fg-strong); } }
-  @container style(--bass-surface: card) { &:focus-visible { outline-color: var(--bass-card--fg-strong); } }
-  @container style(--bass-surface: inset) { &:focus-visible { outline-color: var(--bass-inset--fg-strong); } }
-  @container style(--bass-surface: inverse) { &:focus-visible { outline-color: var(--bass-inverse--fg-strong); } }
-  @container style(--bass-surface: inverse-inset) { &:focus-visible { outline-color: var(--bass-inverse-inset--fg-strong); } }
-  @container style(--bass-surface: brand) { &:focus-visible { outline-color: var(--bass-brand--fg-strong); } }
-  @container style(--bass-surface: brand-soft) { &:focus-visible { outline-color: var(--bass-brand-soft--fg-strong); } }
+  @container style(--bass-surface: page) or style(--bass-surface: card) or style(--bass-surface: inset) or style(--bass-surface: brand-soft) or style(--bass-surface: success-soft) or style(--bass-surface: warning-soft) or style(--bass-surface: error-soft) or style(--bass-surface: info-soft) { &:focus-visible { outline-color: var(--bass-page--fg-strong); } }
+  @container style(--bass-surface: inverse) or style(--bass-surface: inverse-inset) or style(--bass-surface: brand) { &:focus-visible { outline-color: var(--bass-inverse--fg-strong); } }
   @container style(--bass-surface: glow) { &:focus-visible { outline-color: var(--bass-glow--fg-strong); } }
-  @container style(--bass-surface: success-soft) { &:focus-visible { outline-color: var(--bass-success-soft--fg-strong); } }
-  @container style(--bass-surface: warning-soft) { &:focus-visible { outline-color: var(--bass-warning-soft--fg-strong); } }
-  @container style(--bass-surface: error-soft) { &:focus-visible { outline-color: var(--bass-error-soft--fg-strong); } }
-  @container style(--bass-surface: info-soft) { &:focus-visible { outline-color: var(--bass-info-soft--fg-strong); } }
-  @container style(--bass-surface: error) { &:focus-visible { outline-color: var(--bass-error--fg-strong); } }
-  @container style(--bass-surface: scrim) { &:focus-visible { outline-color: var(--bass-scrim--fg-strong); } }
+  @container style(--bass-surface: error) or style(--bass-surface: scrim) { &:focus-visible { outline-color: var(--bass-error--fg-strong); } }
 }

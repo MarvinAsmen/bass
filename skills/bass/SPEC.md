@@ -1,4 +1,4 @@
-# BASS specification 0.2
+# BASS specification 0.3
 
 BASS stands for Background-Aware Semantic Styling. It is a concept that any design system can adopt, not a design system itself, and it is not tied to a platform or language. The rules below apply everywhere; code for a platform comes from an adapter.
 
@@ -30,7 +30,7 @@ BASS stands for Background-Aware Semantic Styling. It is a concept that any desi
 | `fixed` | Text and icon colours that are the same everywhere |
 | `minimums` | Contrast to check per role, e.g. `{ "fg-disabled": 0, "border-base-primary": 3, "action-secondary": 1 }`. Default: 4.5 for `fg`, unchecked for `border`, and 1.2 between an action and the surface it sits on. Use 1 for a quiet button that has a border |
 | `fill` | `true` fills empty values |
-| `outputs` | What `bass build` writes: `[{ "target": "swiftui", "out": "../apps/ios" }]`. Paths start at the theme file. Compose also takes `package` and `res`, the Android resource folder for the start window colour |
+| `outputs` | What `bass build` writes: `[{ "target": "swiftui", "out": "../apps/ios" }]`. Paths start at the theme file. Compose also takes `package` and `res`, the Android resource folder for the start window colour, and `"material": true` (Material components take the colours of the surface they are on, and palette colours named like Material's, such as `on-primary`, can change on the device). SwiftUI takes `"access": "public"` (for a Swift package that other modules import), `"native": true` (SwiftUI's own `.secondary`, tint and system colours follow the surface) and `"live": true` (the app can replace palette colours while it runs, with `.bassPalette`). The web targets take `"switch": "class"` (modes are classes such as `dark` instead of `data-theme`) `"full": true` (write every value of every surface, for pages that read or change them at runtime) and `"live": true` (the palette becomes CSS variables such as `--ink`, and surfaces refer to them. A page can then replace the palette at runtime, for example with a customer's colours, on `:root` or on any element) |
 
 A surface:
 
@@ -38,12 +38,12 @@ A surface:
 |---|---|
 | `$extends` | Start from another surface of the same mode and write only what differs |
 | `bg` | Required, unless it is inherited. A colour, or `{ "gradient": ["#7a1a32", "#a33226"], "angle": 90 }` |
-| `hover` | Background while hovered |
+| `hover` | Background while hovered, or `{ "surface": "accent" }` to turn into another surface |
 | `fg`, `border` | Role to colour. `fg` must contain the default text |
 | `actions` | Action to surface |
 | `shadow` | Shadows that fall **on** this surface, see below |
 
-Colours are hex, `rgb()`, `oklch()` or a basic name. Names are lowercase words joined by `-`. Surface names must not start with `action-`.
+Colours are hex, `rgb()`, `hsl()`, `oklch()` or a basic name. Names are lowercase words joined by `-`. Surface names must not start with `action-`.
 
 ### Surfaces that build on another one
 
@@ -80,7 +80,7 @@ A colour-blind mode that only swaps two colours:
 
 If a mode leaves out a surface, the values of another mode are used and `check` says so. The first surface is the starting point when an element has no surface around it.
 
-If hovering should also change the text, switch to another surface on hover (`hover:bg-contrast-primary` in Tailwind).
+If hovering should also change the text, let `hover` name another surface. The element then behaves like that surface while hovered or pressed, including everything inside.
 
 ### Shadows
 

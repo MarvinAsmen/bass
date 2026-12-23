@@ -1,11 +1,14 @@
+import path from 'node:path'
+import { temp } from './helpers.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import fs, { readFileSync } from 'node:fs'
 import { normalize, check, loadTheme, ThemeError } from '../skills/bass/scripts/theme.mjs'
 import { parse, contrast, toHex } from '../skills/bass/scripts/color.mjs'
-import { lint, usage, relevance } from '../skills/bass/scripts/lint.mjs'
+import { lint, usage, relevance, inCode } from '../skills/bass/scripts/lint.mjs'
 import { css } from '../skills/bass/scripts/adapters/css.mjs'
 import { compose, androidResources } from '../skills/bass/scripts/adapters/compose.mjs'
+import { fromMaterial } from '../skills/bass/scripts/material.mjs'
 import { swiftui } from '../skills/bass/scripts/adapters/swiftui.mjs'
 
 const redBlue = new URL('./red-blue.theme.json', import.meta.url), starter = new URL('../skills/bass/themes/default.json', import.meta.url)
@@ -136,4 +139,77 @@ test('check can tell which warnings matter for the code', () => {
 test('lint knows divide-* and ring-*', () => {
   const t = normalize(one({ a: { bg: '#fff', fg: { 'base-primary': '#000' }, border: { line: '#ddd' } } })), found = s => lint(s, t).map(w => w.message).join('|')
   assert.equal(found('<p class="divide-y divide-x-2 divide-dashed divide-line divide-line/50 ring-2 ring-inset ring-line ring-offset-2 ring-outer ring-[3px]">'), ''); assert.match(found('<p class="divide-lin">'), /no such border role/); assert.match(found('<p class="ring-lin/50">'), /no such border role/)
+})
+
+test('hover can name another surface', () => {
+  const mode = hover => ({ modes: { light: { a: { bg: 'white', hover, fg: { 'base-primary': 'black' } }, b: { bg: 'black', fg: { 'base-primary': 'white' } } } } })
+  const t = normalize(mode({ surface: 'b' })); assert.equal(t.modes.light.a.hover.surface, 'b'); assert.deepEqual(check(t), [], 'the text changes too, so nothing is hard to read')
+  assert.equal(check(normalize(mode('black'))).length, 1); assert.throws(() => normalize(mode({ surface: 'c' })), /no surface "c"/)
+})
+test('hsl colours are read', () => { for (const [text, hex] of [['hsl(0 100% 50%)', '#ff0000'], ['hsl(210deg 40% 96.1%)', '#f1f5f9'], ['hsla(120, 100%, 25%, 0.5)', '#00800080']]) assert.equal(toHex(parse(text)), hex) })
+test('lint and check know surfaces with an opacity step and the names of shadcn/ui', () => {
+  const t = normalize({ defaultText: 'foreground', modes: { light: { background: { bg: 'white', fg: { foreground: 'black', muted: '#aaa' } }, primary: { bg: 'black', fg: { foreground: 'white', muted: '#555' } } } }, outputs: [{ target: 'shadcn' }] })
+  assert.deepEqual(lint('<p class="bg-primary/90">x</p>', t), []); assert.equal(lint('<p class="bg-nothing/90">x</p>', t).length, 1)
+  const used = usage([{ name: 'a.tsx', type: 'tsx', source: '<div className="bg-primary/90"><p className="text-muted-foreground/80">x</p></div>' }], t)
+  assert.ok(used.together.has('primary/fg-muted')); assert.ok(!used.together.has('background/fg-muted'))
+})
+
+test('check finds faint text and buttons that vanish, and says what it could not judge', () => {
+  const s = (bg, fg, muted) => ({ bg, fg: { foreground: fg, muted } }), t = normalize({ defaultText: 'foreground', modes: { light: { background: s('#fff', '#000', '#666'), primary: s('#00f', '#fff', '#ddf'), card: s('#eee', '#000', '#ccc') } }, outputs: [{ target: 'shadcn' }] })
+  const button = { name: 'button.tsx', type: 'tsx', source: `const buttonVariants = cva("p-2", { variants: { variant: { default: "bg-primary text-primary-foreground shadow-xs", quiet: "bg-background", edge: "bg-primary border" } }, defaultVariants: { variant: "default" } })\nfunction Button(props) { return <button className={cn(buttonVariants(props))} /> }\nfunction Other() { return <i /> }` }
+  const found = body => inCode(t, usage([button, { name: 'a.tsx', type: 'tsx', source: body }], t)).map(x => x.message.slice(0, 34))
+  const on = x => `<div className="bg-primary">${x}</div>`
+  assert.equal(found(on('<Button>x</Button>')).length, 1); assert.equal(found(on('<Button variant="default">x</Button>')).length, 1)
+  for (const ok of ['<Button variant="quiet">x</Button>', '<Button variant="edge">x</Button>', '<Button variant={x}>x</Button>', '<Button className="bg-background">x</Button>', '<Other>x</Other>', '<Card><Button>x</Button></Card>']) assert.deepEqual(found(on(ok)), [], ok)
+  assert.equal(found('<div className="bg-background"><p className="text-muted-foreground/40">x</p></div>').length, 1)
+  assert.equal(found('<Card><p className="text-muted-foreground/40">x</p></Card>').length, 1, 'fails on every surface')
+  for (const ok of ['<p className="text-foreground/80">x</p>', '<Icon className="text-muted-foreground/40" />', '<div className="bg-background"><p className="text-foreground/70">x</p></div>']) assert.deepEqual(found(ok), [], ok)
+  const used = usage([{ name: 'a.tsx', type: 'tsx', source: '<p className="text-muted-foreground">x</p>' }], t)
+  assert.equal(relevance({ type: 'contrast', where: 'light/card/fg-muted' }, used), 'elsewhere')
+})
+
+const material = kt => { const dir = path.join(temp(), 'theme'); fs.mkdirSync(dir); for (const [name, text] of Object.entries(kt)) fs.writeFileSync(path.join(dir, name), text); return dir }
+
+test('the colour schemes of a Material project become a theme', () => {
+  const dir = material({
+    'Color.kt': 'package com.example.ui\nval Purple40 = Color(0xFF8B418F) // val Purple40 = Color(0xFF000000)\nval Veil = Color(0x80112233)\nobject Ink { val Dark = Color(0xFF201A1B) }',
+    'Theme.kt': `package com.example.ui
+/* val Old = lightColorScheme(primary = Color(0xFF000000)) */
+private val DarkColorScheme = darkColorScheme(primary = Color(0xFFFFA9FE), onPrimary = Color(0xFF560A5D))
+private val LightColorScheme = lightColorScheme(
+    primary = Purple40, onPrimary = Color.White, background = Color(0xFFFCFCFC), onBackground = Ink.Dark, outline = Veil, tertiary = pick(1, 2),
+)
+val mediumContrastLightColorScheme = lightColorScheme(primary = Color(0xFF6B2270))
+val LightAndroidColorScheme = lightColorScheme(primary = Color(0xFF006D36))` })
+  const { theme, notes, package: pkg, schemes } = fromMaterial(path.join(dir, 'Theme.kt'), path.join(dir, '..', 'bass.theme.json')), t = normalize(theme)
+  assert.deepEqual(schemes, [['LightColorScheme', 'light'], ['DarkColorScheme', 'dark'], ['mediumContrastLightColorScheme', 'medium-contrast-light'], ['LightAndroidColorScheme', 'light-android']])
+  assert.equal(pkg, 'com.example.ui.bass'); assert.deepEqual(theme.outputs, [{ target: 'compose', out: 'theme/bass', package: pkg, material: true }])
+  assert.equal(theme.palette.primary, '#8b418f'); assert.equal(theme.palette['on-background'], '#201a1b'); assert.equal(theme.palette.outline, '#11223380')
+  assert.equal(theme.modes.dark.$palette.primary, '#ffa9fe'); assert.equal(t.schemes.dark, 'dark'); assert.equal(t.schemes['light-android'], 'light')
+  assert.ok(notes.some(n => n.includes('LightColorScheme.tertiary')), 'says what it could not read'); assert.ok(notes.some(n => n.includes('leave out') && n.includes('surfaceVariant')))
+  assert.equal(t.modes.light.primary.actions.primary, 'primary-container', 'the main button does not vanish on its own colour')
+  assert.deepEqual(check(t).filter(w => w.where.startsWith('dark/primary/')), [])
+  assert.throws(() => fromMaterial(material({ 'Theme.kt': 'val a = 1' }), 'x.json'), /found no lightColorScheme/)
+})
+
+test('SwiftUI writes only what the output asks for', () => {
+  const t = normalize({ defaultText: 'text', palette: { ink: '#112233' }, modes: { light: { page: { bg: '#fff', fg: { text: '{ink}', muted: '{ink/60%}' } } } } }), plain = swiftui(t)['Bass.swift'], all = swiftui(t, { access: 'public', native: true, live: true })['Bass.swift']
+  assert.doesNotMatch(plain, /public |BassLive|symbolRenderingMode/); assert.match(plain, /nonisolated enum Bass /)
+  assert.match(all, /public func surface</); assert.match(all, /func bassPalette/); assert.match(all, /symbolRenderingMode/)
+  assert.throws(() => swiftui(t, { access: 'open' }), /can only be "public"/)
+  const native = { ...t, outputs: [{ target: 'swiftui', native: true }] }
+  assert.equal(lint('Text("a").foregroundStyle(.primary)', native, 'swift').length, 0); assert.equal(lint('Text("a").foregroundStyle(.primary)', t, 'swift').length, 1)
+  assert.equal(lint('Text("a").foregroundStyle(.secondary)', native, 'swift').length, 1, 'on a Text it is not the role "muted"')
+})
+
+test('Compose with Material looks palette colours up in the colour scheme', () => {
+  const json = { defaultText: 'text', palette: { primary: '#8b418f', 'on-primary': '#ffffff', ink: '#112233', brand: '{primary}' }, modes: { light: {
+    page: { bg: '#fff', fg: { text: '{ink}', muted: '{ink/60%}', primary: '{brand}' } }, hero: { bg: '{primary}', fg: { text: '{on-primary}', muted: '{on-primary/80%}' } } } }, outputs: [{ target: 'compose', material: true }] }
+  const t = normalize(json), kt = compose(t, { material: true })['Bass.kt'], plain = compose(t)['Bass.kt']
+  assert.match(kt, /background = BassPaint\(listOf\(p\.primary\), 90\.0\)/); assert.match(kt, /"text" to p\.onPrimary, "muted" to p\.onPrimary\.share\(0\.8f\)/)
+  assert.match(kt, /"text" to Color\(0xFF112233\)/, 'a colour Material has no slot for stays as it is'); assert.match(kt, /"primary" to p\.primary/, 'also through another palette entry')
+  assert.match(kt, /fun BassTheme\(/); assert.doesNotMatch(plain, /ColorScheme|MaterialTheme|BassTheme/); assert.match(plain, /fun BassOn\(/)
+  assert.equal(lint('Text("a", color = MaterialTheme.colorScheme.onSurfaceVariant)', t, 'kt').length, 0)
+  assert.equal(lint('Text("a", color = MaterialTheme.colorScheme.primary)', normalize({ ...json, outputs: [] }), 'kt').length, 1)
+  assert.equal(lint('Text("a", color = Color.Red)', t, 'kt').length, 1)
 })

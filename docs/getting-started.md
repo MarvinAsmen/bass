@@ -71,7 +71,7 @@ Surfaces that are almost the same can build on each other: `"card": { "$extends"
 bass check bass.theme.json
 ```
 
-This lists missing values and colours that are hard to read. These are warnings. What to do about them is up to you. `--strict` turns them into errors, for example in CI.
+This lists missing values and colours that are hard to read. `bass show` prints all colours with their contrast. The findings are warnings. What to do about them is up to you. `--strict` turns them into errors, for example in CI.
 
 In an existing project, add your source folder:
 
@@ -140,6 +140,55 @@ You can go screen by screen.
 2. For each one, note which text and border colours appear on it. That is your theme, with the colours you already have.
 3. Convert one screen, starting at the outermost container.
 4. Remove variants such as `on-dark` once nothing uses them any more.
+
+## In a shadcn/ui project
+
+This needs Tailwind v4. Find your CSS file under `tailwind.css` in `components.json`, then:
+
+```bash
+bass init bass.theme.json --shadcn src/index.css
+bass build bass.theme.json
+```
+
+`init` takes your colours from `:root` and `.dark` as they are. `build` writes the CSS into a folder `bass` next to your file. Add it there, below your other imports:
+
+```css
+@import "tailwindcss";
+@import "./bass/bass.tailwind.css";
+@import "./bass/bass.shadcn.css";
+```
+
+No component changes and the app looks almost the same. The difference: text and borders now ask the surface they are on. Turn a card into `bg-primary`, and the grey text on it stays readable.
+
+One change is worth making: in `button.tsx`, write `bg-action-primary hover:opacity-90` instead of `bg-primary hover:bg-primary/90`. The main button then also stands out on a `bg-primary` area, where it would be invisible otherwise.
+
+Then delete the colours that moved to the theme file from `:root` and `.dark`. `bass build` lists what is left. From here on, change colours in `bass.theme.json`. A new theme is another mode in that file. [What the class names mean now](../skills/bass/SHADCN.md)
+
+## In an Android project with Material 3
+
+```bash
+bass init bass.theme.json --material app/src/main/java/com/example/app/ui/theme/Theme.kt
+bass build bass.theme.json
+```
+
+`init` takes the colours of your light and dark schemes as they are. Then wrap your `MaterialTheme` and remove its `colorScheme`:
+
+```kotlin
+BassTheme(mode = if (darkTheme) "dark" else "light") {
+    MaterialTheme(typography = Typography, content = content)
+}
+```
+
+The app looks the same. The difference shows when something sits on a filled area:
+
+```kotlin
+BassSurface(BassSurfaces.primary) {
+    ListItem(headlineContent = { Text("Title") }, supportingContent = { Text("Still readable") })
+    Button(onClick = { }) { Text("Stands out here too") }
+}
+```
+
+Dynamic colours from the user's wallpaper work as well. [More about Material 3](../skills/bass/PLATFORMS.md#material-3)
 
 ## Several apps, one theme
 

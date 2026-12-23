@@ -1,6 +1,6 @@
 {
   "name": "bass-tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Background-Aware Semantic Styling: the background decides which colours apply inside it",
   "license": "MIT",
   "author": "Marvin Asmen Arduç",
@@ -34,7 +34,7 @@
   "scripts": {
     "test": "node --test 'test/*.test.mjs'",
     "test:android": "node test/android.mjs",
-    "playground": "node skills/bass/scripts/bass.mjs build docs/bass.theme.json --target css --out docs"
+    "playground": "node skills/bass/scripts/bass.mjs build docs/bass.theme.json"
   },
   "engines": {
     "node": ">=20"

@@ -125,6 +125,7 @@ export function importDesign(text, files) {
         const slot = kind.startsWith('bg-stop-') ? 'bg' : kind, raw = written(json, mode, [surface, slot, ...p.slice(2)])
         // Never set in the theme and not touched in the design tool: keep the gap.
         if (raw === undefined && toHex(found) === toHex(old.get(id).color)) continue
+        if (kind === 'hover' && raw?.surface) { notes.push(`${mode}/${where}: hovering turns it into "${raw.surface}". Change that surface instead; left as it is`); continue }
         if (isObject(raw)) {
           if (kind.startsWith('bg-stop-')) { const i = kind.slice(8) - 1; if (i < raw.gradient.length) (stops[surface] ??= structuredClone(raw)).gradient[i] = toHex(found) }
           else notes.push(`${mode}/${where}: is a gradient; change ${kind === 'bg' ? 'its stops' : 'it in the theme file'}`)

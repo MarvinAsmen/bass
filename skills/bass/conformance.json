@@ -1,5 +1,5 @@
 {
-  "about": "Every adapter must pass these. 'path' lists nested surfaces from outside to inside. 'bg' and 'fg' are what an element on the innermost surface sees, using fg-base-primary. Colours are RGB. Theme: the one below. 'gradients': draw the surface at 'size' and read the 'points' [x, y, grey value], within 6 steps. 'shadows': an 80 x 80 square of surface 'on', in the middle of a 160 x 160 square of surface 'under', casts the shadow; 'points' are [x, y, [r, g, b]] in the large square, within 8 steps. 'pressed': background while hovered or pressed.",
+  "about": "Every adapter must pass these. 'path' lists nested surfaces from outside to inside. 'bg' and 'fg' are what an element on the innermost surface sees, using fg-base-primary. Colours are RGB. Theme: the one below. 'gradients': draw the surface at 'size' and read the 'points' [x, y, grey value], within 6 steps. 'shadows': an 80 x 80 square of surface 'on', in the middle of a 160 x 160 square of surface 'under', casts the shadow; 'points' are [x, y, [r, g, b]] in the large square, within 8 steps. 'pressed': background while hovered or pressed. 'pressedInto': the same for a surface that turns into another one, with the text on it.",
   "theme": {
     "name": "Conformance",
     "modes": {
@@ -7,6 +7,7 @@
         "base-primary": { "bg": "red", "hover": "#800000", "fg": { "base-primary": "blue" }, "actions": { "primary": "contrast-primary" } },
         "contrast-primary": { "bg": "blue", "fg": { "base-primary": "red" }, "actions": { "primary": "base-primary" } },
         "accent-primary": { "bg": "yellow", "fg": { "base-primary": "black", "accent-primary": "red" }, "actions": { "primary": "contrast-primary" } },
+        "turning": { "bg": "white", "fg": { "base-primary": "black" }, "hover": { "surface": "contrast-primary" } },
         "paper": { "bg": "white", "fg": { "base-primary": "black" }, "shadow": { "hard": { "x": 4, "y": 10, "spread": 2, "color": "rgb(0 0 255 / 50%)" }, "soft": { "blur": 20, "color": "black" } } },
         "night": { "bg": "black", "fg": { "base-primary": "white" }, "shadow": { "hard": { "x": -10, "color": "red" }, "soft": "none" } },
         "glow": { "bg": { "gradient": ["black", "white"], "angle": 135 }, "fg": { "base-primary": "red" } }
@@ -26,6 +27,7 @@
     { "name": "no shadow", "mode": "light", "under": "night", "on": "paper", "shadow": "soft", "points": [[80, 125, [0, 0, 0]]] }
   ],
   "pressed": { "surface": "base-primary", "mode": "light", "bg": [128, 0, 0] },
+  "pressedInto": { "surface": "turning", "mode": "light", "bg": [0, 0, 255], "fg": [255, 0, 0] },
   "cases": [
     { "name": "single surface", "mode": "light", "path": ["base-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] },
     { "name": "the same text on another surface", "mode": "light", "path": ["contrast-primary"], "bg": [0, 0, 255], "fg": [255, 0, 0] },
