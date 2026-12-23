@@ -71,7 +71,7 @@ bass import bass.theme.json export.zip --write   # from Figma or Penpot into the
 bass build  bass.theme.json                      # from the theme into every app
 ```
 
-(`bass` is short for `npx github:MarvinAsmen/bass`, see [By hand](#by-hand).) It also works the other way round: `bass build --target figma` sends the theme to the design tool. [Set it up](docs/design-tools.md)
+(`bass` is short for `npx bass-tokens`, see [By hand](#by-hand).) It also works the other way round: `bass build --target figma` sends the theme to the design tool. [Set it up](docs/design-tools.md)
 
 ## Use it
 
@@ -102,9 +102,9 @@ Then ask for what you want, for example:
 ### By hand
 
 ```bash
-npx github:MarvinAsmen/bass init  bass.theme.json
-npx github:MarvinAsmen/bass check bass.theme.json
-npx github:MarvinAsmen/bass build bass.theme.json --target css --out styles
+npx bass-tokens init  bass.theme.json
+npx bass-tokens check bass.theme.json
+npx bass-tokens build bass.theme.json --target css --out styles
 ```
 
 ```html

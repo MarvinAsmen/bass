@@ -5,7 +5,7 @@
 You need Node 20 or later. In the commands below, `bass` is short for:
 
 ```bash
-npx github:MarvinAsmen/bass
+npx bass-tokens
 ```
 
 If the skill is already in your project, `node .claude/skills/bass/scripts/bass.mjs` does the same without a download.
