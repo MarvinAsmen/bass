@@ -57,12 +57,19 @@ export function readDesign(theme, files) {
   return { modes, notes }
 }
 
-/** The value as written in the file, also when it comes from "$extends". */
-function written(json, mode, [surface, ...keys]) {
+/** The value written for a surface in a mode, or in the modes that one extends. */
+function own(json, mode, [surface, ...keys]) {
   for (let m = mode; m !== undefined; m = json.modes[m].$extends) {
     let v = json.modes[m][surface]; for (const k of keys) v = v?.[k]
     if (v !== undefined) return v
   }
+}
+const parentOf = (json, mode, surface) => own(json, mode, [surface, '$extends'])
+/** The same, but also looks at the surfaces this one extends. */
+function written(json, mode, [surface, ...keys]) {
+  const value = own(json, mode, [surface, ...keys]), parent = parentOf(json, mode, surface)
+  if (value !== undefined || parent === undefined || (keys[0] === 'hover' && own(json, mode, [surface, 'bg']) !== undefined)) return value
+  return written(json, mode, [parent, ...keys])
 }
 function paletteOf(json, mode) { const own = json.modes[mode]; return { ...(own.$extends === undefined ? json.palette : paletteOf(json, own.$extends)), ...own.$palette } }
 
@@ -75,14 +82,20 @@ export function importDesign(text, files) {
   for (const mode of [...before.modeNames].sort((a, b) => depth(a) - depth(b))) {
     const tokens = modes[mode]
     if (!tokens) { if (before.modeNames.some(m => modes[m] && json.modes[mode].$extends === m)) notes.push(`${mode}: not in the files; it extends another mode and takes over changes there`); continue }
-    const now = new Map(tokensOf(normalize(json), mode).map(([p, c, target]) => [p.join('.'), { path: p, color: c, target }])), old = new Map(tokensOf(before, mode).map(([p, c, target]) => [p.join('.'), { color: c, target }]))
+    const current = () => new Map(tokensOf(normalize(json), mode).map(([p, c, target]) => [p.join('.'), { path: p, color: c, target }]))
+    const now = current(), old = new Map(tokensOf(before, mode).map(([p, c, target]) => [p.join('.'), { color: c, target }]))
     const resolve = (id, seen = []) => {
       const v = tokens.get(id), ref = typeof v === 'string' && v.match(/^\{(.+)\}$/)?.[1].replaceAll('/', '.')
       return ref ? (seen.includes(ref) ? null : resolve(ref, [...seen, id])) : v === undefined ? null : toColor(v)
     }
-    // "kept": the mode extends another one that changed, but looks the same as before in the design tool.
+    // "kept": the mode or surface extends another one that changed, but looks the same as before in the design tool.
     const set = (keys, value, where, from, to, kept = false) => {
       text = replace(text, ['modes', mode, ...keys], value); json = JSON.parse(text); changes.push({ where: `${mode}/${where}`, from, to, kept })
+    }
+    // An inherited hover colour ends where a surface gets its own background. Write it down, so that it does not get lost.
+    const setBackground = (surface, ...rest) => {
+      const hover = written(json, mode, [surface, 'hover']); set([surface, 'bg'], ...rest)
+      if (hover !== undefined && written(json, mode, [surface, 'hover']) === undefined) { text = replace(text, ['modes', mode, surface, 'hover'], hover); json = JSON.parse(text) }
     }
     const palette = paletteOf(json, mode), used = color => {
       const name = Object.keys(palette).find(k => { const c = typeof palette[k] === 'string' && parse(palette[k]); return c && toHex(c) === toHex(color) })
@@ -91,32 +104,38 @@ export function importDesign(text, files) {
     for (const id of tokens.keys()) if (!now.has(id)) notes.push(`${mode}/${id.replaceAll('.', '/')}: not in the theme, ignored. Add new surfaces and roles in the theme file`)
     const missing = [...now.keys()].filter(id => !tokens.has(id))
     if (missing.length) notes.push(`${mode}: ${missing.length} token(s) missing in the file, e.g. ${missing[0].replaceAll('.', '/')}; left as they are`)
-    const stops = {}
-    for (const [id, { path: p, color, target }] of now) {
-      if (!tokens.has(id)) continue
-      const [surface, kind, action] = p, where = p.join('/'), found = resolve(id)
-      if (!found) { notes.push(`${mode}/${where}: the value is not a colour BASS can read (sRGB, hex, rgb) or points outside the file; left as it is`); continue }
-      if (kind === 'action') {
-        const ref = String(tokens.get(id)).match(/^\{(.+)\}$/)?.[1].replaceAll('/', '.').split('.')
-        if (ref && p.at(-1) === 'bg' && p.length === 4 && ref.length === 2 && ref[1] === 'bg' && before.surfaces.includes(ref[0])) {
-          if (ref[0] !== target[0] && !(written(json, mode, [surface, 'actions', action]) === undefined && ref[0] === old.get(id).target[0])) set([surface, 'actions', action], ref[0], `${surface}/action-${action}`, target[0], ref[0], ref[0] === old.get(id).target[0])
-        } else if (!ref && p.length === 4 && toHex(found) !== toHex(resolve(target.join('.')) ?? color)) notes.push(`${mode}/${where}: a button takes its colours from a surface. Change "${target[0]}" or point it at another surface; left as it is`)
-        continue
+    // Parents first here too: a surface that extends another one must keep its own look when only the parent changed.
+    const level = s => { const parent = parentOf(json, mode, s); return parent === undefined ? 0 : 1 + level(parent) }
+    const levels = new Map(before.surfaces.map(s => [s, level(s)]))
+    for (let n = 0; n <= Math.max(...levels.values()); n++) {
+      const stops = {}
+      for (const [id, { path: p, color, target }] of n ? current() : now) {
+        if (!tokens.has(id) || (levels.get(p[0]) ?? 0) !== n) continue
+        const [surface, kind, action] = p, where = p.join('/'), found = resolve(id)
+        if (!found) { notes.push(`${mode}/${where}: the value is not a colour BASS can read (sRGB, hex, rgb) or points outside the file; left as it is`); continue }
+        if (kind === 'action') {
+          const ref = String(tokens.get(id)).match(/^\{(.+)\}$/)?.[1].replaceAll('/', '.').split('.')
+          if (ref && p.at(-1) === 'bg' && p.length === 4 && ref.length === 2 && ref[1] === 'bg' && before.surfaces.includes(ref[0])) {
+            if (ref[0] !== target[0] && !(written(json, mode, [surface, 'actions', action]) === undefined && ref[0] === old.get(id).target[0])) set([surface, 'actions', action], ref[0], `${surface}/action-${action}`, target[0], ref[0], ref[0] === old.get(id).target[0])
+          } else if (!ref && p.length === 4 && toHex(found) !== toHex(resolve(target.join('.')) ?? color)) notes.push(`${mode}/${where}: a button takes its colours from a surface. Change "${target[0]}" or point it at another surface; left as it is`)
+          continue
+        }
+        if (toHex(found) === toHex(color)) continue
+        if (surface === 'fixed' && !before.surfaces.includes('fixed')) { notes.push(`${mode}/${where}: fixed colours are the same in every mode; change it in the theme file`); continue }
+        const slot = kind.startsWith('bg-stop-') ? 'bg' : kind, raw = written(json, mode, [surface, slot, ...p.slice(2)])
+        // Never set in the theme and not touched in the design tool: keep the gap.
+        if (raw === undefined && toHex(found) === toHex(old.get(id).color)) continue
+        if (isObject(raw)) {
+          if (kind.startsWith('bg-stop-')) { const i = kind.slice(8) - 1; if (i < raw.gradient.length) (stops[surface] ??= structuredClone(raw)).gradient[i] = toHex(found) }
+          else notes.push(`${mode}/${where}: is a gradient; change ${kind === 'bg' ? 'its stops' : 'it in the theme file'}`)
+          continue
+        }
+        if (kind.startsWith('bg-stop-')) continue
+        const put = kind === 'bg' ? (_, ...rest) => setBackground(surface, ...rest) : set
+        put(p, (typeof raw === 'string' && raw.startsWith('{') && used(found)) || toHex(found), where, toHex(color), toHex(found), toHex(found) === toHex(old.get(id).color))
       }
-      if (toHex(found) === toHex(color)) continue
-      if (surface === 'fixed' && !before.surfaces.includes('fixed')) { notes.push(`${mode}/${where}: fixed colours are the same in every mode; change it in the theme file`); continue }
-      const slot = kind.startsWith('bg-stop-') ? 'bg' : kind, raw = written(json, mode, [surface, slot, ...p.slice(2)])
-      // Never set in the theme and not touched in the design tool: keep the gap.
-      if (raw === undefined && toHex(found) === toHex(old.get(id).color)) continue
-      if (isObject(raw)) {
-        if (kind.startsWith('bg-stop-')) { const i = kind.slice(8) - 1; if (i < raw.gradient.length) (stops[surface] ??= structuredClone(raw)).gradient[i] = toHex(found) }
-        else notes.push(`${mode}/${where}: is a gradient; change ${kind === 'bg' ? 'its stops' : 'it in the theme file'}`)
-        continue
-      }
-      if (kind.startsWith('bg-stop-')) continue
-      set(p, (typeof raw === 'string' && raw.startsWith('{') && used(found)) || toHex(found), where, toHex(color), toHex(found), toHex(found) === toHex(old.get(id).color))
+      for (const [surface, value] of Object.entries(stops)) setBackground(surface, value, `${surface}/bg`, 'gradient', value.gradient.join(' '))
     }
-    for (const [surface, value] of Object.entries(stops)) set([surface, 'bg'], value, `${surface}/bg`, 'gradient', value.gradient.join(' '))
   }
   normalize(json)
   return { text, changes, notes }

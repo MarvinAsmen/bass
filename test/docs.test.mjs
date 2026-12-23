@@ -12,7 +12,7 @@ test('the playground uses the current output of its theme (npm run playground)',
 })
 
 test('links and images in the documentation exist', () => {
-  for (const file of ['README.md', 'CONTRIBUTING.md', 'docs/concept.md', 'docs/getting-started.md', 'docs/design-tools.md', 'demo/README.md']) {
+  for (const file of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'docs/concept.md', 'docs/getting-started.md', 'docs/design-tools.md', 'demo/README.md']) {
     for (const [, a, b] of read(file).matchAll(/\]\(([^)]+)\)|(?:src|href)="([^"]+)"/g)) {
       const link = (a ?? b).replace(/#.*/, '')
       if (link && !/^https?:/.test(link)) assert.ok(fs.existsSync(path.join(root, path.dirname(file), link)), `${file}: ${link}`)

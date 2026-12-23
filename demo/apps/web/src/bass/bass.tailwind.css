@@ -246,6 +246,31 @@
   --bass-scrim--border-error: #ffffff;
   --bass-scrim--shadow-raised: 0px 2px 8px 0px #17211c14;
   --bass-scrim--shadow-floating: 0px 2px 6px 0px #17211c1a, 0px 16px 40px 0px #17211c2e;
+  --bass-glow--on-primary-bg: var(--bass-inverse--bg);
+  --bass-glow--on-primary-image: var(--bass-inverse--image);
+  --bass-glow--on-primary-hover: var(--bass-inverse--hover);
+  --bass-glow--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-primary-fg: var(--bass-inverse--fg-strong);
+  --bass-glow--on-danger-bg: var(--bass-inverse--bg);
+  --bass-glow--on-danger-image: var(--bass-inverse--image);
+  --bass-glow--on-danger-hover: var(--bass-inverse--hover);
+  --bass-glow--on-danger-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-danger-fg: var(--bass-inverse--fg-strong);
+  --bass-glow--on-celebrate-bg: var(--bass-inverse--bg);
+  --bass-glow--on-celebrate-image: var(--bass-inverse--image);
+  --bass-glow--on-celebrate-hover: var(--bass-inverse--hover);
+  --bass-glow--on-celebrate-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-celebrate-fg: var(--bass-inverse--fg-strong);
+  --bass-scrim--on-primary-bg: var(--bass-card--bg);
+  --bass-scrim--on-primary-image: var(--bass-card--image);
+  --bass-scrim--on-primary-hover: var(--bass-card--hover);
+  --bass-scrim--on-primary-hover-image: var(--bass-card--hover-image);
+  --bass-scrim--on-primary-fg: var(--bass-card--fg-strong);
+  --bass-scrim--on-secondary-bg: var(--bass-card--bg);
+  --bass-scrim--on-secondary-image: var(--bass-card--image);
+  --bass-scrim--on-secondary-hover: var(--bass-card--hover);
+  --bass-scrim--on-secondary-hover-image: var(--bass-card--hover-image);
+  --bass-scrim--on-secondary-fg: var(--bass-card--fg-strong);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -493,6 +518,31 @@
   --bass-scrim--border-error: #ffffff;
   --bass-scrim--shadow-raised: 0px 2px 8px 0px #0c131080;
   --bass-scrim--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
+  --bass-glow--on-primary-bg: var(--bass-page--bg);
+  --bass-glow--on-primary-image: var(--bass-page--image);
+  --bass-glow--on-primary-hover: var(--bass-page--hover);
+  --bass-glow--on-primary-hover-image: var(--bass-page--hover-image);
+  --bass-glow--on-primary-fg: var(--bass-page--fg-strong);
+  --bass-glow--on-danger-bg: var(--bass-page--bg);
+  --bass-glow--on-danger-image: var(--bass-page--image);
+  --bass-glow--on-danger-hover: var(--bass-page--hover);
+  --bass-glow--on-danger-hover-image: var(--bass-page--hover-image);
+  --bass-glow--on-danger-fg: var(--bass-page--fg-strong);
+  --bass-glow--on-celebrate-bg: var(--bass-page--bg);
+  --bass-glow--on-celebrate-image: var(--bass-page--image);
+  --bass-glow--on-celebrate-hover: var(--bass-page--hover);
+  --bass-glow--on-celebrate-hover-image: var(--bass-page--hover-image);
+  --bass-glow--on-celebrate-fg: var(--bass-page--fg-strong);
+  --bass-scrim--on-primary-bg: var(--bass-inverse--bg);
+  --bass-scrim--on-primary-image: var(--bass-inverse--image);
+  --bass-scrim--on-primary-hover: var(--bass-inverse--hover);
+  --bass-scrim--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-primary-fg: var(--bass-inverse--fg-strong);
+  --bass-scrim--on-secondary-bg: var(--bass-inverse--bg);
+  --bass-scrim--on-secondary-image: var(--bass-inverse--image);
+  --bass-scrim--on-secondary-hover: var(--bass-inverse--hover);
+  --bass-scrim--on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-secondary-fg: var(--bass-inverse--fg-strong);
 }
 }
 [data-theme="dark"] {
@@ -739,6 +789,31 @@
   --bass-scrim--border-error: #ffffff;
   --bass-scrim--shadow-raised: 0px 2px 8px 0px #0c131080;
   --bass-scrim--shadow-floating: 0px 2px 6px 0px #0c131080, 0px 16px 40px 0px #0c1310b3;
+  --bass-glow--on-primary-bg: var(--bass-page--bg);
+  --bass-glow--on-primary-image: var(--bass-page--image);
+  --bass-glow--on-primary-hover: var(--bass-page--hover);
+  --bass-glow--on-primary-hover-image: var(--bass-page--hover-image);
+  --bass-glow--on-primary-fg: var(--bass-page--fg-strong);
+  --bass-glow--on-danger-bg: var(--bass-page--bg);
+  --bass-glow--on-danger-image: var(--bass-page--image);
+  --bass-glow--on-danger-hover: var(--bass-page--hover);
+  --bass-glow--on-danger-hover-image: var(--bass-page--hover-image);
+  --bass-glow--on-danger-fg: var(--bass-page--fg-strong);
+  --bass-glow--on-celebrate-bg: var(--bass-page--bg);
+  --bass-glow--on-celebrate-image: var(--bass-page--image);
+  --bass-glow--on-celebrate-hover: var(--bass-page--hover);
+  --bass-glow--on-celebrate-hover-image: var(--bass-page--hover-image);
+  --bass-glow--on-celebrate-fg: var(--bass-page--fg-strong);
+  --bass-scrim--on-primary-bg: var(--bass-inverse--bg);
+  --bass-scrim--on-primary-image: var(--bass-inverse--image);
+  --bass-scrim--on-primary-hover: var(--bass-inverse--hover);
+  --bass-scrim--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-primary-fg: var(--bass-inverse--fg-strong);
+  --bass-scrim--on-secondary-bg: var(--bass-inverse--bg);
+  --bass-scrim--on-secondary-image: var(--bass-inverse--image);
+  --bass-scrim--on-secondary-hover: var(--bass-inverse--hover);
+  --bass-scrim--on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-scrim--on-secondary-fg: var(--bass-inverse--fg-strong);
 }
 
 [data-theme="colorblind"] {
@@ -985,6 +1060,31 @@
   --bass-scrim--border-error: #ffffff;
   --bass-scrim--shadow-raised: 0px 2px 8px 0px #101f3814;
   --bass-scrim--shadow-floating: 0px 2px 6px 0px #101f381a, 0px 16px 40px 0px #101f382e;
+  --bass-glow--on-primary-bg: var(--bass-inverse--bg);
+  --bass-glow--on-primary-image: var(--bass-inverse--image);
+  --bass-glow--on-primary-hover: var(--bass-inverse--hover);
+  --bass-glow--on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-primary-fg: var(--bass-inverse--fg-strong);
+  --bass-glow--on-danger-bg: var(--bass-inverse--bg);
+  --bass-glow--on-danger-image: var(--bass-inverse--image);
+  --bass-glow--on-danger-hover: var(--bass-inverse--hover);
+  --bass-glow--on-danger-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-danger-fg: var(--bass-inverse--fg-strong);
+  --bass-glow--on-celebrate-bg: var(--bass-inverse--bg);
+  --bass-glow--on-celebrate-image: var(--bass-inverse--image);
+  --bass-glow--on-celebrate-hover: var(--bass-inverse--hover);
+  --bass-glow--on-celebrate-hover-image: var(--bass-inverse--hover-image);
+  --bass-glow--on-celebrate-fg: var(--bass-inverse--fg-strong);
+  --bass-scrim--on-primary-bg: var(--bass-card--bg);
+  --bass-scrim--on-primary-image: var(--bass-card--image);
+  --bass-scrim--on-primary-hover: var(--bass-card--hover);
+  --bass-scrim--on-primary-hover-image: var(--bass-card--hover-image);
+  --bass-scrim--on-primary-fg: var(--bass-card--fg-strong);
+  --bass-scrim--on-secondary-bg: var(--bass-card--bg);
+  --bass-scrim--on-secondary-image: var(--bass-card--image);
+  --bass-scrim--on-secondary-hover: var(--bass-card--hover);
+  --bass-scrim--on-secondary-hover-image: var(--bass-card--hover-image);
+  --bass-scrim--on-secondary-fg: var(--bass-card--fg-strong);
 }
 
 @theme inline {
@@ -1005,15 +1105,53 @@
   --bass-borders-error: var(--bass-border-error, currentColor);
 }
 
-@property --bass-ring { syntax: "*"; inherits: false; }
+@theme inline {
+  --divide-color-strong: var(--bass-border-strong, currentColor);
+  --divide-color-subtle: var(--bass-border-subtle, currentColor);
+  --divide-color-error: var(--bass-border-error, currentColor);
+  --ring-color-strong: var(--bass-border-strong, currentColor);
+  --ring-color-subtle: var(--bass-border-subtle, currentColor);
+  --ring-color-error: var(--bass-border-error, currentColor);
+  --outline-color-strong: var(--bass-border-strong, currentColor);
+  --outline-color-subtle: var(--bass-border-subtle, currentColor);
+  --outline-color-error: var(--bass-border-error, currentColor);
+}
 
-@property --bass-shadow { syntax: "*"; inherits: false; }
+@property --tw-inset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+
+@property --tw-inset-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
 
 @theme { --shadow-raised: initial; }
 
 @theme { --shadow-floating: initial; }
 
 @utility bg-page {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: page;
   --bass-hover: var(--bass-page--hover);
   --bass-hover-image: var(--bass-page--hover-image);
@@ -1034,6 +1172,26 @@
 }
 
 @utility bg-card {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: card;
   --bass-hover: var(--bass-card--hover);
   --bass-hover-image: var(--bass-card--hover-image);
@@ -1054,6 +1212,26 @@
 }
 
 @utility bg-inset {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: inset;
   --bass-hover: var(--bass-inset--hover);
   --bass-hover-image: var(--bass-inset--hover-image);
@@ -1074,6 +1252,26 @@
 }
 
 @utility bg-inverse {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-card--bg);
+  --bass-on-secondary-image: var(--bass-card--image);
+  --bass-on-secondary-hover: var(--bass-card--hover);
+  --bass-on-secondary-hover-image: var(--bass-card--hover-image);
+  --bass-on-secondary-fg: var(--bass-card--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: inverse;
   --bass-hover: var(--bass-inverse--hover);
   --bass-hover-image: var(--bass-inverse--hover-image);
@@ -1094,6 +1292,26 @@
 }
 
 @utility bg-inverse-inset {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-card--bg);
+  --bass-on-secondary-image: var(--bass-card--image);
+  --bass-on-secondary-hover: var(--bass-card--hover);
+  --bass-on-secondary-hover-image: var(--bass-card--hover-image);
+  --bass-on-secondary-fg: var(--bass-card--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: inverse-inset;
   --bass-hover: var(--bass-inverse-inset--hover);
   --bass-hover-image: var(--bass-inverse-inset--hover-image);
@@ -1114,6 +1332,26 @@
 }
 
 @utility bg-brand {
+  --bass-on-primary-bg: var(--bass-card--bg);
+  --bass-on-primary-image: var(--bass-card--image);
+  --bass-on-primary-hover: var(--bass-card--hover);
+  --bass-on-primary-hover-image: var(--bass-card--hover-image);
+  --bass-on-primary-fg: var(--bass-card--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-card--bg);
+  --bass-on-danger-image: var(--bass-card--image);
+  --bass-on-danger-hover: var(--bass-card--hover);
+  --bass-on-danger-hover-image: var(--bass-card--hover-image);
+  --bass-on-danger-fg: var(--bass-card--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: brand;
   --bass-hover: var(--bass-brand--hover);
   --bass-hover-image: var(--bass-brand--hover-image);
@@ -1134,6 +1372,26 @@
 }
 
 @utility bg-brand-soft {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: brand-soft;
   --bass-hover: var(--bass-brand-soft--hover);
   --bass-hover-image: var(--bass-brand-soft--hover-image);
@@ -1154,6 +1412,26 @@
 }
 
 @utility bg-glow {
+  --bass-on-primary-bg: var(--bass-glow--on-primary-bg);
+  --bass-on-primary-image: var(--bass-glow--on-primary-image);
+  --bass-on-primary-hover: var(--bass-glow--on-primary-hover);
+  --bass-on-primary-hover-image: var(--bass-glow--on-primary-hover-image);
+  --bass-on-primary-fg: var(--bass-glow--on-primary-fg);
+  --bass-on-secondary-bg: var(--bass-card--bg);
+  --bass-on-secondary-image: var(--bass-card--image);
+  --bass-on-secondary-hover: var(--bass-card--hover);
+  --bass-on-secondary-hover-image: var(--bass-card--hover-image);
+  --bass-on-secondary-fg: var(--bass-card--fg-strong);
+  --bass-on-danger-bg: var(--bass-glow--on-danger-bg);
+  --bass-on-danger-image: var(--bass-glow--on-danger-image);
+  --bass-on-danger-hover: var(--bass-glow--on-danger-hover);
+  --bass-on-danger-hover-image: var(--bass-glow--on-danger-hover-image);
+  --bass-on-danger-fg: var(--bass-glow--on-danger-fg);
+  --bass-on-celebrate-bg: var(--bass-glow--on-celebrate-bg);
+  --bass-on-celebrate-image: var(--bass-glow--on-celebrate-image);
+  --bass-on-celebrate-hover: var(--bass-glow--on-celebrate-hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--on-celebrate-hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--on-celebrate-fg);
   --bass-surface: glow;
   --bass-hover: var(--bass-glow--hover);
   --bass-hover-image: var(--bass-glow--hover-image);
@@ -1174,6 +1452,26 @@
 }
 
 @utility bg-success-soft {
+  --bass-on-primary-bg: var(--bass-brand--bg);
+  --bass-on-primary-image: var(--bass-brand--image);
+  --bass-on-primary-hover: var(--bass-brand--hover);
+  --bass-on-primary-hover-image: var(--bass-brand--hover-image);
+  --bass-on-primary-fg: var(--bass-brand--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: success-soft;
   --bass-hover: var(--bass-success-soft--hover);
   --bass-hover-image: var(--bass-success-soft--hover-image);
@@ -1194,6 +1492,26 @@
 }
 
 @utility bg-warning-soft {
+  --bass-on-primary-bg: var(--bass-inverse--bg);
+  --bass-on-primary-image: var(--bass-inverse--image);
+  --bass-on-primary-hover: var(--bass-inverse--hover);
+  --bass-on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-primary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: warning-soft;
   --bass-hover: var(--bass-warning-soft--hover);
   --bass-hover-image: var(--bass-warning-soft--hover-image);
@@ -1214,6 +1532,26 @@
 }
 
 @utility bg-error-soft {
+  --bass-on-primary-bg: var(--bass-error--bg);
+  --bass-on-primary-image: var(--bass-error--image);
+  --bass-on-primary-hover: var(--bass-error--hover);
+  --bass-on-primary-hover-image: var(--bass-error--hover-image);
+  --bass-on-primary-fg: var(--bass-error--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: error-soft;
   --bass-hover: var(--bass-error-soft--hover);
   --bass-hover-image: var(--bass-error-soft--hover-image);
@@ -1234,6 +1572,26 @@
 }
 
 @utility bg-info-soft {
+  --bass-on-primary-bg: var(--bass-inverse--bg);
+  --bass-on-primary-image: var(--bass-inverse--image);
+  --bass-on-primary-hover: var(--bass-inverse--hover);
+  --bass-on-primary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-primary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: info-soft;
   --bass-hover: var(--bass-info-soft--hover);
   --bass-hover-image: var(--bass-info-soft--hover-image);
@@ -1254,6 +1612,26 @@
 }
 
 @utility bg-error {
+  --bass-on-primary-bg: var(--bass-card--bg);
+  --bass-on-primary-image: var(--bass-card--image);
+  --bass-on-primary-hover: var(--bass-card--hover);
+  --bass-on-primary-hover-image: var(--bass-card--hover-image);
+  --bass-on-primary-fg: var(--bass-card--fg-strong);
+  --bass-on-secondary-bg: var(--bass-inverse--bg);
+  --bass-on-secondary-image: var(--bass-inverse--image);
+  --bass-on-secondary-hover: var(--bass-inverse--hover);
+  --bass-on-secondary-hover-image: var(--bass-inverse--hover-image);
+  --bass-on-secondary-fg: var(--bass-inverse--fg-strong);
+  --bass-on-danger-bg: var(--bass-card--bg);
+  --bass-on-danger-image: var(--bass-card--image);
+  --bass-on-danger-hover: var(--bass-card--hover);
+  --bass-on-danger-hover-image: var(--bass-card--hover-image);
+  --bass-on-danger-fg: var(--bass-card--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: error;
   --bass-hover: var(--bass-error--hover);
   --bass-hover-image: var(--bass-error--hover-image);
@@ -1274,6 +1652,26 @@
 }
 
 @utility bg-scrim {
+  --bass-on-primary-bg: var(--bass-scrim--on-primary-bg);
+  --bass-on-primary-image: var(--bass-scrim--on-primary-image);
+  --bass-on-primary-hover: var(--bass-scrim--on-primary-hover);
+  --bass-on-primary-hover-image: var(--bass-scrim--on-primary-hover-image);
+  --bass-on-primary-fg: var(--bass-scrim--on-primary-fg);
+  --bass-on-secondary-bg: var(--bass-scrim--on-secondary-bg);
+  --bass-on-secondary-image: var(--bass-scrim--on-secondary-image);
+  --bass-on-secondary-hover: var(--bass-scrim--on-secondary-hover);
+  --bass-on-secondary-hover-image: var(--bass-scrim--on-secondary-hover-image);
+  --bass-on-secondary-fg: var(--bass-scrim--on-secondary-fg);
+  --bass-on-danger-bg: var(--bass-error--bg);
+  --bass-on-danger-image: var(--bass-error--image);
+  --bass-on-danger-hover: var(--bass-error--hover);
+  --bass-on-danger-hover-image: var(--bass-error--hover-image);
+  --bass-on-danger-fg: var(--bass-error--fg-strong);
+  --bass-on-celebrate-bg: var(--bass-glow--bg);
+  --bass-on-celebrate-image: var(--bass-glow--image);
+  --bass-on-celebrate-hover: var(--bass-glow--hover);
+  --bass-on-celebrate-hover-image: var(--bass-glow--hover-image);
+  --bass-on-celebrate-fg: var(--bass-glow--fg-strong);
   --bass-surface: scrim;
   --bass-hover: var(--bass-scrim--hover);
   --bass-hover-image: var(--bass-scrim--hover-image);
@@ -1295,21 +1693,21 @@
 
 @utility bg-action-primary {
   --bass-surface: brand;
-  --bass-hover: var(--bass-brand--hover);
-  --bass-hover-image: var(--bass-brand--hover-image);
-  --bass-fg-strong: var(--bass-brand--fg-strong);
-  --bass-fg-muted: var(--bass-brand--fg-muted);
-  --bass-fg-brand: var(--bass-brand--fg-brand);
-  --bass-fg-success: var(--bass-brand--fg-success);
-  --bass-fg-warning: var(--bass-brand--fg-warning);
-  --bass-fg-error: var(--bass-brand--fg-error);
-  --bass-fg-info: var(--bass-brand--fg-info);
-  --bass-fg-disabled: var(--bass-brand--fg-disabled);
-  --bass-border-strong: var(--bass-brand--border-strong);
-  --bass-border-subtle: var(--bass-brand--border-subtle);
-  --bass-border-error: var(--bass-brand--border-error);
-  background-color: var(--bass-brand--bg);
-  background-image: var(--bass-brand--image);
+  --bass-hover: var(--bass-on-primary-hover, var(--bass-brand--hover));
+  --bass-hover-image: var(--bass-on-primary-hover-image, var(--bass-brand--hover-image));
+  --bass-fg-strong: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-muted: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-brand: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-success: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-warning: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-error: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-info: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-fg-disabled: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-border-strong: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-border-subtle: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  --bass-border-error: var(--bass-on-primary-fg, var(--bass-brand--fg-strong));
+  background-color: var(--bass-on-primary-bg, var(--bass-brand--bg));
+  background-image: var(--bass-on-primary-image, var(--bass-brand--image));
   :where(&) { color: var(--bass-fg-strong); }
   @container style(--bass-surface: page) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
   @container style(--bass-surface: card) { --bass-surface: brand; --bass-hover: var(--bass-brand--hover); --bass-hover-image: var(--bass-brand--hover-image); --bass-fg-strong: var(--bass-brand--fg-strong); --bass-fg-muted: var(--bass-brand--fg-muted); --bass-fg-brand: var(--bass-brand--fg-brand); --bass-fg-success: var(--bass-brand--fg-success); --bass-fg-warning: var(--bass-brand--fg-warning); --bass-fg-error: var(--bass-brand--fg-error); --bass-fg-info: var(--bass-brand--fg-info); --bass-fg-disabled: var(--bass-brand--fg-disabled); --bass-border-strong: var(--bass-brand--border-strong); --bass-border-subtle: var(--bass-brand--border-subtle); --bass-border-error: var(--bass-brand--border-error); background-color: var(--bass-brand--bg); background-image: var(--bass-brand--image); }
@@ -1333,21 +1731,21 @@
 
 @utility bg-action-secondary {
   --bass-surface: inverse;
-  --bass-hover: var(--bass-inverse--hover);
-  --bass-hover-image: var(--bass-inverse--hover-image);
-  --bass-fg-strong: var(--bass-inverse--fg-strong);
-  --bass-fg-muted: var(--bass-inverse--fg-muted);
-  --bass-fg-brand: var(--bass-inverse--fg-brand);
-  --bass-fg-success: var(--bass-inverse--fg-success);
-  --bass-fg-warning: var(--bass-inverse--fg-warning);
-  --bass-fg-error: var(--bass-inverse--fg-error);
-  --bass-fg-info: var(--bass-inverse--fg-info);
-  --bass-fg-disabled: var(--bass-inverse--fg-disabled);
-  --bass-border-strong: var(--bass-inverse--border-strong);
-  --bass-border-subtle: var(--bass-inverse--border-subtle);
-  --bass-border-error: var(--bass-inverse--border-error);
-  background-color: var(--bass-inverse--bg);
-  background-image: var(--bass-inverse--image);
+  --bass-hover: var(--bass-on-secondary-hover, var(--bass-inverse--hover));
+  --bass-hover-image: var(--bass-on-secondary-hover-image, var(--bass-inverse--hover-image));
+  --bass-fg-strong: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-muted: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-brand: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-success: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-warning: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-error: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-info: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-fg-disabled: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-border-strong: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-border-subtle: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  --bass-border-error: var(--bass-on-secondary-fg, var(--bass-inverse--fg-strong));
+  background-color: var(--bass-on-secondary-bg, var(--bass-inverse--bg));
+  background-image: var(--bass-on-secondary-image, var(--bass-inverse--image));
   :where(&) { color: var(--bass-fg-strong); }
   @container style(--bass-surface: page) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
   @container style(--bass-surface: card) { --bass-surface: inverse; --bass-hover: var(--bass-inverse--hover); --bass-hover-image: var(--bass-inverse--hover-image); --bass-fg-strong: var(--bass-inverse--fg-strong); --bass-fg-muted: var(--bass-inverse--fg-muted); --bass-fg-brand: var(--bass-inverse--fg-brand); --bass-fg-success: var(--bass-inverse--fg-success); --bass-fg-warning: var(--bass-inverse--fg-warning); --bass-fg-error: var(--bass-inverse--fg-error); --bass-fg-info: var(--bass-inverse--fg-info); --bass-fg-disabled: var(--bass-inverse--fg-disabled); --bass-border-strong: var(--bass-inverse--border-strong); --bass-border-subtle: var(--bass-inverse--border-subtle); --bass-border-error: var(--bass-inverse--border-error); background-color: var(--bass-inverse--bg); background-image: var(--bass-inverse--image); }
@@ -1369,21 +1767,21 @@
 
 @utility bg-action-danger {
   --bass-surface: error;
-  --bass-hover: var(--bass-error--hover);
-  --bass-hover-image: var(--bass-error--hover-image);
-  --bass-fg-strong: var(--bass-error--fg-strong);
-  --bass-fg-muted: var(--bass-error--fg-muted);
-  --bass-fg-brand: var(--bass-error--fg-brand);
-  --bass-fg-success: var(--bass-error--fg-success);
-  --bass-fg-warning: var(--bass-error--fg-warning);
-  --bass-fg-error: var(--bass-error--fg-error);
-  --bass-fg-info: var(--bass-error--fg-info);
-  --bass-fg-disabled: var(--bass-error--fg-disabled);
-  --bass-border-strong: var(--bass-error--border-strong);
-  --bass-border-subtle: var(--bass-error--border-subtle);
-  --bass-border-error: var(--bass-error--border-error);
-  background-color: var(--bass-error--bg);
-  background-image: var(--bass-error--image);
+  --bass-hover: var(--bass-on-danger-hover, var(--bass-error--hover));
+  --bass-hover-image: var(--bass-on-danger-hover-image, var(--bass-error--hover-image));
+  --bass-fg-strong: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-muted: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-brand: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-success: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-warning: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-error: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-info: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-fg-disabled: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-border-strong: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-border-subtle: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  --bass-border-error: var(--bass-on-danger-fg, var(--bass-error--fg-strong));
+  background-color: var(--bass-on-danger-bg, var(--bass-error--bg));
+  background-image: var(--bass-on-danger-image, var(--bass-error--image));
   :where(&) { color: var(--bass-fg-strong); }
   @container style(--bass-surface: page) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
   @container style(--bass-surface: card) { --bass-surface: error; --bass-hover: var(--bass-error--hover); --bass-hover-image: var(--bass-error--hover-image); --bass-fg-strong: var(--bass-error--fg-strong); --bass-fg-muted: var(--bass-error--fg-muted); --bass-fg-brand: var(--bass-error--fg-brand); --bass-fg-success: var(--bass-error--fg-success); --bass-fg-warning: var(--bass-error--fg-warning); --bass-fg-error: var(--bass-error--fg-error); --bass-fg-info: var(--bass-error--fg-info); --bass-fg-disabled: var(--bass-error--fg-disabled); --bass-border-strong: var(--bass-error--border-strong); --bass-border-subtle: var(--bass-error--border-subtle); --bass-border-error: var(--bass-error--border-error); background-color: var(--bass-error--bg); background-image: var(--bass-error--image); }
@@ -1405,21 +1803,21 @@
 
 @utility bg-action-celebrate {
   --bass-surface: glow;
-  --bass-hover: var(--bass-glow--hover);
-  --bass-hover-image: var(--bass-glow--hover-image);
-  --bass-fg-strong: var(--bass-glow--fg-strong);
-  --bass-fg-muted: var(--bass-glow--fg-muted);
-  --bass-fg-brand: var(--bass-glow--fg-brand);
-  --bass-fg-success: var(--bass-glow--fg-success);
-  --bass-fg-warning: var(--bass-glow--fg-warning);
-  --bass-fg-error: var(--bass-glow--fg-error);
-  --bass-fg-info: var(--bass-glow--fg-info);
-  --bass-fg-disabled: var(--bass-glow--fg-disabled);
-  --bass-border-strong: var(--bass-glow--border-strong);
-  --bass-border-subtle: var(--bass-glow--border-subtle);
-  --bass-border-error: var(--bass-glow--border-error);
-  background-color: var(--bass-glow--bg);
-  background-image: var(--bass-glow--image);
+  --bass-hover: var(--bass-on-celebrate-hover, var(--bass-glow--hover));
+  --bass-hover-image: var(--bass-on-celebrate-hover-image, var(--bass-glow--hover-image));
+  --bass-fg-strong: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-muted: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-brand: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-success: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-warning: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-error: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-info: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-fg-disabled: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-border-strong: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-border-subtle: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  --bass-border-error: var(--bass-on-celebrate-fg, var(--bass-glow--fg-strong));
+  background-color: var(--bass-on-celebrate-bg, var(--bass-glow--bg));
+  background-image: var(--bass-on-celebrate-image, var(--bass-glow--image));
   :where(&) { color: var(--bass-fg-strong); }
   @container style(--bass-surface: page) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
   @container style(--bass-surface: card) { --bass-surface: glow; --bass-hover: var(--bass-glow--hover); --bass-hover-image: var(--bass-glow--hover-image); --bass-fg-strong: var(--bass-glow--fg-strong); --bass-fg-muted: var(--bass-glow--fg-muted); --bass-fg-brand: var(--bass-glow--fg-brand); --bass-fg-success: var(--bass-glow--fg-success); --bass-fg-warning: var(--bass-glow--fg-warning); --bass-fg-error: var(--bass-glow--fg-error); --bass-fg-info: var(--bass-glow--fg-info); --bass-fg-disabled: var(--bass-glow--fg-disabled); --bass-border-strong: var(--bass-glow--border-strong); --bass-border-subtle: var(--bass-glow--border-subtle); --bass-border-error: var(--bass-glow--border-error); background-color: var(--bass-glow--bg); background-image: var(--bass-glow--image); }
@@ -1450,41 +1848,41 @@
 }
 
 @utility shadow-raised {
-  --bass-shadow: var(--bass-page--shadow-raised);
-  box-shadow: var(--bass-ring, 0 0 #0000), var(--bass-shadow, 0 0 #0000);
-  @container style(--bass-surface: page) { --bass-shadow: var(--bass-page--shadow-raised); }
-  @container style(--bass-surface: card) { --bass-shadow: var(--bass-card--shadow-raised); }
-  @container style(--bass-surface: inset) { --bass-shadow: var(--bass-inset--shadow-raised); }
-  @container style(--bass-surface: inverse) { --bass-shadow: var(--bass-inverse--shadow-raised); }
-  @container style(--bass-surface: inverse-inset) { --bass-shadow: var(--bass-inverse-inset--shadow-raised); }
-  @container style(--bass-surface: brand) { --bass-shadow: var(--bass-brand--shadow-raised); }
-  @container style(--bass-surface: brand-soft) { --bass-shadow: var(--bass-brand-soft--shadow-raised); }
-  @container style(--bass-surface: glow) { --bass-shadow: var(--bass-glow--shadow-raised); }
-  @container style(--bass-surface: success-soft) { --bass-shadow: var(--bass-success-soft--shadow-raised); }
-  @container style(--bass-surface: warning-soft) { --bass-shadow: var(--bass-warning-soft--shadow-raised); }
-  @container style(--bass-surface: error-soft) { --bass-shadow: var(--bass-error-soft--shadow-raised); }
-  @container style(--bass-surface: info-soft) { --bass-shadow: var(--bass-info-soft--shadow-raised); }
-  @container style(--bass-surface: error) { --bass-shadow: var(--bass-error--shadow-raised); }
-  @container style(--bass-surface: scrim) { --bass-shadow: var(--bass-scrim--shadow-raised); }
+  --tw-shadow: var(--bass-page--shadow-raised);
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  @container style(--bass-surface: page) { --tw-shadow: var(--bass-page--shadow-raised); }
+  @container style(--bass-surface: card) { --tw-shadow: var(--bass-card--shadow-raised); }
+  @container style(--bass-surface: inset) { --tw-shadow: var(--bass-inset--shadow-raised); }
+  @container style(--bass-surface: inverse) { --tw-shadow: var(--bass-inverse--shadow-raised); }
+  @container style(--bass-surface: inverse-inset) { --tw-shadow: var(--bass-inverse-inset--shadow-raised); }
+  @container style(--bass-surface: brand) { --tw-shadow: var(--bass-brand--shadow-raised); }
+  @container style(--bass-surface: brand-soft) { --tw-shadow: var(--bass-brand-soft--shadow-raised); }
+  @container style(--bass-surface: glow) { --tw-shadow: var(--bass-glow--shadow-raised); }
+  @container style(--bass-surface: success-soft) { --tw-shadow: var(--bass-success-soft--shadow-raised); }
+  @container style(--bass-surface: warning-soft) { --tw-shadow: var(--bass-warning-soft--shadow-raised); }
+  @container style(--bass-surface: error-soft) { --tw-shadow: var(--bass-error-soft--shadow-raised); }
+  @container style(--bass-surface: info-soft) { --tw-shadow: var(--bass-info-soft--shadow-raised); }
+  @container style(--bass-surface: error) { --tw-shadow: var(--bass-error--shadow-raised); }
+  @container style(--bass-surface: scrim) { --tw-shadow: var(--bass-scrim--shadow-raised); }
 }
 
 @utility shadow-floating {
-  --bass-shadow: var(--bass-page--shadow-floating);
-  box-shadow: var(--bass-ring, 0 0 #0000), var(--bass-shadow, 0 0 #0000);
-  @container style(--bass-surface: page) { --bass-shadow: var(--bass-page--shadow-floating); }
-  @container style(--bass-surface: card) { --bass-shadow: var(--bass-card--shadow-floating); }
-  @container style(--bass-surface: inset) { --bass-shadow: var(--bass-inset--shadow-floating); }
-  @container style(--bass-surface: inverse) { --bass-shadow: var(--bass-inverse--shadow-floating); }
-  @container style(--bass-surface: inverse-inset) { --bass-shadow: var(--bass-inverse-inset--shadow-floating); }
-  @container style(--bass-surface: brand) { --bass-shadow: var(--bass-brand--shadow-floating); }
-  @container style(--bass-surface: brand-soft) { --bass-shadow: var(--bass-brand-soft--shadow-floating); }
-  @container style(--bass-surface: glow) { --bass-shadow: var(--bass-glow--shadow-floating); }
-  @container style(--bass-surface: success-soft) { --bass-shadow: var(--bass-success-soft--shadow-floating); }
-  @container style(--bass-surface: warning-soft) { --bass-shadow: var(--bass-warning-soft--shadow-floating); }
-  @container style(--bass-surface: error-soft) { --bass-shadow: var(--bass-error-soft--shadow-floating); }
-  @container style(--bass-surface: info-soft) { --bass-shadow: var(--bass-info-soft--shadow-floating); }
-  @container style(--bass-surface: error) { --bass-shadow: var(--bass-error--shadow-floating); }
-  @container style(--bass-surface: scrim) { --bass-shadow: var(--bass-scrim--shadow-floating); }
+  --tw-shadow: var(--bass-page--shadow-floating);
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  @container style(--bass-surface: page) { --tw-shadow: var(--bass-page--shadow-floating); }
+  @container style(--bass-surface: card) { --tw-shadow: var(--bass-card--shadow-floating); }
+  @container style(--bass-surface: inset) { --tw-shadow: var(--bass-inset--shadow-floating); }
+  @container style(--bass-surface: inverse) { --tw-shadow: var(--bass-inverse--shadow-floating); }
+  @container style(--bass-surface: inverse-inset) { --tw-shadow: var(--bass-inverse-inset--shadow-floating); }
+  @container style(--bass-surface: brand) { --tw-shadow: var(--bass-brand--shadow-floating); }
+  @container style(--bass-surface: brand-soft) { --tw-shadow: var(--bass-brand-soft--shadow-floating); }
+  @container style(--bass-surface: glow) { --tw-shadow: var(--bass-glow--shadow-floating); }
+  @container style(--bass-surface: success-soft) { --tw-shadow: var(--bass-success-soft--shadow-floating); }
+  @container style(--bass-surface: warning-soft) { --tw-shadow: var(--bass-warning-soft--shadow-floating); }
+  @container style(--bass-surface: error-soft) { --tw-shadow: var(--bass-error-soft--shadow-floating); }
+  @container style(--bass-surface: info-soft) { --tw-shadow: var(--bass-info-soft--shadow-floating); }
+  @container style(--bass-surface: error) { --tw-shadow: var(--bass-error--shadow-floating); }
+  @container style(--bass-surface: scrim) { --tw-shadow: var(--bass-scrim--shadow-floating); }
 }
 
 @utility hoverable {
@@ -1492,22 +1890,22 @@
 }
 
 @utility ring-outer {
-  --bass-ring: 0 0 0 2px var(--bass-page--bg);
-  box-shadow: var(--bass-ring, 0 0 #0000), var(--bass-shadow, 0 0 #0000);
-  @container style(--bass-surface: page) { --bass-ring: 0 0 0 2px var(--bass-page--bg); }
-  @container style(--bass-surface: card) { --bass-ring: 0 0 0 2px var(--bass-card--bg); }
-  @container style(--bass-surface: inset) { --bass-ring: 0 0 0 2px var(--bass-inset--bg); }
-  @container style(--bass-surface: inverse) { --bass-ring: 0 0 0 2px var(--bass-inverse--bg); }
-  @container style(--bass-surface: inverse-inset) { --bass-ring: 0 0 0 2px var(--bass-inverse-inset--bg); }
-  @container style(--bass-surface: brand) { --bass-ring: 0 0 0 2px var(--bass-brand--bg); }
-  @container style(--bass-surface: brand-soft) { --bass-ring: 0 0 0 2px var(--bass-brand-soft--bg); }
-  @container style(--bass-surface: glow) { --bass-ring: 0 0 0 2px var(--bass-glow--bg); }
-  @container style(--bass-surface: success-soft) { --bass-ring: 0 0 0 2px var(--bass-success-soft--bg); }
-  @container style(--bass-surface: warning-soft) { --bass-ring: 0 0 0 2px var(--bass-warning-soft--bg); }
-  @container style(--bass-surface: error-soft) { --bass-ring: 0 0 0 2px var(--bass-error-soft--bg); }
-  @container style(--bass-surface: info-soft) { --bass-ring: 0 0 0 2px var(--bass-info-soft--bg); }
-  @container style(--bass-surface: error) { --bass-ring: 0 0 0 2px var(--bass-error--bg); }
-  @container style(--bass-surface: scrim) { --bass-ring: 0 0 0 2px var(--bass-scrim--bg); }
+  --tw-ring-shadow: 0 0 0 2px var(--bass-page--bg);
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  @container style(--bass-surface: page) { --tw-ring-shadow: 0 0 0 2px var(--bass-page--bg); }
+  @container style(--bass-surface: card) { --tw-ring-shadow: 0 0 0 2px var(--bass-card--bg); }
+  @container style(--bass-surface: inset) { --tw-ring-shadow: 0 0 0 2px var(--bass-inset--bg); }
+  @container style(--bass-surface: inverse) { --tw-ring-shadow: 0 0 0 2px var(--bass-inverse--bg); }
+  @container style(--bass-surface: inverse-inset) { --tw-ring-shadow: 0 0 0 2px var(--bass-inverse-inset--bg); }
+  @container style(--bass-surface: brand) { --tw-ring-shadow: 0 0 0 2px var(--bass-brand--bg); }
+  @container style(--bass-surface: brand-soft) { --tw-ring-shadow: 0 0 0 2px var(--bass-brand-soft--bg); }
+  @container style(--bass-surface: glow) { --tw-ring-shadow: 0 0 0 2px var(--bass-glow--bg); }
+  @container style(--bass-surface: success-soft) { --tw-ring-shadow: 0 0 0 2px var(--bass-success-soft--bg); }
+  @container style(--bass-surface: warning-soft) { --tw-ring-shadow: 0 0 0 2px var(--bass-warning-soft--bg); }
+  @container style(--bass-surface: error-soft) { --tw-ring-shadow: 0 0 0 2px var(--bass-error-soft--bg); }
+  @container style(--bass-surface: info-soft) { --tw-ring-shadow: 0 0 0 2px var(--bass-info-soft--bg); }
+  @container style(--bass-surface: error) { --tw-ring-shadow: 0 0 0 2px var(--bass-error--bg); }
+  @container style(--bass-surface: scrim) { --tw-ring-shadow: 0 0 0 2px var(--bass-scrim--bg); }
 }
 
 @utility focus-ring {

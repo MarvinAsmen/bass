@@ -33,12 +33,13 @@ Rules:
 - An element that overlaps another surface, and anything rendered elsewhere such as a dialog, sheet, popover or toast, needs its own surface.
 - `ring-outer` draws a ring in the surrounding colour, e.g. for a status dot on an avatar. `hoverable` also works on rows without a surface.
 - Shadows come from the theme too: `shadow-<name>`. The surface behind the element decides what they look like.
+- In Tailwind, `divide-*`, `ring-*` and `outline-*` take the border roles: `divide-y divide-<role>`.
 - Never write raw colours or framework palette classes. If something is missing, propose an addition to the theme. For photos and similar, mark the element with `data-raw="reason"`.
 
 ## Set up a project
 
-1. `bass init` writes a starter theme. [SPEC.md](SPEC.md) explains the format, including gradients and further modes such as a colour-blind one. Ask the designer or user for their colours, or take them from the existing code. Name surfaces by their job, for example `base-primary`, `base-secondary`, `contrast-primary`, `accent-primary` and `signal-error`, never by a colour. A look such as dark or a customer's brand is a mode, not a surface. Keep names the project already uses.
-2. `bass check <theme>` lists gaps and colours that are hard to read. Report them. **Never change a colour the user chose, and do not use `--fill` unless they agree.**
+1. `bass init` writes a starter theme. [SPEC.md](SPEC.md) explains the format, including gradients and further modes such as a colour-blind one. Ask the designer or user for their colours, or take them from the existing code. Name surfaces by their job, for example `base-primary`, `base-secondary`, `contrast-primary`, `accent-primary` and `signal-error`, never by a colour. A look such as dark or a customer's brand is a mode, not a surface. Keep names the project already uses. If surfaces are almost the same, let one build on the other: `"card": { "$extends": "page", "bg": "…" }`.
+2. `bass check <theme>` lists gaps and colours that are hard to read. In an existing project, `bass check <theme> <source folder>` first shows what matters for that code and counts the rest. Report them, including that count. **Never change a colour the user chose, and do not use `--fill` unless they agree.**
 3. `bass build <theme> --target css|tailwind|swiftui|compose --out <folder>` (for compose add `--package <name>`). With several platforms, list them under `outputs` in the theme and run `bass build <theme>`. Never edit generated files.
 4. Tailwind v4: import `bass.tailwind.css` after `tailwindcss`. If the project uses tailwind-merge, add `extendTailwindMerge(bassMerge)` from `bass.merge.js`.
 5. Put a surface on the outermost element and switch modes as shown in [PLATFORMS.md](PLATFORMS.md). For native apps also set the start window colour described there.

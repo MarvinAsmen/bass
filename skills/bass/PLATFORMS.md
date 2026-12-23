@@ -68,7 +68,8 @@ In `Drift`, `env.bassSurface` is only set inside a surface, so apply `.surface` 
 
 - Plain CSS has no `/30`. Use `color-mix(in srgb, var(--bass-fg-muted) 30%, transparent)`.
 
-- `bg-action-*`, `ring-outer` and `focus-ring` use CSS style queries (Firefox 151 or later). Older browsers show the action colours of the first surface.
+- `bg-action-*`, `shadow-*`, `ring-outer` and `focus-ring` use CSS style queries (Firefox 151 or later). In older browsers a button still gets the right background and default text for the surface it is on. What differs there: other roles inside it show the default text, a button inside a button takes the colours of the outer one, and shadows and `ring-outer` look as on the first surface.
+- Tailwind: the border roles also work as `divide-<role>`, `ring-<role>` and `outline-<role>`, with `/50` too. The width comes from Tailwind: `ring-2 ring-<role>`. Rings and theme shadows can be combined.
 - The Tailwind output keeps all `bg-`, `fg-` and `border-` classes of the theme, so names built at runtime work. Variants such as `hover:bg-${name}` still need `@source inline(...)`.
 
 ## SwiftUI

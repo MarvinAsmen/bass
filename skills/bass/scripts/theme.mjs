@@ -15,6 +15,24 @@ export function loadTheme(file, options) {
   return normalize(json, options)
 }
 
+/** Resolves "$extends" of a surface inside one mode. Runs after the modes are merged, so that a child follows its parent's values in each mode. */
+function expandSurfaces(surfaces, mode, fail) {
+  const done = {}
+  const expand = (name, seen) => {
+    if (done[name]) return done[name]
+    const { $extends: parentName, ...own } = surfaces[name], at = `${mode}/${name}`
+    if (parentName === undefined) return done[name] = own
+    if (!Object.hasOwn(surfaces, parentName)) return fail(`${at}: "$extends" names "${parentName}", which is not a surface in this mode`), own
+    if (parentName === name || seen.includes(parentName)) return fail(`${at}: "$extends" goes in a circle`), own
+    const parent = { ...expand(parentName, [...seen, name]) }
+    if (own.bg !== undefined) delete parent.hover            // it belongs to the parent's background
+    const out = { ...parent, ...own }
+    for (const key of ['fg', 'border', 'actions', 'shadow']) if (parent[key] || own[key]) out[key] = { ...parent[key], ...own[key] }
+    return done[name] = out
+  }
+  return Object.fromEntries(Object.keys(surfaces).map(name => [name, expand(name, [])]))
+}
+
 /** Resolves "$extends" and per-mode palettes. Returns { [mode]: { surfaces, palette, scheme, distinct, shadow } }. */
 function expandModes(json, fail) {
   const done = {}
@@ -39,7 +57,7 @@ function expandModes(json, fail) {
     return done[mode] = { surfaces, palette: { ...parent.palette, ...own.$palette }, scheme: own.$scheme ?? (mode === 'dark' ? 'dark' : parent.scheme ?? 'light'), distinct: own.$distinct ?? [], shadow: { ...parent.shadow, ...own.$shadow } }
   }
   for (const mode of Object.keys(json.modes ?? {})) expand(mode, [])
-  return done
+  return Object.fromEntries(Object.entries(done).map(([mode, m]) => [mode, { ...m, surfaces: expandSurfaces(m.surfaces, mode, fail) }]))
 }
 
 /**
@@ -192,11 +210,8 @@ export function check(theme) {
       const id = `${kind}-${role}`
       if (!s[kind][role]) { warn('gap', `${at}/${id}`, `not set; shows fg-${theme.defaultText}`); continue }
       const min = theme.minimums[id] ?? (kind === 'fg' ? 4.5 : 0)
-      for (const [state, bg] of [['', s.bg], [' on hover', s.hover]]) {
-        if (!bg) continue
-        const r = worstContrast(s[kind][role].color, bg.colors)
-        if (r < min) warn('contrast', `${at}/${id}`, `hard to read${state}: ${r.toFixed(2)}:1, recommended ${min}:1`)
-      }
+      const low = [['', s.bg], ['on hover ', s.hover]].filter(([, bg]) => bg).map(([state, bg]) => [state, worstContrast(s[kind][role].color, bg.colors), bg]).filter(([, r]) => r < min)
+      if (low.length) warn('contrast', `${at}/${id}`, `hard to read: ${low.map(([state, r]) => `${state}${r.toFixed(2)}:1`).join(', ')}, recommended ${min}:1${low.some(([, , bg]) => bg.colors.some(c => c.a < 1)) ? ' (worst case, the surface is translucent)' : ''}`)
     }
     for (const k of theme.shadows) if (!s.shadow[k]) warn('gap', `${at}/shadow-${k}`, 'not set; no shadow is drawn (write "none" if that is intended)')
     for (const action of theme.actions) {

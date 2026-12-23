@@ -1,6 +1,6 @@
 {
   "name": "bass-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Background-Aware Semantic Styling: the background decides which colours apply inside it",
   "license": "MIT",
   "author": "Marvin Asmen Arduç",

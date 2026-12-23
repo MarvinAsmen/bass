@@ -1,4 +1,4 @@
-# BASS specification 0.1
+# BASS specification 0.2
 
 BASS stands for Background-Aware Semantic Styling. It is a concept that any design system can adopt, not a design system itself, and it is not tied to a platform or language. The rules below apply everywhere; code for a platform comes from an adapter.
 
@@ -36,13 +36,23 @@ A surface:
 
 | Key | Meaning |
 |---|---|
-| `bg` | Required. A colour, or `{ "gradient": ["#7a1a32", "#a33226"], "angle": 90 }` |
+| `$extends` | Start from another surface of the same mode and write only what differs |
+| `bg` | Required, unless it is inherited. A colour, or `{ "gradient": ["#7a1a32", "#a33226"], "angle": 90 }` |
 | `hover` | Background while hovered |
 | `fg`, `border` | Role to colour. `fg` must contain the default text |
 | `actions` | Action to surface |
 | `shadow` | Shadows that fall **on** this surface, see below |
 
 Colours are hex, `rgb()`, `oklch()` or a basic name. Names are lowercase words joined by `-`. Surface names must not start with `action-`.
+
+### Surfaces that build on another one
+
+```json
+"page": { "bg": "white", "fg": { "strong": "{ink}", "muted": "#5a5a72" }, "border": { "line": "#dcdce6" } },
+"card": { "$extends": "page", "bg": "#f7f7fb" }
+```
+
+`card` takes over everything it does not set itself. A `hover` colour is only inherited together with the `bg` it belongs to. Modes are merged first: if a dark mode changes `page`, `card` follows, except for the values it sets itself. Nothing is calculated, so check that the inherited text colours suit the new background.
 
 ### Modes
 

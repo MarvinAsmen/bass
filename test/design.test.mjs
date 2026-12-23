@@ -111,3 +111,14 @@ test('a real Penpot export is read, as one file and as ZIP', { skip: process.pla
     assert.deepEqual(changes.map(c => `${c.where} ${c.to}`), ['light/accent-primary/bg #f0c04080', 'dark/accent-primary/bg #851a2f', 'colorblind/accent-primary/bg #174a94']); assert.deepEqual(changes.map(c => c.kept), [false, true, true]); assert.deepEqual(notes, [])
   }
 })
+test('a surface that extends another one keeps its look when only the parent changed', () => {
+  const text = JSON.stringify({ modes: { light: { page: { bg: '#ffffff', hover: '#eeeeee', fg: { 'base-primary': '#000000', muted: '#666666' } }, card: { $extends: 'page' }, note: { $extends: 'card', fg: { muted: '#555555' } } } } })
+  const look = t => { const m = load(t).modes.light; return Object.fromEntries(Object.entries(m).map(([k, s]) => [k, [s.bg.css, s.hover?.css, s.fg.muted.css]])) }
+  const files = themeFiles(load(text))
+  assert.equal(importDesign(text, files).text, text, 'nothing changed')
+  const parent = importDesign(text, change(files, 'light', ['page', 'fg', 'muted'], '#777777'))
+  assert.deepEqual(parent.changes.map(c => [c.where, c.kept]), [['light/page/fg/muted', false], ['light/card/fg/muted', true]])
+  assert.deepEqual(look(parent.text), { page: ['#ffffff', '#eeeeee', '#777777'], card: ['#ffffff', '#eeeeee', '#666666'], note: ['#ffffff', '#eeeeee', '#555555'] })
+  const child = importDesign(text, change(files, 'light', ['card', 'bg'], '#fafafa'))
+  assert.deepEqual(look(child.text), { page: ['#ffffff', '#eeeeee', '#666666'], card: ['#fafafa', '#eeeeee', '#666666'], note: ['#ffffff', '#eeeeee', '#555555'] })
+})

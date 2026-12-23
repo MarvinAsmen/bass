@@ -143,13 +143,13 @@ An adapter is possible wherever a value can be passed down the UI tree. **Built 
 
 ## Limitations
 
-- **It is early.** This is version 0.1 and it has not been used in production yet.
-- **More decisions up front.** A theme answers every role for every surface. Few surfaces keep it small.
+- **It is early.** This is version 0.2. See the [changelog](CHANGELOG.md).
+- **More decisions up front.** A theme answers every role for every surface. Few surfaces keep it small, and similar ones can build on each other. For a small app with a single look, BASS is probably too much.
 - **It follows the structure, not the picture.** If an element visually overlaps another surface without being inside it, give it its own surface. The same goes for dialogs, sheets and popovers.
 - **Photos and videos** have no single background colour. Put text on a surface there.
 - **Colours and shadows only.** Typography, spacing and components stay with your design system.
 - **Contrast is a hint, not a guarantee.** The checker compares colour pairs. It does not replace an accessibility test.
-- **The web needs a recent browser** for `bg-action-*`, `ring-outer` and `focus-ring`, which use CSS style queries (Firefox 151 or later). Older browsers show the action colours of the first surface.
+- **Older browsers show some details differently.** Without CSS style queries (Firefox before 151, for example), buttons keep their colours, but shadows and rings look as on the first surface, and buttons inside buttons are not told apart. [Details](skills/bass/PLATFORMS.md#web)
 
 ## Documentation
 

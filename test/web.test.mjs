@@ -24,7 +24,7 @@ function verify(r) {
   conformance.cases.forEach((c, i) => assert.deepEqual(r.cases[i], [rgb(c.bg), rgb(c.fg)], c.name))
   assert.equal(r.defaultText, 'rgb(255, 0, 0)', 'text without a class gets the default colour of its surface')
   assert.equal(r.both, 'rgb(255, 0, 0)', 'an fg class beats the default text colour on the same element')
-  assert.match(r.ring, /^rgb\(255, 0, 0\)/, 'ring-outer uses the surrounding surface'); assert.ok(r.hover)
+  assert.match(r.ring, /(^|, )rgb\(255, 0, 0\) 0px 0px 0px 2px/, 'ring-outer uses the surrounding surface'); assert.ok(r.hover)
 }
 test('plain CSS passes the conformance cases', { skip: !chrome && 'Chrome not found' }, async () => verify(await inBrowser(page(css(theme)['bass.css']), temp())))
 test('a real Tailwind build passes the conformance cases', { skip: !chrome && 'Chrome not found' }, async () => {
@@ -73,4 +73,26 @@ test('tailwind-merge resolves conflicts between surfaces and between text roles'
   const merge = extendTailwindMerge((await import(file)).bassMerge)
   assert.equal(merge('bg-base-primary p-2 bg-contrast-primary'), 'p-2 bg-contrast-primary'); assert.equal(merge('bg-base-primary bg-action-primary'), 'bg-action-primary')
   assert.equal(merge('fg-base-primary text-sm fg-accent-primary'), 'text-sm fg-accent-primary')
+})
+test('without style queries, buttons still follow the surface they are on', { skip: !chrome && 'Chrome not found' }, async () => {
+  const old = css(theme)['bass.css'].split('\n').filter(l => !l.trimStart().startsWith('@container style(')).join('\n')
+  assert.ok(!old.includes('@container'))
+  const r = await inBrowser(page(old), temp())
+  // A button inside a button needs the queries.
+  conformance.cases.forEach((c, i) => { if (c.path.filter(s => s.startsWith('action-')).length < 2) assert.deepEqual(r.cases[i], [rgb(c.bg), c.role ? r.cases[i][1] : rgb(c.fg)], c.name) })
+  assert.ok(conformance.cases.some(c => c.path.at(-1).startsWith('action-') && c.path.at(-2) !== theme.surfaces[0]))
+})
+test('Tailwind: divide and ring know the border roles, and rings combine with shadows', { skip: !chrome && 'Chrome not found' }, async () => {
+  const fg = { 'base-primary': '#000' }, t = normalize({ modes: { light: { $shadow: { up: { y: 3, color: 'blue' } }, a: { bg: '#fff', fg, border: { line: '#ff0000' } }, b: { bg: '#000', fg: { 'base-primary': '#fff' }, border: { line: '#00ff00' } } } } })
+  const list = id => `<div id="${id}" class="divide-y divide-line"><p>1</p><p>2</p></div>`
+  const body = `<body class="bg-a">${list('la')}<div class="bg-b">${list('lb')}<i id="half" class="ring-1 ring-line/50">x</i></div><p id="both" class="ring-2 ring-line shadow-up"><b id="in" class="shadow-up">x</b></p><p id="outer" class="shadow-up ring-outer">x</p><p id="none" class="shadow-up shadow-none">x</p></body>`
+  const dir = temp(); fs.writeFileSync(path.join(dir, 'c.html'), body); fs.symlinkSync(path.resolve('node_modules'), path.join(dir, 'node_modules'))
+  fs.writeFileSync(path.join(dir, 'in.css'), '@import "tailwindcss" source(none);\n@source "./c.html";\n' + tailwind(t)['bass.tailwind.css'])
+  const style = execFileSync(process.execPath, [path.resolve('node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', 'in.css'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+  const r = await inBrowser(`<!doctype html><html><head><style>${style}</style></head>${body.replace('</body>', '')}<pre id="out"></pre><script>
+const $ = id => getComputedStyle(document.getElementById(id)), line = id => getComputedStyle(document.getElementById(id).firstElementChild).borderBottomColor
+document.getElementById('out').textContent = JSON.stringify({ la: line('la'), lb: line('lb'), half: $('half').boxShadow, both: $('both').boxShadow, inner: $('in').boxShadow, outer: $('outer').boxShadow })</script></body></html>`, dir)
+  assert.equal(r.la, 'rgb(255, 0, 0)'); assert.equal(r.lb, 'rgb(0, 255, 0)'); assert.match(r.half, /0\.5\)/)
+  assert.match(r.both, /rgb\(255, 0, 0\) 0px 0px 0px 2px/); assert.match(r.both, /rgb\(0, 0, 255\) 0px 3px/); assert.doesNotMatch(r.inner, /255, 0, 0/, 'the ring is not inherited')
+  assert.match(r.outer, /rgb\(255, 255, 255\) 0px 0px 0px 2px/); assert.match(r.outer, /rgb\(0, 0, 255\) 0px 3px/)
 })

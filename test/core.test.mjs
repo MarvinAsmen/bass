@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { normalize, check, loadTheme, ThemeError } from '../skills/bass/scripts/theme.mjs'
 import { parse, contrast, toHex } from '../skills/bass/scripts/color.mjs'
-import { lint } from '../skills/bass/scripts/lint.mjs'
+import { lint, usage, relevance } from '../skills/bass/scripts/lint.mjs'
 import { css } from '../skills/bass/scripts/adapters/css.mjs'
 import { compose, androidResources } from '../skills/bass/scripts/adapters/compose.mjs'
 import { swiftui } from '../skills/bass/scripts/adapters/swiftui.mjs'
@@ -100,4 +100,34 @@ test('lint finds colours outside the theme and shapeless surfaces', () => {
   assert.match(found('<p class="fg-nope">'), /no such text role/); assert.match(found('<p style="color:#fff">'), /raw colour/)
   assert.match(found('<div class="bg-base-primary"><p><button class="bg-base-primary">x</button></p></div>'), /shape is invisible/)
   for (const ok of ['<p style="color:#fff" data-raw="photo">', '<div class="bg-base-primary"><input class="bg-base-primary border"></div>', '<div class="bg-base-primary"></div><div class="bg-base-primary"></div>', '<div class="bg-base-primary"><b class="bg-contrast-primary"><i class="bg-base-primary">x</i></b></div>', '<div class="bg-base-primary"><img src="x"><b class="bg-action-primary fg-fixed-red text-sm">x</b></div>', '<!-- <p class="text-red-500"> -->']) assert.equal(found(ok), '', ok)
+})
+test('a surface can extend another one, in every mode', () => {
+  const fg = { 'base-primary': '#000', muted: '#666' }
+  const t = normalize({ modes: {
+    light: { page: { bg: '#fff', hover: '#eee', fg, border: { line: '#ddd' }, actions: { go: 'loud' } }, card: { $extends: 'page', bg: '#f7f7f7' }, note: { $extends: 'card', fg: { muted: '#555' } }, loud: { bg: '#00f', fg: { 'base-primary': '#fff' } } },
+    dark: { $extends: 'light', page: { bg: '#000', fg: { 'base-primary': '#fff', muted: '#aaa' } }, card: { bg: '#222' } } } }), { light, dark } = t.modes
+  assert.equal(light.card.bg.css, '#f7f7f7'); assert.equal(light.card.fg.muted.css, '#666'); assert.equal(light.card.border.line.css, '#ddd'); assert.equal(light.card.actions.go, 'loud')
+  assert.equal(light.note.bg.css, '#f7f7f7'); assert.equal(light.note.fg.muted.css, '#555'); assert.equal(light.note.fg['base-primary'].css, '#000')
+  assert.equal(light.card.hover, null, 'the hover colour belongs to the background of the parent')
+  assert.equal(dark.card.bg.css, '#222'); assert.equal(dark.card.fg.muted.css, '#aaa', 'follows its parent in the dark mode'); assert.equal(dark.note.bg.css, '#222'); assert.equal(dark.note.fg['base-primary'].css, '#fff')
+  const bad = card => () => normalize(one({ page: { $extends: 'card', bg: '#fff', fg }, card }))
+  assert.throws(bad({ $extends: 'page' }), /goes in a circle/); assert.throws(bad({ $extends: 'nope', bg: '#fff', fg }), /light\/card: "\$extends" names "nope"/)
+})
+test('nothing lies behind a gradient that lets the background through', () => {
+  const run = gradient => css(normalize(one({ a: { bg: { gradient }, fg: { 'base-primary': '#000' } } })))['bass.css'].match(/--bass-a--bg: (.*);/)[1]
+  assert.equal(run(['#000000cc', '#00000000']), 'transparent'); assert.equal(run(['#000', '#fff']), '#000')
+})
+test('check can tell which warnings matter for the code', () => {
+  const fg = { 'base-primary': '#000' }, t = normalize(one({ page: { bg: '#fff', fg: { ...fg, muted: '#eee', bad: '#fee', faint: '#ddd' }, actions: { go: 'loud' } }, card: { bg: '#f7f7f7', fg: { ...fg, muted: '#eee', bad: '#fee' } }, loud: { bg: '#00f', fg: { 'base-primary': '#00e' } }, gone: { bg: '#000', fg } }))
+  const sort = (...files) => { const used = usage(files.map(([source, type = 'jsx']) => ({ source, type })), t); return Object.fromEntries(check(t).map(w => [w.where, relevance(w, used)])) }
+  const r = sort(['<main className="bg-page"><p className="hover:fg-muted/50">x</p><Card className="bg-card"><b className="fg-bad">x</b><button className="bg-action-go">x</button></Card></main>'], ['<i className="fg-muted">x</i>'])
+  assert.equal(r['light/page/fg-muted'], 'found'); assert.equal(r['light/card/fg-bad'], 'found'); assert.equal(r['light/card/action-go'], 'found')
+  assert.equal(r['light/loud/fg-base-primary'], 'found', 'the text of the button'); assert.equal(r['light/card/fg-muted'], 'maybe', 'nesting across files is unknown'); assert.equal(r['light/page/fg-bad'], 'maybe')
+  assert.equal(r['light/page/fg-faint'], 'unused'); assert.equal(r['light/gone/fg-base-primary'], 'unused')
+  assert.equal(sort(['const c = `bg-${name}`'])['light/gone/fg-base-primary'], 'maybe', 'any surface is possible'); assert.equal(sort(['const c = "bg-page fg-faint"'])['light/page/fg-faint'], 'found')
+  assert.equal(sort(['.foregroundStyle(BassStyle.fgMuted).surface(.card)', 'swift'])['light/card/fg-muted'], 'maybe'); assert.equal(sort(['Text(color = BassFg.muted) BassSurfaces.card', 'kt'])['light/card/fg-muted'], 'maybe')
+})
+test('lint knows divide-* and ring-*', () => {
+  const t = normalize(one({ a: { bg: '#fff', fg: { 'base-primary': '#000' }, border: { line: '#ddd' } } })), found = s => lint(s, t).map(w => w.message).join('|')
+  assert.equal(found('<p class="divide-y divide-x-2 divide-dashed divide-line divide-line/50 ring-2 ring-inset ring-line ring-offset-2 ring-outer ring-[3px]">'), ''); assert.match(found('<p class="divide-lin">'), /no such border role/); assert.match(found('<p class="ring-lin/50">'), /no such border role/)
 })

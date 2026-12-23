@@ -63,6 +63,8 @@ The skill tells the agent to report problems with your colours instead of changi
 
 The first surface is the starting point of every screen. All names are yours. Name a surface after its job (`contrast`) and a palette colour after its look (`cobalt`): then the surface name is still right when another mode gives it another colour.
 
+Surfaces that are almost the same can build on each other: `"card": { "$extends": "page", "bg": "#f7f7fb" }`.
+
 ### 2. Check it
 
 ```bash
@@ -70,6 +72,14 @@ bass check bass.theme.json
 ```
 
 This lists missing values and colours that are hard to read. These are warnings. What to do about them is up to you. `--strict` turns them into errors, for example in CI.
+
+In an existing project, add your source folder:
+
+```bash
+bass check bass.theme.json src
+```
+
+It then lists what matters for this code: roles that are used on a surface in the same file. The rest is only counted, because a component can lie on a surface from another file, which `check` cannot see.
 
 ### 3. Build the code
 
@@ -117,7 +127,7 @@ Borders, shadows, gradients, buttons and mode switching are in the [platform gui
 ### 5. Find what bypasses the theme
 
 ```bash
-bass lint bass.theme.json src/*.html
+bass lint bass.theme.json src
 ```
 
 `lint` finds raw colours and unknown names in web, Swift and Kotlin code. It reads literal text and does not follow variables.

@@ -1,5 +1,5 @@
 // Looks for colours outside the theme. A heuristic: it reads literal text, not the result of running the code.
-import { ThemeError } from './theme.mjs'
+import { ThemeError, actionTarget } from './theme.mjs'
 
 const TAG = /<(\/?)([A-Za-z][\w.-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{])*?)(\/?)>/g
 const VOID = new Set(['input', 'img', 'br', 'hr', 'meta', 'link', 'source', 'area', 'col', 'embed', 'wbr'])
@@ -12,6 +12,7 @@ const RAW_STYLE = new RegExp(String.raw`${VALUE}|\b${COLOR_PROPERTY}["']?\s*:\s*
 // Tailwind's own utilities that share a prefix with BASS
 const TAILWIND_BG = /^bg-(?:[[(]|(?:auto|cover|contain|center|top|bottom|left|right|repeat|no-repeat|fixed|local|scroll|clip|origin|blend|none|linear|radial|conic|gradient|size|position|transparent|current|inherit)(?:-|$))/
 const TAILWIND_BORDER = /^border-(?:[[(]|(?:\d+|[xytrblse]|[be][se]|solid|dashed|dotted|double|hidden|none|collapse|separate|spacing|transparent|current|inherit)(?:-|$))/
+const TAILWIND_LINE = /^(?:divide|ring)-(?:[[(]|(?:\d+|[xy]|solid|dashed|dotted|double|none|hidden|inset|offset|outer|transparent|current|inherit)(?:-|$))/
 
 const NATIVE = {
   swift: new RegExp(String.raw`\b(?:Color|UIColor|NSColor)\.(?!clear\b)[a-z]\w*|\b(?:Color|UIColor|NSColor)\((?:\.|red|hue|white|hex|0x|"|cgColor|uiColor|nsColor)|#colorLiteral|\.(?:foregroundStyle|foregroundColor|fill|stroke|background|bass|border)\(\s*\.(?:primary|secondary|tertiary|accentColor|mint|${NAMES})\b`),
@@ -38,17 +39,43 @@ export function lint(source, theme, type = 'html') {
   return [...found.values()].sort((a, b) => a.line - b.line)
 }
 
+const COMMENT = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g
+const lineIn = text => i => text.slice(0, i).split('\n').length
+/** A class without variants such as "hover:", without "!" and without the opacity of a role. */
+const bare = c => c.replace(/^((?:[\w@-]+|[\w-]*\[[^\]]*\])(?:\/[\w-]+)?:)+/, '').replace(/^!|!$/g, '').replace(/^((?:fg|border|divide|ring|outline)-[\w-]+)\/\d+$/, '$1')
+
+/** All tags with their classes, their surface and the nearest surface around them in this file. "\0" stands for something that is only known at runtime. */
+function* elements(text, surfaces) {
+  const stack = [], lineAt = lineIn(text); let id = 0
+  for (const m of text.matchAll(TAG)) {
+    const [, closing, tag, attrs, self] = m
+    if (closing) { const i = stack.findLastIndex(e => e.tag === tag); if (i >= 0) stack.length = i; continue }
+    const value = attrs.match(/(?<![:\w-])class(?:Name)?=(?:"([^"]*)"|'([^']*)'|\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\})/)
+    const code = value?.[3]?.replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, '\0')
+    const literal = value ? value[1] ?? value[2] ?? [...code.matchAll(/"([^"]*)"|'([^']*)'|`([^`]*)`/g)].map(x => x[1] ?? x[2] ?? x[3]).join(' ') : ''
+    const classes = literal.split(/\s+/).filter(Boolean)
+    const dynamic = classes.some(c => c.startsWith('bg-\0') || (c.startsWith('bg-') && c.includes('\0'))) || (value?.[3] !== undefined && !classes.length)
+    const surface = classes.find(c => c.startsWith('bg-') && surfaces.has(c.slice(3)))?.slice(3) ?? (dynamic ? '\0' : undefined)
+    // Every surface the element can have, e.g. "bg-a hover:bg-b". Empty: only known at runtime.
+    const own = surface && [...new Set(classes.map(bare).filter(c => c.startsWith('bg-') && surfaces.has(c.slice(3))).map(c => c.slice(3)))]
+    const around = stack.findLast(e => e.surface)
+    const element = { id: id++, attrs, line: lineAt(m.index), classes, surface, own, outer: around?.surface, around }
+    yield element
+    if (!self && !VOID.has(tag.toLowerCase())) stack.push({ tag, ...element })
+  }
+}
+
 function lintMarkup(source, theme, add, type) {
   const surfaces = new Set([...theme.surfaces, ...theme.actions.map(a => `action-${a}`)]), borders = new Set(theme.roles.border), shadows = new Set(theme.shadows)
   const fgs = new Set([...theme.roles.fg, ...Object.keys(theme.fixed).map(k => `fixed-${k}`)])
-  const text = blank(source, /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g), lineAt = i => text.slice(0, i).split('\n').length
-  const bare = c => c.replace(/^((?:[\w@-]+|[\w-]*\[[^\]]*\])(?:\/[\w-]+)?:)+/, '').replace(/^!|!$/g, '').replace(/^((?:fg|border)-[\w-]+)\/\d+$/, '$1')
+  const text = blank(source, COMMENT), lineAt = lineIn(text)
   const raw = (c, line) => RAW_CLASS.test(bare(c)) && (add(line, `"${c}" is a colour outside the theme`), true)
 
   const unknownName = (c, b, line) => {
     if (b.startsWith('fg-') && !fgs.has(b.slice(3))) add(line, `"${c}": the theme has no such text role`)
     else if (b.startsWith('bg-') && b !== 'bg-custom' && !surfaces.has(b.slice(3)) && !TAILWIND_BG.test(b)) add(line, `"${c}": the theme has no such surface or action`)
     else if (b.startsWith('border-') && !borders.has(b.slice(7)) && !TAILWIND_BORDER.test(b)) add(line, `"${c}": the theme has no such border role`)
+    else if (/^(divide|ring)-/.test(b) && !borders.has(b.replace(/^\w+-/, '')) && !TAILWIND_LINE.test(b)) add(line, `"${c}": the theme has no such border role`)
     else if (/^shadow(-|$)/.test(b) && shadows.size && !shadows.has(b.slice(7)) && !/^shadow-(none$|[[(])/.test(b)) add(line, `"${c}": the theme has no such shadow`)
   }
 
@@ -59,15 +86,7 @@ function lintMarkup(source, theme, add, type) {
   }
   for (const m of text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) m[1].split('\n').forEach((l, i) => { if (RAW_STYLE.test(l)) add(lineAt(m.index) + i, 'raw colour in <style>') })
 
-  const stack = []
-  for (const m of text.matchAll(TAG)) {
-    const [, closing, tag, attrs, self] = m, line = lineAt(m.index)
-    if (closing) { const i = stack.findLastIndex(e => e.tag === tag); if (i >= 0) stack.length = i; continue }
-    const value = attrs.match(/(?<![:\w-])class(?:Name)?=(?:"([^"]*)"|'([^']*)'|\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\})/)
-    // "\0" stands for a part that is only known at runtime
-    const code = value?.[3]?.replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, '\0')
-    const literal = value ? value[1] ?? value[2] ?? [...code.matchAll(/"([^"]*)"|'([^']*)'|`([^`]*)`/g)].map(x => x[1] ?? x[2] ?? x[3]).join(' ') : ''
-    const classes = literal.split(/\s+/).filter(Boolean)
+  for (const { attrs, line, classes, surface, outer } of elements(text, surfaces)) {
     for (const c of classes) {
       const b = bare(c)
       if (raw(c, line) || b.includes('\0') || b.endsWith('-')) continue
@@ -78,10 +97,68 @@ function lintMarkup(source, theme, add, type) {
       if (style && RAW_STYLE.test(style[1] ?? style[2])) add(line, 'raw colour in style (declare it in the theme, or mark the element with data-raw="reason")')
       if (new RegExp(String.raw`\b(?:fill|stroke|stop-?color|flood-?color)=["'{]+(?:${VALUE}|(?:${NAMES})\b)`, 'i').test(attrs)) add(line, 'raw colour in an SVG attribute')
     }
-    const dynamic = classes.some(c => c.startsWith('bg-\0') || (c.startsWith('bg-') && c.includes('\0'))) || (value?.[3] !== undefined && !classes.length)
-    const surface = classes.find(c => c.startsWith('bg-') && surfaces.has(c.slice(3)))?.slice(3) ?? (dynamic ? '\0' : undefined)
-    const outer = stack.findLast(e => e.surface)?.surface
     if (surface && surface !== '\0' && surface === outer && !surface.startsWith('action-') && !classes.some(c => /^(border|ring|shadow|outline)(-|$)/.test(c))) add(line, `"bg-${surface}" sits on the same surface and has no edge, so its shape is invisible`)
-    if (!self && !VOID.has(tag.toLowerCase())) stack.push({ tag, surface })
   }
+}
+
+const camel = name => name.replace(/-+(\w)/g, (_, c) => c.toUpperCase())
+
+/**
+ * Which parts of the theme the code uses. "together" holds pairs that certainly meet, such as "card/fg-muted"; "surfaces" and "slots" what
+ * appears at all. Nesting across files cannot be seen, so a pair that is missing here can still exist.
+ */
+export function usage(files, theme) {
+  const together = new Set(), surfaces = new Set(), slots = new Set([`fg-${theme.defaultText}`])
+  const names = new Set([...theme.surfaces, ...theme.actions.map(a => `action-${a}`)])
+  const known = new Set([...theme.roles.fg.map(r => `fg-${r}`), ...theme.roles.border.map(r => `border-${r}`), ...theme.shadows.map(k => `shadow-${k}`), ...theme.actions.map(a => `action-${a}`)])
+  const pair = (surface, slot) => { together.add(`${surface}/${slot}`); slots.add(slot) }
+  const open = name => { surfaces.add(name); pair(name, `fg-${theme.defaultText}`) }
+  const slotOf = c => { const b = bare(c).replace(/^(?:divide|ring|outline)-/, 'border-').replace(/^bg-action-/, 'action-'); return known.has(b) ? b : null }
+  /** Real surfaces behind names that may be actions. An action depends on what is around it. */
+  const real = (own, outers) => own.flatMap(name => !name.startsWith('action-') ? [name]
+    : (outers.length ? outers : theme.surfaces).flatMap(o => theme.modeNames.map(m => actionTarget(theme, m, o, name.slice(7)))))
+  for (const { source, type } of files) {
+    if (/Generated by BASS/.test(source.slice(0, 200))) continue
+    if (NATIVE[type]) {
+      const has = (kind, name) => new RegExp(type === 'swift' ? String.raw`\b${camel(`${kind}-${name}`)}\b` : String.raw`\bBass${kind === 'fg' ? 'Fg' : 'Border'}\.${camel(name)}\b`).test(source)
+      for (const kind of ['fg', 'border']) for (const r of theme.roles[kind]) if (has(kind, r)) slots.add(`${kind}-${r}`)
+      const word = name => new RegExp(String.raw`\.${camel(name)}\b`).test(source)
+      for (const n of theme.surfaces) if (word(n)) open(n)
+      for (const k of theme.shadows) if (word(k)) slots.add(`shadow-${k}`)
+      for (const a of theme.actions) if (word(`action-${a}`)) { slots.add(`action-${a}`); real([`action-${a}`], []).forEach(open) }
+      continue
+    }
+    if (!MARKUP.has(type)) continue
+    const text = blank(source, COMMENT)
+    // Names built at runtime, such as `bg-${name}`, can be anything.
+    if (/\bbg-\$\{|["'`]bg-["'`]\s*\+/.test(text)) for (const n of theme.surfaces) surfaces.add(n)
+    for (const [, kind] of text.matchAll(/\b(fg|border|shadow|bg-action)-(?:\$\{|["'`]\s*\+)/g)) for (const s of known) if (s.startsWith(kind.replace('bg-', ''))) slots.add(s)
+    const look = (classes, own, outers) => {
+      const inner = real(own, outers); inner.forEach(open)
+      for (const slot of classes.map(slotOf)) if (slot) {
+        slots.add(slot)
+        // Shadows and actions belong to the surface around an element, text and borders to its own if it has one.
+        for (const s of /^(shadow|action)-/.test(slot) || !own.length ? outers : inner) pair(s, slot)
+      }
+      return inner
+    }
+    if (!['html', 'htm'].includes(type)) for (const m of text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)) {
+      const classes = (m[1] ?? m[2] ?? m[3]).split(/\s+/); look(classes, classes.map(bare).filter(c => c.startsWith('bg-') && names.has(c.slice(3))).map(c => c.slice(3)), [])
+    }
+    const inside = new Map()          // element -> the surfaces its content can lie on
+    for (const e of elements(text, names)) {
+      const outers = inside.get(e.around?.id) ?? []
+      const inner = look(e.classes, e.own ?? [], outers)
+      if (e.surface) inside.set(e.id, [...new Set(inner)])
+    }
+  }
+  return { together, surfaces, slots }
+}
+
+/** Sorts warnings by how sure it is that they matter: "found" in the code, "maybe" (both parts are used, but not seen together) or "unused". */
+export function relevance(warning, used) {
+  const [, surface, slot] = warning.where.split('/')
+  if (warning.type === 'distinct') return 'found'
+  if (!slot) return used.surfaces.has(surface) ? 'found' : 'unused'
+  return used.together.has(`${surface}/${slot}`) ? 'found' : used.surfaces.has(surface) && used.slots.has(slot) ? 'maybe' : 'unused'
 }
