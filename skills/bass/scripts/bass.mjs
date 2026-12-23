@@ -37,15 +37,29 @@ const walk = names => names.flatMap(name => !fs.statSync(name).isDirectory() ? [
 const groupBy = (list, key) => { const out = new Map(); for (const x of list) out.set(key(x), [...out.get(key(x)) ?? [], x]); return out }
 const type = f => path.extname(f).slice(1)
 
-/** Problems first, then the gaps in one line per surface. */
+/** Warnings that are the same in several modes become one: "light+dark/card/fg-muted". */
+const merge = warnings => [...groupBy(warnings, w => `${w.type} ${w.where.slice(w.where.indexOf('/'))} ${w.message}`).values()].map(([w, ...more]) => ({ ...w, where: [w, ...more].map(x => x.where.split('/')[0]).join('+') + w.where.slice(w.where.indexOf('/')) }))
+
+/** Problems first, then what cannot be judged, then the gaps in one line per surface. */
 function report(warnings) {
-  for (const w of warnings) if (w.type !== 'gap') console.log(`${w.type.padEnd(8)} ${w.where}: ${w.message}`)
+  const last = w => w.message.startsWith('depends')
+  for (const w of [...warnings.filter(w => !last(w)), ...warnings.filter(last)]) if (w.type !== 'gap') console.log(`${w.type.padEnd(8)} ${w.where}: ${w.message}`)
   const gaps = groupBy(warnings.filter(w => w.type === 'gap'), w => w.where.split('/').slice(0, 2).join('/'))
   for (const [surface, list] of gaps) {
     if (list.length === 1) { console.log(`gap      ${list[0].where}: ${list[0].message}`); continue }
     console.log(`gap      ${surface}: ${list.length} not set: ${list.map(w => w.where.split('/')[2]).join(', ')}`)
   }
   if ([...gaps.values()].some(l => l.length > 1)) console.log('         Text and borders without a value show the default text colour, actions the first target that is set, shadows nothing.')
+}
+/** One line per role or action whose surface is not in the same file: where it is used and which surfaces would be a problem. */
+function reportLoose(warnings, loose) {
+  console.log('\nDepends on where you place these. Their surface is not in the same file:')
+  for (const [slot, list] of groupBy(warnings, w => w.where.split('/')[2])) {
+    const at = loose.get(slot), modes = groupBy(list, w => w.where.split('/')[0])
+    console.log(`  ${slot}  ${at.slice(0, 3).join(', ')}${at.length > 3 ? ` and ${at.length - 3} more` : ''}`)
+    for (const [mode, ws] of modes) console.log(`    ${mode}: check it on ${ws.map(w => w.where.split('/')[1]).join(', ')}`)
+  }
+  console.log()
 }
 
 function main() {
@@ -79,15 +93,14 @@ function main() {
     if (n && opt.strict) process.exitCode = 1
     return
   }
-  let warnings = check(theme), rest = ''
+  let warnings = merge(check(theme)), rest = ''
   if (command === 'check' && files.length) {
     const code = walk(files); if (!code.length) throw new ThemeError(`No files to read in ${files.join(', ')}`)
-    const used = usage(code.map(f => ({ source: fs.readFileSync(f, 'utf8'), type: type(f) })), theme), groups = groupBy(warnings, w => relevance(w, used)), [found, maybe, unused] = ['found', 'maybe', 'unused'].map(k => groups.get(k) ?? [])
-    warnings = found
-    if (maybe.length) rest += `\n   ${maybe.length} more may matter: surface and role are both used, but not seen together. Nesting across files is not visible here.`
-    if (unused.length) rest += `\n   ${unused.length} more concern parts of the theme that this code does not use.`
-    if (rest) rest += '\n   Run it without files to see everything.'
-  }
+    const used = usage(code.map(f => ({ name: f, source: fs.readFileSync(f, 'utf8'), type: type(f) })), theme), groups = groupBy(check(theme), w => relevance(w, used))
+    warnings = merge(groups.get('found') ?? []); report(warnings)
+    if (groups.has('maybe')) reportLoose(groups.get('maybe'), used.loose)
+    if (groups.has('unused')) rest = `\n   ${merge(groups.get('unused')).length} more concern combinations that this code does not contain. Run it without files to see them.`
+  } else if (command === 'check') report(warnings)
   if (command === 'build') {
     const jobs = opt.target ? opt.target.split(',').filter(Boolean).map(target => ({ target, out: opt.out ?? '.', package: opt.package, res: opt.res }))
       : theme.outputs.map(o => ({ ...o, out: path.join(path.dirname(file), o.out ?? '.'), res: o.res && path.join(path.dirname(file), o.res) }))
@@ -102,7 +115,6 @@ function main() {
   }
   if (command === 'build' && (opt.target ? opt.target.includes('compose') && !opt.res : theme.outputs.some(o => o.target === 'compose' && !o.res))) console.log('Note: without "res", the Android start window stays white. See PLATFORMS.md.')
   if (command === 'build') for (const target of new Set(opt.target?.split(',') ?? theme.outputs.map(o => o.target))) if (['figma', 'penpot'].includes(target)) for (const n of designNotes(theme, target)) console.log(`Note: ${target}: ${n}.`)
-  if (command === 'check') report(warnings)
   const filled = Object.values(theme.modes).flatMap(m => Object.values(m)).reduce((n, s) => n + s.filled.length, 0)
   if (filled) console.log(`${filled} empty value(s) filled automatically`)
   console.log(`🎸 ${warnings.length ? `${warnings.length} warning(s)${command === 'build' ? ', see "bass check"' : ''}` : 'No warnings'}${command === 'check' && files.length ? ' for this code' : ''}${rest}`)

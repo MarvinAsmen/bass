@@ -79,7 +79,7 @@ In an existing project, add your source folder:
 bass check bass.theme.json src
 ```
 
-It then lists what matters for this code: roles that are used on a surface in the same file. The rest is only counted, because a component can lie on a surface from another file, which `check` cannot see.
+It then shows the pairs of colour and surface that this code contains. Some components get their surface from another file, which `check` cannot follow. For those it names the place in your code and the surfaces that would be a problem. `--strict` only looks at the first group.
 
 ### 3. Build the code
 

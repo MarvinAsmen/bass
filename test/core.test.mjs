@@ -119,12 +119,18 @@ test('nothing lies behind a gradient that lets the background through', () => {
 })
 test('check can tell which warnings matter for the code', () => {
   const fg = { 'base-primary': '#000' }, t = normalize(one({ page: { bg: '#fff', fg: { ...fg, muted: '#eee', bad: '#fee', faint: '#ddd' }, actions: { go: 'loud' } }, card: { bg: '#f7f7f7', fg: { ...fg, muted: '#eee', bad: '#fee' } }, loud: { bg: '#00f', fg: { 'base-primary': '#00e' } }, gone: { bg: '#000', fg } }))
-  const sort = (...files) => { const used = usage(files.map(([source, type = 'jsx']) => ({ source, type })), t); return Object.fromEntries(check(t).map(w => [w.where, relevance(w, used)])) }
+  const sort = (...files) => { const used = usage(files.map(([source, type = 'jsx'], i) => ({ name: `f${i}`, source, type })), t); return Object.fromEntries(check(t).map(w => [w.where, relevance(w, used)])) }
   const r = sort(['<main className="bg-page"><p className="hover:fg-muted/50">x</p><Card className="bg-card"><b className="fg-bad">x</b><button className="bg-action-go">x</button></Card></main>'], ['<i className="fg-muted">x</i>'])
   assert.equal(r['light/page/fg-muted'], 'found'); assert.equal(r['light/card/fg-bad'], 'found'); assert.equal(r['light/card/action-go'], 'found')
-  assert.equal(r['light/loud/fg-base-primary'], 'found', 'the text of the button'); assert.equal(r['light/card/fg-muted'], 'maybe', 'nesting across files is unknown'); assert.equal(r['light/page/fg-bad'], 'maybe')
+  assert.equal(r['light/loud/fg-base-primary'], 'found', 'the text of the button'); assert.equal(r['light/card/fg-muted'], 'maybe', 'nesting across files is unknown'); assert.equal(r['light/page/fg-bad'], 'unused', 'its only place is on the card')
   assert.equal(r['light/page/fg-faint'], 'unused'); assert.equal(r['light/gone/fg-base-primary'], 'unused')
-  assert.equal(sort(['const c = `bg-${name}`'])['light/gone/fg-base-primary'], 'maybe', 'any surface is possible'); assert.equal(sort(['const c = "bg-page fg-faint"'])['light/page/fg-faint'], 'found')
+  assert.equal(sort(['const c = `bg-${name}`'])['light/gone/fg-base-primary'], 'maybe', 'any surface is possible')
+  const on = (inside, before = '') => sort([`${before}<main className="bg-page">${inside}</main>`])['light/page/fg-bad']
+  assert.equal(on('<b className={`p-2 ${on ? "fg-bad" : "fg-muted"}`}>x</b>'), 'found', 'inside a template'); assert.equal(on('<Box><b className="fg-bad">x</b></Box>'), 'found')
+  assert.equal(sort(['<main className="bg-page"><Box><b className="fg-bad">x</b></Box><i className="bg-card">x</i></main>'])['light/card/fg-bad'], 'maybe', 'the component can bring its own surface')
+  assert.equal(on('<b className={`${on ? "bg-card" : "bg-gone"}`}><i className="fg-bad">x</i></b>'), 'unused'); assert.equal(on('<i style={{ color: "var(--bass-fg-bad)" }}>x</i>'), 'maybe')
+  assert.equal(on('<b className="fg-bad">x</b>', 'const a: Record<Box, number> = {}; '), 'found', 'a type is not a tag'); assert.equal(on('<ul className="*:fg-bad">x</ul>'), 'found')
+  assert.equal(sort(['const c = "bg-page fg-faint"'])['light/page/fg-faint'], 'found')
   assert.equal(sort(['.foregroundStyle(BassStyle.fgMuted).surface(.card)', 'swift'])['light/card/fg-muted'], 'maybe'); assert.equal(sort(['Text(color = BassFg.muted) BassSurfaces.card', 'kt'])['light/card/fg-muted'], 'maybe')
 })
 test('lint knows divide-* and ring-*', () => {

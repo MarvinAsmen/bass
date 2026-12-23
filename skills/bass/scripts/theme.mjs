@@ -211,7 +211,8 @@ export function check(theme) {
       if (!s[kind][role]) { warn('gap', `${at}/${id}`, `not set; shows fg-${theme.defaultText}`); continue }
       const min = theme.minimums[id] ?? (kind === 'fg' ? 4.5 : 0)
       const low = [['', s.bg], ['on hover ', s.hover]].filter(([, bg]) => bg).map(([state, bg]) => [state, worstContrast(s[kind][role].color, bg.colors), bg]).filter(([, r]) => r < min)
-      if (low.length) warn('contrast', `${at}/${id}`, `hard to read: ${low.map(([state, r]) => `${state}${r.toFixed(2)}:1`).join(', ')}, recommended ${min}:1${low.some(([, , bg]) => bg.colors.some(c => c.a < 1)) ? ' (worst case, the surface is translucent)' : ''}`)
+      const unsure = low.length && low.every(([, , bg]) => bg.colors.some(c => c.a < 1))
+      if (low.length) warn('contrast', `${at}/${id}`, `${unsure ? 'depends on what lies behind this translucent surface, at worst' : 'hard to read:'} ${low.map(([state, r]) => `${state}${r.toFixed(2)}:1`).join(', ')}, recommended ${min}:1`)
     }
     for (const k of theme.shadows) if (!s.shadow[k]) warn('gap', `${at}/shadow-${k}`, 'not set; no shadow is drawn (write "none" if that is intended)')
     for (const action of theme.actions) {
