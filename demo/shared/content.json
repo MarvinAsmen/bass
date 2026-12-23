@@ -1,0 +1,88 @@
+{
+  "app": "Sprig",
+  "date": "Tuesday, 22 December",
+  "initials": "MK",
+  "themes": [
+    { "id": "light", "label": "Light" },
+    { "id": "dark", "label": "Dark" },
+    { "id": "colorblind", "label": "Colour-blind" }
+  ],
+  "tabs": [
+    { "id": "today", "label": "Today", "icon": "sun" },
+    { "id": "progress", "label": "Progress", "icon": "chart" },
+    { "id": "new", "label": "New habit", "icon": "plus" }
+  ],
+  "hero": {
+    "eyebrow": "Today",
+    "text": "Keep going until 9 pm to hold your streak.",
+    "streak": "12-day streak",
+    "celebrate": "Finish the day",
+    "undo": "Start over",
+    "nextLabel": "Next up",
+    "nextDone": "All done for today",
+    "done": "Mark done",
+    "skip": "Skip"
+  },
+  "habitsTitle": "Habits",
+  "habits": [
+    { "id": "water", "title": "Drink water", "meta": "8 glasses", "icon": "drop", "surface": "info-soft", "badge": { "text": "On track", "surface": "success-soft" }, "done": true },
+    { "id": "walk", "title": "Morning walk", "meta": "30 min", "icon": "walk", "surface": "success-soft", "badge": { "text": "21 days", "surface": "brand" }, "done": true },
+    { "id": "stretch", "title": "Stretch", "meta": "10 min", "icon": "heart", "surface": "error-soft", "badge": { "text": "Missed twice", "surface": "error-soft" }, "done": false },
+    { "id": "read", "title": "Read 20 pages", "meta": "Evening", "icon": "book", "surface": "warning-soft", "badge": { "text": "Due soon", "surface": "warning-soft" }, "done": false },
+    { "id": "sleep", "title": "Lights out by 11", "meta": "Every night", "icon": "moon", "surface": "inset", "badge": { "text": "New", "surface": "inverse" }, "done": false }
+  ],
+  "messages": [
+    { "kind": "error", "title": "Stretch was missed twice", "text": "One more miss resets the streak.", "action": "Do it now" },
+    { "kind": "warning", "title": "Read 20 pages is due soon", "text": "You planned it for 8 pm.", "action": "Remind me" },
+    { "kind": "success", "title": "Morning walk: 21 days", "text": "Your longest run so far.", "action": "Share" },
+    { "kind": "info", "title": "Sample data", "text": "Nothing leaves this device.", "action": "Got it" }
+  ],
+  "stats": [
+    { "value": "12", "label": "Day streak", "surface": "brand" },
+    { "value": "86%", "label": "This week", "surface": "brand-soft" },
+    { "value": "3", "label": "Missed", "surface": "error-soft" }
+  ],
+  "weekTitle": "This week",
+  "week": [
+    { "day": "Mon", "value": 1.0 },
+    { "day": "Tue", "value": 0.8 },
+    { "day": "Wed", "value": 1.0 },
+    { "day": "Thu", "value": 0.4 },
+    { "day": "Fri", "value": 0.8 },
+    { "day": "Sat", "value": 0.6 },
+    { "day": "Sun", "value": 1.0 }
+  ],
+  "weekFull": "All habits done",
+  "weekPartial": "Some done",
+  "lab": {
+    "title": "Same buttons, every surface",
+    "text": "The code for each tile is identical. Only the surface differs.",
+    "primary": "Primary",
+    "secondary": "Second",
+    "surfaces": ["page", "card", "inset", "inverse", "brand", "brand-soft", "glow", "success-soft", "warning-soft", "error-soft", "info-soft", "error"]
+  },
+  "form": {
+    "title": "New habit",
+    "name": "Name",
+    "namePlaceholder": "e.g. Practise piano",
+    "nameError": "Give the habit a name.",
+    "note": "Why it matters",
+    "noteValue": "Ten quiet minutes for myself.",
+    "when": "Time of day",
+    "whenOptions": ["Morning", "Midday", "Evening"],
+    "days": "Days",
+    "dayOptions": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    "reminder": "Reminder",
+    "reminderText": "At the start of the time you chose",
+    "save": "Save habit",
+    "disabled": "Import (soon)",
+    "saved": "Habit saved",
+    "dangerTitle": "Clear all progress",
+    "dangerText": "This removes 12 days of history.",
+    "danger": "Clear progress",
+    "dialogTitle": "Clear all progress?",
+    "dialogText": "You cannot undo this.",
+    "dialogConfirm": "Clear",
+    "dialogCancel": "Keep it"
+  }
+}

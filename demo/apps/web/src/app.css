@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "./bass/bass.tailwind.css";
+
+body { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+
+/* Moves whatever gradient the surface brings along. No colours here. */
+.glow-move { background-size: 200% 100%; animation: glow 3s ease-in-out infinite alternate; }
+@keyframes glow { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .glow-move { animation: none; } }

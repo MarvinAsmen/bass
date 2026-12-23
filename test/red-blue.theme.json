@@ -1,0 +1,13 @@
+{
+  "name": "Red and blue",
+  "modes": {
+    "light": {
+      "base-primary": { "bg": "red", "fg": { "base-primary": "blue" }, "actions": { "primary": "contrast-primary" } },
+      "contrast-primary": { "bg": "blue", "fg": { "base-primary": "red" }, "actions": { "primary": "base-primary" } }
+    },
+    "dark": {
+      "base-primary": { "bg": "black", "fg": { "base-primary": "yellow" }, "actions": { "primary": "contrast-primary" } },
+      "contrast-primary": { "bg": "yellow", "fg": { "base-primary": "purple" }, "actions": { "primary": "base-primary" } }
+    }
+  }
+}

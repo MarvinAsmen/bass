@@ -1,0 +1,55 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A00000000000000000000001 /* content.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000002; };
+		A00000000000000000000002 /* content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = content.json; path = ../../shared/content.json; sourceTree = "<group>"; };
+		A00000000000000000000003 /* Sprig.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sprig.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000004 /* Sprig */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Sprig; sourceTree = "<group>"; };
+		A00000000000000000000005 = {isa = PBXGroup; children = (A00000000000000000000004, A00000000000000000000002, A00000000000000000000006); sourceTree = "<group>"; };
+		A00000000000000000000006 /* Products */ = {isa = PBXGroup; children = (A00000000000000000000003); name = Products; sourceTree = "<group>"; };
+		A00000000000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000008 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000009 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
+		A0000000000000000000000A /* Sprig */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000000000000000000000D;
+			buildPhases = (A00000000000000000000007, A00000000000000000000008, A00000000000000000000009);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A00000000000000000000004);
+			name = Sprig;
+			productName = Sprig;
+			productReference = A00000000000000000000003;
+			productType = "com.apple.product-type.application";
+		};
+		A0000000000000000000000B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2650; };
+			buildConfigurationList = A0000000000000000000000C;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A00000000000000000000005;
+			productRefGroup = A00000000000000000000006;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A0000000000000000000000A);
+		};
+		A0000000000000000000000C = {isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000E, A0000000000000000000000F); defaultConfigurationName = Release; };
+		A0000000000000000000000D = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000010, A00000000000000000000011); defaultConfigurationName = Release; };
+		A0000000000000000000000E /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; ONLY_ACTIVE_ARCH = YES; ENABLE_TESTABILITY = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; };
+		A0000000000000000000000F /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; };
+		A00000000000000000000010 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+			CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_FILE = Info.plist; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+			IPHONEOS_DEPLOYMENT_TARGET = 18.0; PRODUCT_BUNDLE_IDENTIFIER = app.sprig.demo; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; }; };
+		A00000000000000000000011 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+			CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_FILE = Info.plist; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+			IPHONEOS_DEPLOYMENT_TARGET = 18.0; PRODUCT_BUNDLE_IDENTIFIER = app.sprig.demo; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; }; };
+	};
+	rootObject = A0000000000000000000000B /* Project object */;
+}

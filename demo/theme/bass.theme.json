@@ -1,0 +1,395 @@
+{
+  "name": "Sprig",
+  "defaultText": "strong",
+  "minimums": {"fg-disabled": 0},
+  "outputs": [
+    {"target": "tailwind", "out": "../apps/web/src/bass"},
+    {"target": "swiftui", "out": "../apps/ios/Sprig/Generated"},
+    {"target": "compose", "out": "../apps/android/app/src/main/java/app/sprig/bass", "package": "app.sprig.bass", "res": "../apps/android/app/src/main/res"}
+  ],
+  "palette": {
+    "white": "#ffffff",
+    "sage-50": "#f3f7f4",
+    "sage-100": "#e6ede8",
+    "sage-200": "#d3ddd6",
+    "sage-300": "#b7c5bc",
+    "sage-400": "#8b9c92",
+    "sage-500": "#64766c",
+    "sage-600": "#465750",
+    "sage-700": "#33423b",
+    "sage-800": "#22302a",
+    "sage-900": "#17211c",
+    "sage-950": "#0c1310",
+    "pine-50": "#e0f4e8",
+    "pine-200": "#a5dfbd",
+    "pine-300": "#7ad6a0",
+    "pine-400": "#46c282",
+    "pine-600": "#1c7a4c",
+    "pine-700": "#14613b",
+    "pine-800": "#0f4a2d",
+    "pine-950": "#0b3020",
+    "amber-50": "#fdf0d3",
+    "amber-200": "#f6d58c",
+    "amber-400": "#f0b429",
+    "amber-700": "#855600",
+    "amber-800": "#6b4500",
+    "amber-950": "#38270b",
+    "red-50": "#fde8e4",
+    "red-200": "#f7b3aa",
+    "red-300": "#f4978a",
+    "red-600": "#c4321f",
+    "red-700": "#a02616",
+    "red-950": "#42150e",
+    "sky-50": "#e2eff7",
+    "sky-200": "#a9d3ea",
+    "sky-700": "#1d5a7d",
+    "sky-950": "#10293a",
+    "glow-lime": "#c6eb62",
+    "glow-green": "#58cd86",
+    "glow-teal": "#2cb9ac",
+    "ink-50": "#f2f5fa",
+    "ink-100": "#e4eaf3",
+    "ink-200": "#cfd9e6",
+    "ink-300": "#adbbcd",
+    "ink-400": "#8695a9",
+    "ink-500": "#5d6c81",
+    "ink-600": "#425066",
+    "ink-700": "#2f3c50",
+    "ink-800": "#1d2d49",
+    "ink-900": "#101f38",
+    "ink-950": "#08111f",
+    "blue-50": "#deeefb",
+    "blue-200": "#9fcdf0",
+    "blue-300": "#74b9ea",
+    "blue-600": "#0067a8",
+    "blue-700": "#004f85",
+    "orange-50": "#ffe9d6",
+    "orange-200": "#ffc08a",
+    "orange-600": "#b84a00",
+    "orange-700": "#8f3900",
+    "yellow-50": "#fff5c2",
+    "yellow-300": "#f7d455",
+    "yellow-800": "#5f4b00",
+    "glow-sky": "#63b8ec",
+    "glow-mist": "#d5e9f2",
+    "glow-sun": "#f7cf4d",
+    "flame": "#e07a1f",
+    "scrim": "#08100cb8"
+  },
+  "fixed": {"flame": "{flame}"},
+  "modes": {
+    "light": {
+      "$shadow": {
+        "raised": {"y": 2, "blur": 8, "color": "{sage-900/8%}"},
+        "floating": [{"y": 2, "blur": 6, "color": "{sage-900/10%}"}, {"y": 16, "blur": 40, "color": "{sage-900/18%}"}]
+      },
+      "page": {
+        "bg": "{sage-50}",
+        "hover": "{sage-100}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-600}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-400}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-200}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "card": {
+        "bg": "{white}",
+        "hover": "{sage-50}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-600}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-400}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-200}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "inset": {
+        "bg": "{sage-100}",
+        "hover": "{sage-200}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-300}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "inverse": {
+        "bg": "{sage-900}",
+        "hover": "{sage-800}",
+        "fg": {"strong": "{white}", "muted": "{sage-300}", "brand": "{pine-300}", "success": "{pine-300}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sage-400}", "subtle": "{sage-700}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      },
+      "inverse-inset": {
+        "bg": "{sage-800}",
+        "hover": "{sage-700}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{sage-400}", "subtle": "{sage-600}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      },
+      "brand": {
+        "bg": "{pine-600}",
+        "hover": "{pine-700}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{pine-200}"},
+        "border": {"strong": "{white}", "subtle": "{pine-200}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "inverse", "danger": "card", "celebrate": "glow"}
+      },
+      "brand-soft": {
+        "bg": "{pine-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{pine-600}", "subtle": "{pine-200}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "glow": {
+        "bg": {"gradient": ["{glow-lime}", "{glow-green}", "{glow-teal}"], "angle": 90},
+        "hover": {"gradient": ["{glow-teal}", "{glow-green}", "{glow-lime}"], "angle": 90},
+        "fg": {"strong": "{sage-950}", "muted": "{sage-950}", "brand": "{sage-950}", "success": "{sage-950}", "warning": "{sage-950}", "error": "{sage-950}", "info": "{sage-950}", "disabled": "{sage-700}"},
+        "border": {"strong": "{sage-950}", "subtle": "{sage-700}", "error": "{sage-950}"},
+        "actions": {"primary": "inverse", "secondary": "card", "danger": "inverse", "celebrate": "inverse"}
+      },
+      "success-soft": {
+        "bg": "{pine-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{pine-600}", "subtle": "{pine-200}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "warning-soft": {
+        "bg": "{amber-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{amber-800}", "subtle": "{amber-200}", "error": "{red-600}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "error-soft": {
+        "bg": "{red-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{red-600}", "subtle": "{red-200}", "error": "{red-600}"},
+        "actions": {"primary": "error", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "info-soft": {
+        "bg": "{sky-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sky-700}", "subtle": "{sky-200}", "error": "{red-600}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "error": {
+        "bg": "{red-600}",
+        "hover": "{red-700}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{red-200}"},
+        "border": {"strong": "{white}", "subtle": "{red-200}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "inverse", "danger": "card", "celebrate": "glow"}
+      },
+      "scrim": {
+        "bg": "{scrim}",
+        "hover": "{scrim}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{sage-300}"},
+        "border": {"strong": "{white}", "subtle": "{sage-300}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      }
+    },
+    "dark": {
+      "$shadow": {
+        "raised": {"y": 2, "blur": 8, "color": "{sage-950/50%}"},
+        "floating": [{"y": 2, "blur": 6, "color": "{sage-950/50%}"}, {"y": 16, "blur": 40, "color": "{sage-950/70%}"}]
+      },
+      "page": {
+        "bg": "{sage-950}",
+        "hover": "{sage-900}",
+        "fg": {"strong": "{white}", "muted": "{sage-300}", "brand": "{pine-300}", "success": "{pine-300}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-800}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "card": {
+        "bg": "{sage-900}",
+        "hover": "{sage-800}",
+        "fg": {"strong": "{white}", "muted": "{sage-300}", "brand": "{pine-300}", "success": "{pine-300}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-700}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "inset": {
+        "bg": "{sage-800}",
+        "hover": "{sage-700}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{sage-400}", "subtle": "{sage-600}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "inverse": {
+        "bg": "{sage-100}",
+        "hover": "{white}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-300}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      },
+      "inverse-inset": {
+        "bg": "{sage-200}",
+        "hover": "{sage-100}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-700}", "brand": "{pine-700}", "success": "{pine-700}", "warning": "{amber-800}", "error": "{red-700}", "info": "{sky-700}", "disabled": "{sage-500}"},
+        "border": {"strong": "{sage-500}", "subtle": "{sage-300}", "error": "{red-600}"},
+        "actions": {"primary": "brand", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      },
+      "brand": {
+        "bg": "{pine-400}",
+        "hover": "{pine-300}",
+        "fg": {"strong": "{sage-950}", "muted": "{sage-950}", "brand": "{sage-950}", "success": "{sage-950}", "warning": "{sage-950}", "error": "{sage-950}", "info": "{sage-950}", "disabled": "{pine-800}"},
+        "border": {"strong": "{sage-950}", "subtle": "{pine-600}", "error": "{sage-950}"},
+        "actions": {"primary": "card", "secondary": "inverse", "danger": "card", "celebrate": "glow"}
+      },
+      "brand-soft": {
+        "bg": "{pine-950}",
+        "hover": "{sage-900}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{pine-400}", "subtle": "{pine-700}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "glow": {
+        "bg": {"gradient": ["{glow-lime}", "{glow-green}", "{glow-teal}"], "angle": 90},
+        "hover": {"gradient": ["{glow-teal}", "{glow-green}", "{glow-lime}"], "angle": 90},
+        "fg": {"strong": "{sage-950}", "muted": "{sage-950}", "brand": "{sage-950}", "success": "{sage-950}", "warning": "{sage-950}", "error": "{sage-950}", "info": "{sage-950}", "disabled": "{sage-700}"},
+        "border": {"strong": "{sage-950}", "subtle": "{sage-700}", "error": "{sage-950}"},
+        "actions": {"primary": "page", "secondary": "card", "danger": "page", "celebrate": "page"}
+      },
+      "success-soft": {
+        "bg": "{pine-950}",
+        "hover": "{sage-900}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{pine-400}", "subtle": "{pine-700}", "error": "{red-300}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "warning-soft": {
+        "bg": "{amber-950}",
+        "hover": "{sage-900}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{amber-400}", "subtle": "{amber-700}", "error": "{red-300}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "error-soft": {
+        "bg": "{red-950}",
+        "hover": "{sage-900}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{red-300}", "subtle": "{red-700}", "error": "{red-300}"},
+        "actions": {"primary": "error", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "info-soft": {
+        "bg": "{sky-950}",
+        "hover": "{sage-900}",
+        "fg": {"strong": "{white}", "muted": "{sage-200}", "brand": "{pine-200}", "success": "{pine-200}", "warning": "{amber-200}", "error": "{red-200}", "info": "{sky-200}", "disabled": "{sage-400}"},
+        "border": {"strong": "{sky-200}", "subtle": "{sky-700}", "error": "{red-300}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "error": {
+        "bg": "{red-600}",
+        "hover": "{red-700}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{red-200}"},
+        "border": {"strong": "{white}", "subtle": "{red-200}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "inverse", "danger": "card", "celebrate": "glow"}
+      },
+      "scrim": {
+        "bg": "{scrim}",
+        "hover": "{scrim}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{sage-300}"},
+        "border": {"strong": "{white}", "subtle": "{sage-300}", "error": "{white}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      }
+    },
+    "colorblind": {
+      "$shadow": {
+        "raised": {"y": 2, "blur": 8, "color": "{ink-900/8%}"},
+        "floating": [{"y": 2, "blur": 6, "color": "{ink-900/10%}"}, {"y": 16, "blur": 40, "color": "{ink-900/18%}"}]
+      },
+      "$distinct": [["fg-success", "fg-error"], ["bg-success-soft", "bg-error-soft"]],
+      "page": {
+        "bg": "{ink-50}",
+        "hover": "{ink-100}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-600}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-400}"},
+        "border": {"strong": "{ink-500}", "subtle": "{ink-200}", "error": "{orange-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "card": {
+        "bg": "{white}",
+        "hover": "{ink-50}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-600}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-400}"},
+        "border": {"strong": "{ink-500}", "subtle": "{ink-200}", "error": "{orange-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "inset": {
+        "bg": "{ink-100}",
+        "hover": "{ink-200}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-700}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-500}"},
+        "border": {"strong": "{ink-500}", "subtle": "{ink-300}", "error": "{orange-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "inverse": {
+        "bg": "{ink-900}",
+        "hover": "{ink-800}",
+        "fg": {"strong": "{white}", "muted": "{ink-200}", "brand": "{blue-200}", "success": "{blue-200}", "warning": "{yellow-300}", "error": "{orange-200}", "info": "{ink-200}", "disabled": "{ink-400}"},
+        "border": {"strong": "{ink-300}", "subtle": "{ink-600}", "error": "{orange-200}"},
+        "actions": {"primary": "brand", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      },
+      "inverse-inset": {
+        "bg": "{ink-800}",
+        "hover": "{ink-700}",
+        "fg": {"strong": "{white}", "muted": "{ink-200}", "brand": "{blue-200}", "success": "{blue-200}", "warning": "{yellow-300}", "error": "{orange-200}", "info": "{ink-200}", "disabled": "{ink-400}"},
+        "border": {"strong": "{ink-300}", "subtle": "{ink-500}", "error": "{orange-200}"},
+        "actions": {"primary": "brand", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      },
+      "brand": {
+        "bg": "{blue-600}",
+        "hover": "{blue-700}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{blue-200}"},
+        "border": {"strong": "{white}", "subtle": "{blue-200}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "inverse", "danger": "card", "celebrate": "glow"}
+      },
+      "brand-soft": {
+        "bg": "{blue-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-700}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-500}"},
+        "border": {"strong": "{blue-600}", "subtle": "{blue-200}", "error": "{orange-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "glow": {
+        "bg": {"gradient": ["{glow-sky}", "{glow-mist}", "{glow-sun}"], "angle": 90},
+        "hover": {"gradient": ["{glow-sun}", "{glow-mist}", "{glow-sky}"], "angle": 90},
+        "fg": {"strong": "{ink-950}", "muted": "{ink-950}", "brand": "{ink-950}", "success": "{ink-950}", "warning": "{ink-950}", "error": "{ink-950}", "info": "{ink-950}", "disabled": "{ink-700}"},
+        "border": {"strong": "{ink-950}", "subtle": "{ink-700}", "error": "{ink-950}"},
+        "actions": {"primary": "inverse", "secondary": "card", "danger": "inverse", "celebrate": "inverse"}
+      },
+      "success-soft": {
+        "bg": "{blue-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-700}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-500}"},
+        "border": {"strong": "{blue-600}", "subtle": "{blue-200}", "error": "{orange-600}"},
+        "actions": {"primary": "brand", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "warning-soft": {
+        "bg": "{yellow-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-700}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-500}"},
+        "border": {"strong": "{yellow-800}", "subtle": "{yellow-300}", "error": "{orange-600}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "error-soft": {
+        "bg": "{orange-50}",
+        "hover": "{white}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-700}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-500}"},
+        "border": {"strong": "{orange-600}", "subtle": "{orange-200}", "error": "{orange-600}"},
+        "actions": {"primary": "error", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "info-soft": {
+        "bg": "{ink-100}",
+        "hover": "{white}",
+        "fg": {"strong": "{ink-950}", "muted": "{ink-700}", "brand": "{blue-700}", "success": "{blue-700}", "warning": "{yellow-800}", "error": "{orange-700}", "info": "{ink-700}", "disabled": "{ink-500}"},
+        "border": {"strong": "{ink-600}", "subtle": "{ink-300}", "error": "{orange-600}"},
+        "actions": {"primary": "inverse", "secondary": "inverse", "danger": "error", "celebrate": "glow"}
+      },
+      "error": {
+        "bg": "{orange-600}",
+        "hover": "{orange-700}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{orange-200}"},
+        "border": {"strong": "{white}", "subtle": "{orange-200}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "inverse", "danger": "card", "celebrate": "glow"}
+      },
+      "scrim": {
+        "bg": "{scrim}",
+        "hover": "{scrim}",
+        "fg": {"strong": "{white}", "muted": "{white}", "brand": "{white}", "success": "{white}", "warning": "{white}", "error": "{white}", "info": "{white}", "disabled": "{sage-300}"},
+        "border": {"strong": "{white}", "subtle": "{sage-300}", "error": "{white}"},
+        "actions": {"primary": "card", "secondary": "card", "danger": "error", "celebrate": "glow"}
+      }
+    }
+  }
+}

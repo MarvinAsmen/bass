@@ -1,0 +1,12 @@
+{
+  "name": "sprig",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "theme:check": "node .claude/skills/bass/scripts/bass.mjs check theme/bass.theme.json",
+    "theme": "node .claude/skills/bass/scripts/bass.mjs build theme/bass.theme.json",
+    "lint:colors": "node .claude/skills/bass/scripts/bass.mjs lint theme/bass.theme.json apps/web/index.html apps/web/src/*.jsx apps/web/src/*.css apps/ios/Sprig/*.swift apps/android/app/src/main/java/app/sprig/*.kt --strict",
+    "web": "npm run dev -w apps/web",
+    "web:build": "npm run build -w apps/web"
+  }
+}

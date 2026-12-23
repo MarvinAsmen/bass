@@ -1,0 +1,41 @@
+{
+  "about": "Every adapter must pass these. 'path' lists nested surfaces from outside to inside. 'bg' and 'fg' are what an element on the innermost surface sees, using fg-base-primary. Colours are RGB. Theme: the one below. 'gradients': draw the surface at 'size' and read the 'points' [x, y, grey value], within 6 steps. 'shadows': an 80 x 80 square of surface 'on', in the middle of a 160 x 160 square of surface 'under', casts the shadow; 'points' are [x, y, [r, g, b]] in the large square, within 8 steps. 'pressed': background while hovered or pressed.",
+  "theme": {
+    "name": "Conformance",
+    "modes": {
+      "light": {
+        "base-primary": { "bg": "red", "hover": "#800000", "fg": { "base-primary": "blue" }, "actions": { "primary": "contrast-primary" } },
+        "contrast-primary": { "bg": "blue", "fg": { "base-primary": "red" }, "actions": { "primary": "base-primary" } },
+        "accent-primary": { "bg": "yellow", "fg": { "base-primary": "black", "accent-primary": "red" }, "actions": { "primary": "contrast-primary" } },
+        "paper": { "bg": "white", "fg": { "base-primary": "black" }, "shadow": { "hard": { "x": 4, "y": 10, "spread": 2, "color": "rgb(0 0 255 / 50%)" }, "soft": { "blur": 20, "color": "black" } } },
+        "night": { "bg": "black", "fg": { "base-primary": "white" }, "shadow": { "hard": { "x": -10, "color": "red" }, "soft": "none" } },
+        "glow": { "bg": { "gradient": ["black", "white"], "angle": 135 }, "fg": { "base-primary": "red" } }
+      },
+      "dark": {
+        "base-primary": { "bg": "black", "fg": { "base-primary": "yellow" }, "actions": { "primary": "accent-primary" } },
+        "contrast-primary": { "bg": "yellow", "fg": { "base-primary": "black" }, "actions": { "primary": "base-primary" } },
+        "accent-primary": { "bg": "white", "fg": { "base-primary": "blue", "accent-primary": "red" }, "actions": { "primary": "contrast-primary" } }
+      }
+    }
+  },
+  "gradients": [{ "surface": "glow", "mode": "light", "size": [300, 100], "points": [[10, 90, 64], [150, 50, 128], [290, 10, 191]] }],
+  "shadows": [
+    { "name": "offset, spread and opacity", "mode": "light", "under": "paper", "on": "night", "shadow": "hard", "points": [[80, 128, [127, 127, 255]], [80, 135, [255, 255, 255]], [124, 80, [127, 127, 255]], [36, 80, [255, 255, 255]], [80, 80, [0, 0, 0]]] },
+    { "name": "blur", "mode": "light", "under": "paper", "on": "night", "shadow": "soft", "points": [[80, 125, [181, 181, 181]], [80, 130, [218, 218, 218]], [80, 135, [240, 240, 240]]] },
+    { "name": "the surrounding surface decides", "mode": "light", "under": "night", "on": "paper", "shadow": "hard", "points": [[34, 80, [255, 0, 0]], [80, 128, [0, 0, 0]]] },
+    { "name": "no shadow", "mode": "light", "under": "night", "on": "paper", "shadow": "soft", "points": [[80, 125, [0, 0, 0]]] }
+  ],
+  "pressed": { "surface": "base-primary", "mode": "light", "bg": [128, 0, 0] },
+  "cases": [
+    { "name": "single surface", "mode": "light", "path": ["base-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] },
+    { "name": "the same text on another surface", "mode": "light", "path": ["contrast-primary"], "bg": [0, 0, 255], "fg": [255, 0, 0] },
+    { "name": "the innermost surface wins", "mode": "light", "path": ["base-primary", "contrast-primary"], "bg": [0, 0, 255], "fg": [255, 0, 0] },
+    { "name": "going back to the first surface", "mode": "light", "path": ["base-primary", "contrast-primary", "base-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] },
+    { "name": "another mode", "mode": "dark", "path": ["base-primary", "contrast-primary"], "bg": [255, 255, 0], "fg": [0, 0, 0] },
+    { "name": "a gap shows the default text and does not leak from outside", "mode": "light", "path": ["accent-primary", "base-primary"], "role": "accent-primary", "bg": [255, 0, 0], "fg": [0, 0, 255] },
+    { "name": "an action follows the surface it sits on", "mode": "light", "path": ["base-primary", "action-primary"], "bg": [0, 0, 255], "fg": [255, 0, 0] },
+    { "name": "an action on another surface", "mode": "light", "path": ["contrast-primary", "action-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] },
+    { "name": "an action can differ per mode", "mode": "dark", "path": ["base-primary", "action-primary"], "bg": [255, 255, 255], "fg": [0, 0, 255] },
+    { "name": "an action inside an action", "mode": "light", "path": ["base-primary", "action-primary", "action-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] }
+  ]
+}

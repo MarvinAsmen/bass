@@ -1,0 +1,180 @@
+{
+  "name": "Default",
+  "defaultText": "base-primary",
+  "minimums": { "fg-disabled": 0 },
+  "palette": {
+    "white": "#ffffff",
+    "gray-50": "#f8fafc",
+    "gray-100": "#f3f4f6",
+    "gray-200": "#e5e7eb",
+    "gray-300": "#cbd5e1",
+    "gray-400": "#94a3b8",
+    "gray-500": "#6b7280",
+    "gray-600": "#4b5563",
+    "gray-700": "#374151",
+    "gray-800": "#1f2937",
+    "gray-900": "#111827",
+    "gray-950": "#030712",
+    "black": "#000000",
+    "green-50": "#e9f8f5",
+    "green-200": "#9adfcf",
+    "green-400": "#50c8ab",
+    "green-500": "#24ba96",
+    "green-600": "#21a989",
+    "green-800": "#146653",
+    "green-950": "#0b3b31",
+    "red-50": "#fce9e9",
+    "red-200": "#ef9b9b",
+    "red-300": "#e86e6e",
+    "red-500": "#dc2626",
+    "red-600": "#c82323",
+    "red-700": "#9c1b1b",
+    "red-950": "#410b0b",
+    "lime-50": "#e6f8ee",
+    "lime-200": "#8adfb1",
+    "lime-400": "#33c777",
+    "lime-800": "#00662f",
+    "lime-950": "#003a1c"
+  },
+  "fixed": { "red": "{red-500}" },
+  "modes": {
+    "light": {
+      "$shadow": {
+        "raised": { "y": 1, "blur": 3, "color": "{black/10%}" },
+        "floating": [{ "y": 2, "blur": 6, "color": "{black/8%}" }, { "y": 12, "blur": 32, "color": "{black/18%}" }]
+      },
+      "base-primary": {
+        "bg": "{white}",
+        "hover": "{gray-100}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-600}", "accent-primary": "{green-800}", "signal-error": "{red-600}", "signal-success": "{lime-800}", "disabled": "{gray-400}" },
+        "border": { "base-primary": "{gray-500}", "base-secondary": "{gray-200}", "signal-error": "{red-500}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "base-secondary": {
+        "bg": "{gray-100}",
+        "hover": "{gray-200}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-600}", "accent-primary": "{green-800}", "signal-error": "{red-700}", "signal-success": "{lime-800}", "disabled": "{gray-400}" },
+        "border": { "base-primary": "{gray-500}", "base-secondary": "{gray-300}", "signal-error": "{red-500}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "base-tertiary": {
+        "bg": "{gray-200}",
+        "hover": "{gray-300}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-700}", "accent-primary": "{green-950}", "signal-error": "{red-700}", "signal-success": "{lime-950}", "disabled": "{gray-500}" },
+        "border": { "base-primary": "{gray-600}", "base-secondary": "{gray-300}", "signal-error": "{red-600}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "contrast-primary": {
+        "bg": "{gray-900}",
+        "hover": "{gray-800}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-400}", "signal-error": "{red-200}", "signal-success": "{lime-400}", "disabled": "{gray-500}" },
+        "border": { "base-primary": "{gray-400}", "base-secondary": "{gray-700}", "signal-error": "{red-300}" },
+        "actions": { "primary": "accent-primary", "secondary": "base-primary" }
+      },
+      "accent-primary": {
+        "bg": "{green-500}",
+        "hover": "{green-400}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-900}", "accent-primary": "{black}", "signal-error": "{black}", "signal-success": "{black}", "disabled": "{green-800}" },
+        "border": { "base-primary": "{gray-900}", "base-secondary": "{green-600}", "signal-error": "{gray-950}" },
+        "actions": { "primary": "contrast-primary", "secondary": "base-primary" }
+      },
+      "accent-soft": {
+        "bg": "{green-50}",
+        "hover": "{white}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-700}", "accent-primary": "{green-800}", "signal-error": "{red-600}", "signal-success": "{lime-800}", "disabled": "{gray-400}" },
+        "border": { "base-primary": "{green-800}", "base-secondary": "{green-200}", "signal-error": "{red-500}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "signal-error": {
+        "bg": "{red-500}",
+        "hover": "{red-600}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{white}", "accent-primary": "{white}", "signal-error": "{white}", "signal-success": "{white}", "disabled": "{red-200}" },
+        "border": { "base-primary": "{white}", "base-secondary": "{red-300}", "signal-error": "{white}" },
+        "actions": { "primary": "base-primary", "secondary": "contrast-primary" }
+      },
+      "signal-error-soft": {
+        "bg": "{red-50}",
+        "hover": "{white}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-700}", "accent-primary": "{green-800}", "signal-error": "{red-700}", "signal-success": "{lime-800}", "disabled": "{gray-400}" },
+        "border": { "base-primary": "{red-500}", "base-secondary": "{red-200}", "signal-error": "{red-500}" },
+        "actions": { "primary": "signal-error", "secondary": "contrast-primary" }
+      },
+      "signal-success-soft": {
+        "bg": "{lime-50}",
+        "hover": "{white}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-700}", "accent-primary": "{green-800}", "signal-error": "{red-700}", "signal-success": "{lime-800}", "disabled": "{gray-400}" },
+        "border": { "base-primary": "{lime-800}", "base-secondary": "{lime-200}", "signal-error": "{red-500}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      }
+    },
+    "dark": {
+      "$shadow": {
+        "raised": { "y": 1, "blur": 3, "color": "{black/50%}" },
+        "floating": [{ "y": 2, "blur": 6, "color": "{black/40%}" }, { "y": 12, "blur": 32, "color": "{black/60%}" }]
+      },
+      "base-primary": {
+        "bg": "{gray-950}",
+        "hover": "{gray-900}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-400}", "signal-error": "{red-300}", "signal-success": "{lime-400}", "disabled": "{gray-600}" },
+        "border": { "base-primary": "{gray-500}", "base-secondary": "{gray-800}", "signal-error": "{red-500}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "base-secondary": {
+        "bg": "{gray-900}",
+        "hover": "{gray-800}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-400}", "signal-error": "{red-200}", "signal-success": "{lime-400}", "disabled": "{gray-600}" },
+        "border": { "base-primary": "{gray-500}", "base-secondary": "{gray-700}", "signal-error": "{red-300}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "base-tertiary": {
+        "bg": "{gray-800}",
+        "hover": "{gray-700}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-200}", "signal-error": "{red-200}", "signal-success": "{lime-200}", "disabled": "{gray-500}" },
+        "border": { "base-primary": "{gray-400}", "base-secondary": "{gray-700}", "signal-error": "{red-300}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "contrast-primary": {
+        "bg": "{gray-50}",
+        "hover": "{gray-200}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-700}", "accent-primary": "{green-800}", "signal-error": "{red-700}", "signal-success": "{lime-800}", "disabled": "{gray-400}" },
+        "border": { "base-primary": "{gray-500}", "base-secondary": "{gray-300}", "signal-error": "{red-500}" },
+        "actions": { "primary": "accent-primary", "secondary": "base-primary" }
+      },
+      "accent-primary": {
+        "bg": "{green-500}",
+        "hover": "{green-400}",
+        "fg": { "base-primary": "{gray-950}", "base-secondary": "{gray-900}", "accent-primary": "{black}", "signal-error": "{black}", "signal-success": "{black}", "disabled": "{green-800}" },
+        "border": { "base-primary": "{gray-900}", "base-secondary": "{green-600}", "signal-error": "{gray-950}" },
+        "actions": { "primary": "contrast-primary", "secondary": "base-primary" }
+      },
+      "accent-soft": {
+        "bg": "{green-950}",
+        "hover": "{gray-900}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-200}", "signal-error": "{red-200}", "signal-success": "{lime-200}", "disabled": "{gray-500}" },
+        "border": { "base-primary": "{green-400}", "base-secondary": "{green-800}", "signal-error": "{red-300}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      },
+      "signal-error": {
+        "bg": "{red-500}",
+        "hover": "{red-600}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{white}", "accent-primary": "{white}", "signal-error": "{white}", "signal-success": "{white}", "disabled": "{red-200}" },
+        "border": { "base-primary": "{white}", "base-secondary": "{red-300}", "signal-error": "{white}" },
+        "actions": { "primary": "base-primary", "secondary": "contrast-primary" }
+      },
+      "signal-error-soft": {
+        "bg": "{red-950}",
+        "hover": "{gray-900}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-200}", "signal-error": "{red-200}", "signal-success": "{lime-200}", "disabled": "{gray-500}" },
+        "border": { "base-primary": "{red-300}", "base-secondary": "{red-700}", "signal-error": "{red-300}" },
+        "actions": { "primary": "signal-error", "secondary": "contrast-primary" }
+      },
+      "signal-success-soft": {
+        "bg": "{lime-950}",
+        "hover": "{gray-900}",
+        "fg": { "base-primary": "{white}", "base-secondary": "{gray-300}", "accent-primary": "{green-200}", "signal-error": "{red-200}", "signal-success": "{lime-200}", "disabled": "{gray-500}" },
+        "border": { "base-primary": "{lime-400}", "base-secondary": "{lime-800}", "signal-error": "{red-300}" },
+        "actions": { "primary": "accent-primary", "secondary": "contrast-primary" }
+      }
+    }
+  }
+}
