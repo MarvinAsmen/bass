@@ -1,4 +1,4 @@
-# BASS specification 0.3
+# BASS specification 0.4
 
 BASS stands for Background-Aware Semantic Styling. It is a concept that any design system can adopt, not a design system itself, and it is not tied to a platform or language. The rules below apply everywhere; code for a platform comes from an adapter.
 
@@ -16,8 +16,9 @@ BASS stands for Background-Aware Semantic Styling. It is a concept that any desi
 2. **A surface sets its default text colour** (`defaultText`). Text without a role is readable by design, not by luck.
 3. **Nothing leaks.** If a surface does not define a role, the role shows that surface's default text, never a value from outside.
 4. **An action resolves against the surrounding surface** and then behaves exactly like the surface it stands for.
-5. **The designer decides.** Tools must not change a value the designer set. Low contrast is a warning. Computing values is opt-in and limited to empty fields.
-6. **Exceptions are declared.** A colour that must never change goes under `fixed`, or becomes a surface with the same values in every mode. Raw values in code are findings.
+5. **States belong to the surface.** A state changes only what it names. The rest stays as it is.
+6. **The designer decides.** Tools must not change a value the designer set. Low contrast is a warning. Computing values is opt-in and limited to empty fields.
+7. **Exceptions are declared.** A colour that must never change goes under `fixed`, or becomes a surface with the same values in every mode. Raw values in code are findings.
 
 ## Theme file
 
@@ -27,8 +28,9 @@ BASS stands for Background-Aware Semantic Styling. It is a concept that any desi
 | `defaultText` | Role used for text without a role. Default: `base-primary` |
 | `palette` | Optional named colours, used as `"{name}"`, or `"{name/30%}"` for an opacity step |
 | `modes` | Modes, each with its surfaces. The first mode is the default |
+| `about` | What a name is for, in a few words: `{ "bg-card": "Groups content", "fg-muted": "Second to the text next to it", "border-line": "…", "action-primary": "…" }`. For `bass list` and the target `agents`, which give coding agents names and descriptions without colour values |
 | `fixed` | Text and icon colours that are the same everywhere |
-| `minimums` | Contrast to check per role, e.g. `{ "fg-disabled": 0, "border-base-primary": 3, "action-secondary": 1 }`. Default: 4.5 for `fg`, unchecked for `border`, and 1.2 between an action and the surface it sits on. Use 1 for a quiet button that has a border |
+| `minimums` | Contrast to check per role, e.g. `{ "fg-disabled": 0, "border-base-primary": 3, "action-secondary": 1 }`. Default: 4.5 for `fg`, unchecked for `border`, and 1.2 between an action and the surface it sits on. Use 1 for a quiet button that has a border. `outline` is the focus ring against the surface around it, default 3 |
 | `fill` | `true` fills empty values |
 | `outputs` | What `bass build` writes: `[{ "target": "swiftui", "out": "../apps/ios" }]`. Paths start at the theme file. Compose also takes `package` and `res`, the Android resource folder for the start window colour, and `"material": true` (Material components take the colours of the surface they are on, and palette colours named like Material's, such as `on-primary`, can change on the device). SwiftUI takes `"access": "public"` (for a Swift package that other modules import), `"native": true` (SwiftUI's own `.secondary`, tint and system colours follow the surface) and `"live": true` (the app can replace palette colours while it runs, with `.bassPalette`). The web targets take `"switch": "class"` (modes are classes such as `dark` instead of `data-theme`) `"full": true` (write every value of every surface, for pages that read or change them at runtime) and `"live": true` (the palette becomes CSS variables such as `--ink`, and surfaces refer to them. A page can then replace the palette at runtime, for example with a customer's colours, on `:root` or on any element) |
 
@@ -38,7 +40,9 @@ A surface:
 |---|---|
 | `$extends` | Start from another surface of the same mode and write only what differs |
 | `bg` | Required, unless it is inherited. A colour, or `{ "gradient": ["#7a1a32", "#a33226"], "angle": 90 }` |
-| `hover` | Background while hovered, or `{ "surface": "accent" }` to turn into another surface |
+| `hover` | Background while hovered, only for elements that ask for it, such as rows. Or `{ "surface": "accent" }` to turn into another surface. For buttons use `states` |
+| `states` | What changes while hovered, selected and so on, see below |
+| `outline` | Colour of the focus ring |
 | `fg`, `border` | Role to colour. `fg` must contain the default text |
 | `actions` | Action to surface |
 | `shadow` | Shadows that fall **on** this surface, see below |
@@ -53,6 +57,33 @@ Colours are hex, `rgb()`, `hsl()`, `oklch()` or a basic name. Names are lowercas
 ```
 
 `card` takes over everything it does not set itself. A `hover` colour is only inherited together with the `bg` it belongs to. Modes are merged first: if a dark mode changes `page`, `card` follows, except for the values it sets itself. Nothing is calculated, so check that the inherited text colours suit the new background.
+
+### States
+
+```json
+"chip": {
+  "bg": "#eeeef4", "fg": { "strong": "{ink}" }, "border": { "line": "#c9c9d6" },
+  "states": {
+    "hover": { "bg": "#e0e0ea" },
+    "selected": { "bg": "{ink}", "fg": { "strong": "white" } },
+    "selected hover": { "bg": "#33334f" },
+    "focus": { "border": { "line": "{cobalt}" } }
+  }
+}
+```
+
+The states are `hover`, `pressed`, `focus`, `selected`, `invalid` and `disabled`. An entry can change `bg`, `fg`, `border` and `outline`. They apply by themselves.
+
+If several states are active, every entry applies whose states are all active. Where two set the same value, the one that names more states wins, then the one that comes later in the list above. The order in the file does not matter. Two more rules, the same on every platform:
+
+- A pressed element also counts as hovered. Without an entry for `pressed` it looks as while hovered.
+- A disabled element is neither hovered nor pressed.
+
+With `$extends`, states are taken over, except those that set a `bg` if the surface has a `bg` of its own: they belong to the old background. `check` names states that are missing on one of the surfaces an action stands for.
+
+`hover` and `states.hover` exclude each other. `states.hover` reacts wherever the surface is used, so use it for buttons and the like. For a card with rows in it, use `hover`: only the rows that ask for it react.
+
+**The focus ring** is drawn around the element, on the surface behind it. Its colour is the `outline` of the element's own surface, else the one of the surface around it, else the default text colour of the surface around it. Usually it is enough to set `outline` on the surfaces that buttons lie on.
 
 ### Modes
 
@@ -116,4 +147,4 @@ An adapter turns the normal form from `scripts/theme.mjs` into code for a platfo
 | Flutter | `InheritedWidget` | not built |
 | React Native | context | not built |
 
-Pass down the surface **name** and look colours up late, so that a mode change works. An adapter conforms when it passes every case in `conformance.json`.
+Pass down the surface **name** and look colours up late, so that a mode change works. An adapter conforms when it passes every case in `conformance.json`. For states, the included native adapters prepare every combination as a complete surface and only choose its name at runtime.

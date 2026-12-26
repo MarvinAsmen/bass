@@ -3,7 +3,7 @@ import { temp } from './helpers.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs, { readFileSync } from 'node:fs'
-import { normalize, check, loadTheme, ThemeError } from '../skills/bass/scripts/theme.mjs'
+import { normalize, check, loadTheme, ThemeError, inStates, hasStates, looksOf } from '../skills/bass/scripts/theme.mjs'
 import { parse, contrast, toHex } from '../skills/bass/scripts/color.mjs'
 import { lint, usage, relevance, inCode } from '../skills/bass/scripts/lint.mjs'
 import { css } from '../skills/bass/scripts/adapters/css.mjs'
@@ -212,4 +212,61 @@ test('Compose with Material looks palette colours up in the colour scheme', () =
   assert.equal(lint('Text("a", color = MaterialTheme.colorScheme.onSurfaceVariant)', t, 'kt').length, 0)
   assert.equal(lint('Text("a", color = MaterialTheme.colorScheme.primary)', normalize({ ...json, outputs: [] }), 'kt').length, 1)
   assert.equal(lint('Text("a", color = Color.Red)', t, 'kt').length, 1)
+})
+
+const field = states => ({ bg: '#ffffff', fg: { t: '#000000' }, states }), themed = (surfaces, more) => normalize({ defaultText: 't', modes: { light: surfaces }, ...more })
+
+test('states: several at once, in any spelling and order', () => {
+  const s = themed({ a: field({ disabled: { bg: '#d00000' }, 'selected hover': { bg: '#00005a' }, hover: { bg: '#0000aa' }, selected: { bg: '#00a000', fg: { t: '#ffffff' } }, pressed: { fg: { t: '#111111' } } }) }).modes.light.a
+  const look = (...on) => { const x = inStates(s, on); return `${x.bg.css} ${x.fg.t.css}` }
+  assert.deepEqual(Object.keys(s.states), ['hover', 'pressed', 'selected', 'disabled', 'hover selected'])
+  assert.equal(look(), '#ffffff #000000'); assert.equal(look('pressed'), '#0000aa #111111'); assert.equal(look('selected'), '#00a000 #ffffff')
+  assert.equal(look('selected', 'hover'), '#00005a #ffffff'); assert.equal(look('selected', 'pressed'), '#00005a #ffffff'); assert.equal(look('disabled', 'hover', 'pressed'), '#d00000 #000000')
+})
+
+test('states: the order in the file does not matter', () => {
+  const entries = Object.entries({ 'focus selected': { bg: '#000001' }, 'hover selected': { bg: '#000002' }, hover: { bg: '#000003' }, 'invalid focus': { bg: '#000004' }, selected: { bg: '#000005' } }), on = ['hover', 'focus', 'selected', 'invalid']
+  for (const list of [entries, entries.toReversed()]) { const s = themed({ a: field(Object.fromEntries(list)) }).modes.light.a; assert.equal(inStates(s, on.slice(0, 3)).bg.css, '#000001'); assert.equal(inStates(s, on).bg.css, '#000004') }
+})
+
+test('states: mistakes are named', () => {
+  const fails = (states, message, more) => assert.throws(() => themed({ a: { ...field(states), ...more } }), message)
+  fails({ hovered: { bg: '#000' } }, /there is no state "hovered". States: hover, pressed/); fails({ 'disabled hover': { bg: '#000' } }, /never applies/)
+  fails({ hover: '#000' }, /expected \{ "bg"/); fails({ hover: { actions: {} } }, /unknown key "actions". A state can change bg, fg, border, outline/)
+  fails({ 'hover selected': { bg: '#000' }, 'selected hover': { bg: '#111' } }, /"hover selected" is there twice/); fails({ hover: { bg: 'nope' } }, /light\/a\/states\/hover\/bg: "nope" is not a colour/)
+  fails({ hover: { bg: '#000' } }, /use either "hover"/, { hover: '#111' }); assert.throws(() => themed({ 'a-state-b': field({ hover: { bg: '#000' } }) }), /must not contain "-state-"/)
+  assert.doesNotThrow(() => themed({ 'a-state-b': { bg: '#fff', fg: { t: '#000' } } }), 'themes without states may use such names')
+})
+
+test('states: what a surface takes over with $extends', () => {
+  const a = { ...field({ hover: { bg: '#eeeeee' }, focus: { border: { l: '#0000ff' } } }), outline: '#00ff00' }
+  const t = themed({ a, same: { $extends: 'a', states: { hover: { fg: { t: '#111111' } } } }, own: { $extends: 'a', bg: '#ffff00' }, old: { $extends: 'a', hover: '#dddddd' } }).modes.light
+  assert.deepEqual([t.same.states.hover.bg.css, t.same.states.hover.fg.t.css], ['#eeeeee', '#111111'])
+  assert.deepEqual(Object.keys(t.own.states), ['focus'], 'a state with a background belongs to the background of the parent'); assert.equal(t.own.outline.css, '#00ff00')
+  assert.deepEqual([t.old.hover.css, Object.keys(t.old.states)], ['#dddddd', ['focus']])
+})
+
+test('states: outputs without them stay as they were, combinations that look the same share one surface', () => {
+  const plain = themed({ a: { bg: '#fff', fg: { t: '#000' } } }); assert.equal(hasStates(plain), false)
+  assert.doesNotMatch(swiftui(plain)['Bass.swift'], /BassState|outline/); assert.doesNotMatch(compose(plain)['Bass.kt'], /stateWords|outline/); assert.doesNotMatch(css(plain)['bass.css'], /state|ring-color/)
+  const t = themed({ a: field({ hover: { bg: '#eee' }, disabled: { bg: '#ccc' } }) })
+  assert.deepEqual(t.stateTable.a.names, { hover: 'a-state-hover', disabled: 'a-state-disabled' }); assert.deepEqual(looksOf(t), ['a-state-hover', 'a-state-disabled']); assert.deepEqual(t.surfaces, ['a'])
+})
+
+test('check looks at states and at the focus ring', () => {
+  const find = (t, where) => check(t).filter(w => w.where.endsWith(where)).map(w => w.message)
+  const t = themed({ a: { ...field({ selected: { bg: '#222222' }, disabled: { bg: '#111111' }, 'hover selected': { bg: '#333333', fg: { t: '#ffffff' } } }), outline: '#eeeeee' } })
+  assert.equal(find(t, 'fg-t').length, 1); assert.match(find(t, 'fg-t')[0], /^hard to read: when selected 1\.\d+:1, recommended/)
+  assert.match(find(t, 'a/outline')[0], /focus ring is hard to see: elements on it 1\.\d+:1, recommended 3:1/)
+  assert.deepEqual(find(themed({ a: { ...field({}), outline: '#eeeeee' } }, { minimums: { outline: 0 } }), 'outline'), [])
+})
+
+test('check names states that only some surfaces of an action have', () => {
+  const w = check(normalize(JSON.parse(readFileSync(new URL('../skills/bass/conformance.json', import.meta.url), 'utf8')).states.theme)).filter(w => w.where.includes('/state-'))
+  assert.deepEqual(w.map(w => w.where), ['light/button-night/state-disabled', 'dark/button-night/state-disabled']); assert.match(w[0].message, /other surfaces that action-main stands for/)
+})
+
+test('about: descriptions for names that exist', () => {
+  assert.equal(themed({ a: field({}) }, { about: { 'bg-a': 'The page', 'fg-t': 'Text' } }).about['bg-a'], 'The page')
+  assert.throws(() => themed({ a: field({}) }, { about: { a: 'x' } }), /there is no "a" \(write it as "bg-<surface>"/); assert.throws(() => themed({ a: field({}) }, { about: { 'bg-a': 1 } }), /expected a short text/)
 })

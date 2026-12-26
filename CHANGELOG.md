@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0
+
+Existing themes work without changes, and what `bass build` writes for them stays the same.
+
+**Added**
+- States belong to the surface: `"states": { "hover": { "bg": "…" }, "selected hover": { … } }` for `hover`, `pressed`, `focus`, `selected`, `invalid` and `disabled`. They apply by themselves, with the same order on the web, in SwiftUI and in Compose. The code only says that something is selected, invalid or disabled. [How it works](skills/bass/SPEC.md#states)
+- `outline` on a surface is the colour of the focus ring for what lies on it.
+- `about` in the theme says what each surface, role and action is for.
+- `bass list <theme>` prints names, states and descriptions for coding agents, without colour values. The target `agents` writes the same as `bass.md`, so it stays up to date.
+- SwiftUI, for themes with states: `.buttonSurface` draws the focus ring of a button, `.fieldSurface` does the same for text fields and keeps the placeholder readable on dark surfaces.
+- Compose, for themes with states: `selected`, `invalid` and `interaction` on `BassSurface`. Changes of state fade, `fade` sets how long.
+- Web: a surface directly around an input takes over its state, for example a label around a radio button.
+- `bass check` looks at the contrast in every state and of the focus ring, and names states that only some of the surfaces behind an action have. `bass show` prints states.
+- Figma and Penpot: states and ring colours go out and come back.
+- The conformance cases cover states.
+- The [playground](https://marvinasmen.github.io/bass/) shows selected and disabled buttons.
+
+**Changed**
+- Surface names must not contain `-state-` if the theme uses states.
+
 ## 0.3.0
 
 Existing themes work without changes. Run `bass build` again to get the new output.

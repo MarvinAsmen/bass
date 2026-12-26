@@ -10,7 +10,7 @@ import { figma, penpot } from '../skills/bass/scripts/adapters/design.mjs'
 import { importDesign, replace, unpack } from '../skills/bass/scripts/import.mjs'
 
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8')
-const themes = { playground: read('../docs/bass.theme.json'), starter: read('../skills/bass/themes/default.json'), demo: read('../demo/theme/bass.theme.json') }
+const themes = { playground: read('../docs/bass.theme.json'), starter: read('../skills/bass/themes/default.json'), demo: read('../demo/theme/bass.theme.json'), states: JSON.stringify(JSON.parse(read('../skills/bass/conformance.json')).states.theme, null, 2) }
 const load = text => normalize(JSON.parse(text))
 const themeFiles = theme => Object.entries(figma(theme)).filter(([n]) => n.includes('BASS theme')).map(([name, text]) => ({ name, text }))
 const change = (files, mode, path, value) => files.map(f => { if (!f.name.endsWith(`/${mode}.tokens.json`)) return f; const j = JSON.parse(f.text); let at = j; for (const k of path) at = at[k]; at.$value = value; return { ...f, text: JSON.stringify(j) } })
@@ -39,11 +39,19 @@ test('a colour changed in Figma changes only that colour, also when other modes 
   const text = themes.playground, files = change(themeFiles(load(text)), 'light', ['contrast-primary', 'bg'], srgb(1, 0, 0, .5)), r = importDesign(text, files)
   const a = load(text), b = load(r.text)
   assert.equal(b.modes.light['contrast-primary'].bg.css, '#ff000080')
+  // The toggle builds on it and also still has the old colour in the file.
+  assert.equal(b.modes.light['toggle-on-contrast'].bg.css, '#2c2c2c')
   a.modes.light['contrast-primary'].bg = b.modes.light['contrast-primary'].bg
   // Colour-blind takes this surface from light, but its file still has the old colour, so it keeps it.
   assert.equal(b.modes.colorblind['contrast-primary'].bg.css, '#2c2c2c')
   assert.equal(css(a)['bass.css'], css(b)['bass.css'])
-  assert.equal(r.text.split('\n').length, text.split('\n').length); assert.equal(r.text.split('\n').filter((l, i) => l !== text.split('\n')[i]).length, 2)
+  assert.equal(r.text.split('\n').length, text.split('\n').length); assert.equal(r.text.split('\n').filter((l, i) => l !== text.split('\n')[i]).length, 4, 'the surface and the toggle that builds on it, in light and in colour-blind')
+})
+
+test('a surface with "states.hover" on a parent with "hover" can be imported', () => {
+  const fg = { t: '#000000' }, text = JSON.stringify({ defaultText: 't', modes: { light: { card: { bg: '#ffffff', hover: '#eeeeee', fg }, toggle: { $extends: 'card', states: { hover: { bg: '#dddddd' } } } } } })
+  const { toggle } = JSON.parse(importDesign(text, change(themeFiles(load(text)), 'light', ['toggle', 'bg'], '#ff0000')).text).modes.light
+  assert.deepEqual(toggle, { $extends: 'card', states: { hover: { bg: '#dddddd' } }, bg: '#ff0000' })
 })
 
 test('a palette name is kept when the new colour is in the palette', () => {
@@ -93,7 +101,9 @@ test('a real Figma export, packed as ZIP, is read', { skip: process.platform ===
   for (const level of ['-0', '-9']) {
     const zip = path.join(dir, `export${level}.zip`); execFileSync('zip', ['-qj', level, zip, file])
     const { changes, notes } = importDesign(text, unpack('export.zip', fs.readFileSync(zip)))
-    assert.deepEqual(changes.map(c => `${c.where} ${c.to}`), ['light/base-primary/action-primary accent-primary', 'light/base-secondary/border/line #0000001f', 'light/contrast-primary/bg #123a5c'])
+    assert.deepEqual(changes.map(c => `${c.where} ${c.to}`), ['light/base-primary/action-primary accent-primary', 'light/base-secondary/border/line #0000001f', 'light/contrast-primary/bg #123a5c',
+      // These build on the changed ones and still look as before in the file.
+      'light/toggle-on-base/action-primary contrast-primary', 'light/toggle-on-contrast/bg #2c2c2c'])
     assert.ok(notes.every(n => /extends another mode/.test(n)))
   }
 })
@@ -108,7 +118,7 @@ test('a real Penpot export is read, as one file and as ZIP', { skip: process.pla
   execFileSync('zip', ['-qj', zip, ...names])
   for (const files of [[{ name: 'tokens.json', text: JSON.stringify(json) }], unpack('export.zip', fs.readFileSync(zip))]) {
     const { changes, notes } = importDesign(text, files)
-    assert.deepEqual(changes.map(c => `${c.where} ${c.to}`), ['light/accent-primary/bg #f0c04080', 'dark/accent-primary/bg #851a2f', 'colorblind/accent-primary/bg #174a94']); assert.deepEqual(changes.map(c => c.kept), [false, true, true]); assert.deepEqual(notes, [])
+    assert.deepEqual(changes.map(c => `${c.where} ${c.to}`), ['light/accent-primary/bg #f0c04080', 'light/toggle-on-accent/bg #6b1a2a', 'dark/accent-primary/bg #851a2f', 'dark/toggle-on-accent/bg #851a2f', 'colorblind/accent-primary/bg #174a94', 'colorblind/toggle-on-accent/bg #174a94']); assert.deepEqual(changes.map(c => c.kept), [false, true, true, true, true, true]); assert.deepEqual(notes, [])
   }
 })
 test('a surface that extends another one keeps its look when only the parent changed', () => {
@@ -121,4 +131,16 @@ test('a surface that extends another one keeps its look when only the parent cha
   assert.deepEqual(look(parent.text), { page: ['#ffffff', '#eeeeee', '#777777'], card: ['#ffffff', '#eeeeee', '#666666'], note: ['#ffffff', '#eeeeee', '#555555'] })
   const child = importDesign(text, change(files, 'light', ['card', 'bg'], '#fafafa'))
   assert.deepEqual(look(child.text), { page: ['#ffffff', '#eeeeee', '#666666'], card: ['#fafafa', '#eeeeee', '#666666'], note: ['#ffffff', '#eeeeee', '#555555'] })
+})
+
+test('states and ring colours come back from a design tool', () => {
+  const text = themes.states, files = themeFiles(load(text)), light = JSON.parse(files.find(f => f.name.endsWith('/light.tokens.json')).text)
+  assert.deepEqual(Object.keys(light.chip.state).sort(), ['hover', 'hover-selected', 'selected']); assert.equal(light.field.outline.$value.hex, '#ff8000')
+  let r = importDesign(text, change(files, 'light', ['chip', 'state', 'hover-selected', 'bg'], '#123456'))
+  assert.equal(JSON.parse(r.text).modes.light.chip.states['hover selected'].bg, '#123456'); assert.equal(r.changes[0].where, 'light/chip/state/hover-selected/bg')
+  assert.equal(load(r.text).modes.dark.chip.states['hover selected'].bg.css, '#600060', 'the file of the other mode still has the old colour')
+  // A new background must not lose the states that came with the old one.
+  const night = JSON.stringify({ defaultText: 't', modes: { light: { a: { bg: '#ffffff', fg: { t: '#000000' }, states: { hover: { bg: '#eeeeee' }, focus: { outline: '#0000ff' } } }, b: { $extends: 'a' } } } })
+  r = importDesign(night, change(themeFiles(load(night)), 'light', ['b', 'bg'], '#ffff00'))
+  assert.deepEqual(JSON.parse(r.text).modes.light.b, { $extends: 'a', bg: '#ffff00', states: { hover: { bg: '#eeeeee' } } }); assert.deepEqual(Object.keys(load(r.text).modes.light.b.states), ['hover', 'focus'])
 })

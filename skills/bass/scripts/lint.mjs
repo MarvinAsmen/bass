@@ -225,6 +225,6 @@ export function inCode(theme, used) {
 export function relevance(warning, used) {
   const [, surface, slot] = warning.where.split('/')
   if (warning.type === 'distinct') return 'found'
-  if (!slot) return used.surfaces.has(surface) ? 'found' : 'unused'
+  if (!slot || slot === 'outline' || slot.startsWith('state-')) return used.surfaces.has(surface) ? 'found' : 'unused'
   return used.together.has(`${surface}/${slot}`) ? 'found' : !used.loose.has(slot) ? 'unused' : used.surfaces.has(surface) ? 'maybe' : 'elsewhere'
 }

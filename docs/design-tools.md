@@ -46,6 +46,8 @@ The order and the name matter, because the second collection finds the first one
 
 Change colours in `BASS theme`.
 
+States such as hover or selected are variables of their own in `BASS theme`, for example `chip/state/selected/bg`. Use them for the variants of a component. Changes to them come back too.
+
 ### Bring changes back
 
 Right-click the collection `BASS theme` and choose *Export modes*. Figma saves a ZIP file, which you can use as it is:

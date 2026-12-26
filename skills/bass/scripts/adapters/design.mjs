@@ -1,5 +1,5 @@
 // Design tools. The values go out as tokens (DTCG); import.mjs brings changes back.
-import { valueOf, surfaceIn, actionTarget } from '../theme.mjs'
+import { valueOf, surfaceIn, actionTarget, statesOf, inStates } from '../theme.mjs'
 
 export const COLLECTION = 'BASS theme'
 
@@ -12,6 +12,14 @@ export function tokensOf(theme, mode) {
     for (let i = 0; i < stops; i++) out.push([`bg-stop-${i + 1}`, s.bg.colors[Math.min(i, s.bg.colors.length - 1)]])
     if (versions.some(v => v.hover)) out.push(['hover', (s.hover ?? s.bg).colors[0]])
     for (const kind of ['fg', 'border']) for (const role of theme.roles[kind]) out.push([`${kind}.${role}`, valueOf(theme, s, kind, role).color])
+    if (versions.some(v => v.outline)) out.push(['outline', (s.outline ?? valueOf(theme, s, 'fg', theme.defaultText)).color])
+    // Only what a state sets in one of the modes, e.g. "state.hover-selected.bg".
+    for (const key of statesOf(theme, name)) {
+      const look = inStates(s, key.split(' ')), sets = pick => versions.some(v => v.states[key] && pick(v.states[key])), add = (slot, color) => out.push([`state.${key.replaceAll(' ', '-')}.${slot}`, color])
+      if (sets(x => x.bg)) add('bg', look.bg.colors[0])
+      for (const kind of ['fg', 'border']) for (const role of theme.roles[kind]) if (sets(x => x[kind][role])) add(`${kind}.${role}`, valueOf(theme, look, kind, role).color)
+      if (sets(x => x.outline)) add('outline', (look.outline ?? valueOf(theme, look, 'fg', theme.defaultText)).color)
+    }
     return out
   }
   const out = []
@@ -19,7 +27,7 @@ export function tokensOf(theme, mode) {
     for (const [slot, color] of slots(name)) out.push([[name, ...slot.split('.')], color])
     for (const action of theme.actions) {
       const target = actionTarget(theme, mode, name, action)
-      for (const [slot, color] of slots(target)) if (!/^bg-stop|^hover/.test(slot)) out.push([[name, 'action', action, ...slot.split('.')], color, [target, ...slot.split('.')]])
+      for (const [slot, color] of slots(target)) if (!/^bg-stop|^hover|^outline|^state/.test(slot)) out.push([[name, 'action', action, ...slot.split('.')], color, [target, ...slot.split('.')]])
     }
   }
   for (const [name, c] of Object.entries(theme.fixed)) out.push([['fixed', name], c.color])
@@ -70,7 +78,8 @@ export function penpot(theme) {
 /** What a design tool cannot take over. */
 export function designNotes(theme, target) {
   const surfaces = Object.values(theme.modes).flatMap(m => Object.values(m)), notes = []
-  if (surfaces.some(s => s.bg.gradient || s.hover?.gradient)) notes.push('gradients become one colour per stop ("bg-stop-1", ...); draw the gradient with them')
+  if (surfaces.some(s => s.bg.gradient || s.hover?.gradient || Object.values(s.states).some(x => x.bg?.gradient))) notes.push('gradients become one colour per stop ("bg-stop-1", ...); draw the gradient with them')
+  if (Object.keys(theme.stateTable).length) notes.push('states become colours of their own, such as "chip/state/hover/bg"; use them for the variants of a component')
   if (theme.shadows.length) notes.push('shadows are not transferred')
   if (target === 'figma' && theme.surfaces.length > 10) notes.push(`${theme.surfaces.length} surfaces need as many modes; check how many your Figma plan allows`)
   return notes

@@ -1,7 +1,7 @@
 // Brings colours changed in a design tool back into the theme file. Reads exports of Figma (one file per mode) and Penpot (one file).
 import path from 'node:path'
 import zlib from 'node:zlib'
-import { normalize, ThemeError } from './theme.mjs'
+import { normalize, ThemeError, stateKey, written as surfacesOf } from './theme.mjs'
 import { parse, toHex } from './color.mjs'
 import { tokensOf } from './adapters/design.mjs'
 
@@ -68,7 +68,7 @@ const parentOf = (json, mode, surface) => own(json, mode, [surface, '$extends'])
 /** The same, but also looks at the surfaces this one extends. */
 function written(json, mode, [surface, ...keys]) {
   const value = own(json, mode, [surface, ...keys]), parent = parentOf(json, mode, surface)
-  if (value !== undefined || parent === undefined || (keys[0] === 'hover' && own(json, mode, [surface, 'bg']) !== undefined)) return value
+  if (value !== undefined || parent === undefined || (keys[0] === 'hover' && [['bg'], ['states', 'hover']].some(k => own(json, mode, [surface, ...k]) !== undefined))) return value
   return written(json, mode, [parent, ...keys])
 }
 function paletteOf(json, mode) { const own = json.modes[mode]; return { ...(own.$extends === undefined ? json.palette : paletteOf(json, own.$extends)), ...own.$palette } }
@@ -93,8 +93,13 @@ export function importDesign(text, files) {
       text = replace(text, ['modes', mode, ...keys], value); json = JSON.parse(text); changes.push({ where: `${mode}/${where}`, from, to, kept })
     }
     // An inherited hover colour ends where a surface gets its own background. Write it down, so that it does not get lost.
+    // The same goes for its states.
+    const statesIn = surface => surfacesOf(json)[mode][surface]?.states ?? {}
+    /** The path to a state in the file, which may also be written as "selected hover". */
+    const pathTo = (surface, key) => [surface, 'states', Object.keys(json.modes[mode][surface]?.states ?? {}).find(k => stateKey(k) === key) ?? key]
     const setBackground = (surface, ...rest) => {
-      const hover = written(json, mode, [surface, 'hover']); set([surface, 'bg'], ...rest)
+      const states = statesIn(surface), hover = written(json, mode, [surface, 'hover']); set([surface, 'bg'], ...rest)
+      for (const [key, entry] of Object.entries(states)) if (!statesIn(surface)[key]) { text = replace(text, ['modes', mode, ...pathTo(surface, key)], entry); json = JSON.parse(text) }
       if (hover !== undefined && written(json, mode, [surface, 'hover']) === undefined) { text = replace(text, ['modes', mode, surface, 'hover'], hover); json = JSON.parse(text) }
     }
     const palette = paletteOf(json, mode), used = color => {
@@ -122,7 +127,8 @@ export function importDesign(text, files) {
         }
         if (toHex(found) === toHex(color)) continue
         if (surface === 'fixed' && !before.surfaces.includes('fixed')) { notes.push(`${mode}/${where}: fixed colours are the same in every mode; change it in the theme file`); continue }
-        const slot = kind.startsWith('bg-stop-') ? 'bg' : kind, raw = written(json, mode, [surface, slot, ...p.slice(2)])
+        const slot = kind.startsWith('bg-stop-') ? 'bg' : kind, state = kind === 'state' && stateKey(p[2].replaceAll('-', ' '))
+        const raw = state ? p.slice(3).reduce((v, k) => v?.[k], statesIn(surface)[state]) : written(json, mode, [surface, slot, ...p.slice(2)])
         // Never set in the theme and not touched in the design tool: keep the gap.
         if (raw === undefined && toHex(found) === toHex(old.get(id).color)) continue
         if (kind === 'hover' && raw?.surface) { notes.push(`${mode}/${where}: hovering turns it into "${raw.surface}". Change that surface instead; left as it is`); continue }
@@ -133,7 +139,7 @@ export function importDesign(text, files) {
         }
         if (kind.startsWith('bg-stop-')) continue
         const put = kind === 'bg' ? (_, ...rest) => setBackground(surface, ...rest) : set
-        put(p, (typeof raw === 'string' && raw.startsWith('{') && used(found)) || toHex(found), where, toHex(color), toHex(found), toHex(found) === toHex(old.get(id).color))
+        put(state ? [...pathTo(surface, state), ...p.slice(3)] : p, (typeof raw === 'string' && raw.startsWith('{') && used(found)) || toHex(found), where, toHex(color), toHex(found), toHex(found) === toHex(old.get(id).color))
       }
       for (const [surface, value] of Object.entries(stops)) setBackground(surface, value, `${surface}/bg`, 'gradient', value.gradient.join(' '))
     }

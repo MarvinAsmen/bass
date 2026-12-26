@@ -6,6 +6,7 @@
 | `tailwind` | `bass.tailwind.css`, `bass.merge.js` (with types) | Tailwind v4 |
 | `shadcn` | `bass.shadcn.css`, in addition to `tailwind` | shadcn/ui on Tailwind v4 |
 | `swiftui` | `Bass.swift`, `Bass.xcassets` | iOS 17, macOS 14 |
+| `agents` | `bass.md`, names and descriptions for coding agents | |
 | `compose` | `Bass.kt`, and `values/bass.xml`, `values-night/bass.xml` in `res` | Material 3 |
 
 Names from the theme are the same everywhere. Swift and Kotlin use camel case: `base-primary` becomes `basePrimary`.
@@ -27,7 +28,22 @@ Names from the theme are the same everywhere. Swift and Kotlin use camel case: `
 
 **Modes.** Without an explicit choice, `light` and `dark` follow the system on every platform. Any other mode has to be set. Store the user's choice yourself, and on the web set `data-theme` before the first paint.
 
-**Disabled.** BASS has no automatic look for it. Use a quiet surface with a role such as `fg-disabled`. Compose has `enabled = false`; in SwiftUI read `@Environment(\.isEnabled)`.
+**States.** If the theme has [`states`](SPEC.md#states), they apply by themselves:
+
+| | Web | SwiftUI | Compose |
+|---|---|---|---|
+| Button | `bg-action-primary focus-ring` | `.buttonSurface(.actionPrimary, in: shape)` | `BassSurface(BassSurfaces.actionPrimary, shape = shape, onClick = { })` |
+| Text field | `bg-action-field focus-ring` on the input, or on the box directly around it | `TextField(…).fieldSurface(.actionField, in: shape)` | `BassSurface(…, interaction = source)` around the field, with the same `interactionSource = source` on the field |
+| `hover`, `pressed`, `focus` | by themselves | by themselves | by themselves |
+| `selected` | `aria-selected`, `aria-checked`, `aria-pressed` (each `="true"`), `aria-current`, `data-state="active"` (also `checked`, `on`), `:checked` | `selected: true` | `selected = true` |
+| `invalid` | `aria-invalid="true"` | `invalid: true` | `invalid = true` |
+| `disabled` | `disabled`, `aria-disabled="true"` | `.disabled(true)` | `enabled = false` |
+
+Screen readers hear about `selected` too. On Android, report `invalid` on the text field itself with `Modifier.semantics { error("…") }`.
+
+**Fading.** Compose fades by itself. On the web, add `transition: background-color .15s, border-color .15s, color .15s` (Tailwind: `transition-colors`). In SwiftUI, change your own states with `withAnimation { selected = true }`. Hover and press switch at once there.
+
+**Disabled without states.** Use a quiet surface with a role such as `fg-disabled`. Compose has `enabled = false`; in SwiftUI read `@Environment(\.isEnabled)`.
 
 **Animated gradient.** Move the gradient, not its colours. These work with whatever gradient the surface has:
 
@@ -70,6 +86,8 @@ In `Drift`, `env.bassSurface` is only set inside a surface, so apply `.surface` 
 - Plain CSS has no `/30`. Use `color-mix(in srgb, var(--bass-fg-muted) 30%, transparent)`.
 
 - `bg-action-*`, `shadow-*`, `ring-outer` and `focus-ring` use CSS style queries (Firefox 151 or later). In older browsers a button still gets the right background and default text for the surface it is on. What differs there: other roles inside it show the default text, a button inside a button takes the colours of the outer one, and shadows and `ring-outer` look as on the first surface.
+- States: a surface directly around an `<input>`, `<textarea>` or `<select>` takes over its state. So `<label class="bg-action-chip"><input type="radio"> Small</label>` looks selected when the radio button is. If the box draws the focus ring, remove the one of the input with `outline: none`.
+- States do not need `hoverable`. A class such as `hover:bg-card` still wins over them. In browsers without style queries, `bg-action-*` does not show its states.
 - Tailwind: the border roles also work as `divide-<role>`, `ring-<role>` and `outline-<role>`, with `/50` too. The width comes from Tailwind: `ring-2 ring-<role>`. Rings and theme shadows can be combined.
 - Tailwind: `bg-card/90` opens the surface `card` and draws its colour at 90 %. This works from 50 % up. Below that, what lies behind counts more, so the element keeps the colours around it. For a gradient the step has no effect.
 - Modes are switched with `data-theme`. If the project already uses classes such as `dark`, set `"switch": "class"` in the outputs. The system setting is then up to the project's own switch.
@@ -87,9 +105,14 @@ See [SHADCN.md](SHADCN.md).
 .buttonStyle(.bassSurface(_ surface: BassSurface?, in: Shape, shadow: BassShadow? = nil))   // nil: no fill, only press feedback
 .environment(\.bassMode, String?)   // nil follows the system
 .onSurface(_ surface: BassSurface)   // only tells the content, something else draws the background
+.buttonSurface(_ surface: BassSurface, in: Shape, selected: Bool = false, shadow: BassShadow? = nil)   // these three: only if the theme has states or outline
+.fieldSurface(_ surface: BassSurface, in: Shape, invalid: Bool = false)
+.surface(_ surface: BassSurface, in: Shape, states: Set<BassState>, shadow: BassShadow? = nil)   // for anything else, e.g. a selected row
 BassSurface.card.container           // background of a surface as a style or view, e.g. for .listRowBackground
 ```
 
+- `.buttonSurface` also draws the focus ring. With `.buttonStyle(.bassSurface(…, in: shape, selected: true))` all states but `focus` work, because SwiftUI does not tell a style about it.
+- In `.fieldSurface`, SwiftUI's placeholder and cursor are light on a dark surface. With `.surface` around a text field they are not, unless `"native": true` is set.
 - For the outermost surface of a screen use `.surface(.page, ignoresSafeArea: .all)`. Sheets open their own surface; fill them with `.presentationBackground { Color.clear.surface(.page) }`.
 - Put a border before the surface, so that it takes the inner colours: `.overlay(shape.stroke(.borderSubtle)).surface(.card, in: shape)`.
 - Where Swift cannot infer the type, write it out: `.tint(BassStyle.fgBrand)`, `on ? BassStyle.fgBrand : .fgMuted`, and `AnyShapeStyle(BassStyle.fgBrand)` to store one in a property.
@@ -111,14 +134,17 @@ With `"live": true`, `.bassPalette(["tint": color])` replaces colours of the pal
 BassSurface(
     surface: BassSurfaceName? = null, modifier: Modifier, shape: Shape = RectangleShape, onClick: (() -> Unit)? = null,
     hoverable: Boolean = onClick != null, contentAlignment: Alignment = Alignment.TopStart, border: (@Composable () -> Color)? = null,
-    borderWidth: Dp = 1.dp, role: Role? = Role.Button, shadow: BassShadowName? = null, enabled: Boolean = true) { }
+    borderWidth: Dp = 1.dp, role: Role? = Role.Button, shadow: BassShadowName? = null, enabled: Boolean = true,
+    selected: Boolean = false, invalid: Boolean = false, interaction: MutableInteractionSource? = null, fade: Int = 150) { }   // this line: only if the theme has states or outline
 LocalBassMode provides (String?)     // null follows the system
 ```
 
 - `BassOn(surface) { }` tells the content which surface it is on without drawing one, and `BassSurfaces.x.container` and `.content` are the colours of a surface. Use them for components that draw their background themselves.
 - With `"material": true` in the outputs, Material components follow the surface too, see below. Without it, do not use Material's `Button` or `Card` for surfaces, they bring their own colours. Text selection does too: provide `LocalTextSelectionColors`.
 - `Modifier.border(..., BassBorder.x)` on a `BassSurface` is read outside and takes the outer colour. Use the `border` parameter.
-- For tabs, switches and check rows pass `role = Role.Tab` and so on, and add `Modifier.semantics { selected = … }`.
+- For tabs, switches and check rows pass `role = Role.Tab` and so on, and add `Modifier.semantics { selected = … }`. With `selected = true` on `BassSurface` this is done for you.
+- A surface with a `hover` or `pressed` state shows that instead of a ripple. Changes of state fade: background, border and normal text. `fade = 0` turns this off. Gradients switch at once.
+- The focus ring is drawn outside the surface. Leave 4 dp around it and do not clip the parent.
 - For status bar icons, use `Bass.isDark(mode)`.
 
 - Shadows need Compose 1.9 or later. The file only uses them if the theme has some.

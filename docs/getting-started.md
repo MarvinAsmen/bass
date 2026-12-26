@@ -65,6 +65,31 @@ The first surface is the starting point of every screen. All names are yours. Na
 
 Surfaces that are almost the same can build on each other: `"card": { "$extends": "page", "bg": "#f7f7fb" }`.
 
+Buttons, choices and fields look different while hovered, selected or disabled. Write that next to their other colours, with only what changes:
+
+```json
+"accent": {
+  "bg": "{cobalt}",
+  "fg": { "strong": "white" },
+  "states": {
+    "hover": { "bg": "#1f29b8" },
+    "disabled": { "bg": "#c9c9d6", "fg": { "strong": "#5a5a72" } }
+  }
+}
+```
+
+States apply by themselves, on every platform. [All states and their order](../skills/bass/SPEC.md#states)
+
+Say in a few words what each name is for. `bass list bass.theme.json` turns this into a page for coding agents, with names and descriptions but no colour values, so that they pick the right one:
+
+```json
+"about": {
+  "bg-contrast": "Strong emphasis, once per page",
+  "fg-muted": "Second to the text next to it",
+  "action-primary": "The one thing people should do here"
+}
+```
+
 ### 2. Check it
 
 ```bash
@@ -87,7 +112,7 @@ It then shows the pairs of colour and surface that this code contains. Some comp
 bass build bass.theme.json --target css --out src/styles
 ```
 
-Targets are `css`, `tailwind`, `swiftui` and `compose` (which also needs `--package com.example.app`). Do not edit the generated files.
+Targets are `css`, `tailwind`, `swiftui` and `compose` (which also needs `--package com.example.app`). `agents` writes the page for coding agents as `bass.md`. Do not edit the generated files.
 
 ### 4. Use surfaces and roles
 

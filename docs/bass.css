@@ -16,6 +16,9 @@
   --bass-base-primary--border-line: #e9e9e9;
   --bass-base-primary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-base-primary--shadow-raised: 0 0 #0000;
+  --bass-base-primary-state-disabled--bg: #ffffff38;
+  --bass-base-primary-state-disabled--image: none;
+  --bass-base-primary-state-disabled--fg-strong: #ffffffa6;
   --bass-base-secondary--bg: #f6f6f6;
   --bass-base-secondary--image: none;
   --bass-base-secondary--hover: #ededed;
@@ -29,6 +32,9 @@
   --bass-base-secondary--border-line: #e4e4e4;
   --bass-base-secondary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-base-secondary--shadow-raised: 0 0 #0000;
+  --bass-base-secondary-state-disabled--bg: #f6f6f6;
+  --bass-base-secondary-state-disabled--image: none;
+  --bass-base-secondary-state-disabled--fg-strong: #2c2c2c;
   --bass-base-tertiary--bg: #ececec;
   --bass-base-tertiary--image: none;
   --bass-base-tertiary--hover: #e2e2e2;
@@ -55,6 +61,9 @@
   --bass-contrast-primary--border-line: #474747;
   --bass-contrast-primary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-contrast-primary--shadow-raised: 0 0 #0000;
+  --bass-contrast-primary-state-disabled--bg: #dedede;
+  --bass-contrast-primary-state-disabled--image: none;
+  --bass-contrast-primary-state-disabled--fg-strong: #8a8a8a;
   --bass-contrast-secondary--bg: #3a3a3a;
   --bass-contrast-secondary--image: none;
   --bass-contrast-secondary--hover: #444444;
@@ -81,6 +90,9 @@
   --bass-accent-primary--border-line: #8d3a4b;
   --bass-accent-primary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-accent-primary--shadow-raised: 0 0 #0000;
+  --bass-accent-primary-state-disabled--bg: #6b1a2a;
+  --bass-accent-primary-state-disabled--image: none;
+  --bass-accent-primary-state-disabled--fg-strong: #ffffff;
   --bass-accent-secondary--bg: #f7ecee;
   --bass-accent-secondary--image: none;
   --bass-accent-secondary--hover: #ffffff;
@@ -94,6 +106,9 @@
   --bass-accent-secondary--border-line: #e8cfd4;
   --bass-accent-secondary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-accent-secondary--shadow-raised: 0 0 #0000;
+  --bass-accent-secondary-state-disabled--bg: #f7ecee;
+  --bass-accent-secondary-state-disabled--image: none;
+  --bass-accent-secondary-state-disabled--fg-strong: #2c2c2c;
   --bass-signal-error--bg: #ffe1e5;
   --bass-signal-error--image: none;
   --bass-signal-error--hover: #ffeef0;
@@ -151,6 +166,117 @@
   --bass-highlight-tertiary--border-line: #2a0f14;
   --bass-highlight-tertiary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-highlight-tertiary--shadow-raised: 0 0 #0000;
+  --bass-highlight-tertiary-state-disabled--bg: #ffffff38;
+  --bass-highlight-tertiary-state-disabled--image: none;
+  --bass-highlight-tertiary-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-base--bg: #ffffff;
+  --bass-toggle-on-base--image: none;
+  --bass-toggle-on-base--hover: #ffffff;
+  --bass-toggle-on-base--hover-image: none;
+  --bass-toggle-on-base--fg-strong: #2c2c2c;
+  --bass-toggle-on-base--fg-muted: #6b6b6b;
+  --bass-toggle-on-base--fg-accent: #8a2237;
+  --bass-toggle-on-base--fg-success: #1a7048;
+  --bass-toggle-on-base--fg-error: #c4273b;
+  --bass-toggle-on-base--border-strong: #2c2c2c;
+  --bass-toggle-on-base--border-line: #e9e9e9;
+  --bass-toggle-on-base--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-base--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-base-state-hover--bg: #efefef;
+  --bass-toggle-on-base-state-hover--image: none;
+  --bass-toggle-on-base-state-selected--bg: #f6e3e6;
+  --bass-toggle-on-base-state-selected--image: none;
+  --bass-toggle-on-base-state-selected--fg-strong: #8a2237;
+  --bass-toggle-on-base-state-selected--fg-muted: #8a2237;
+  --bass-toggle-on-base-state-selected--fg-accent: #8a2237;
+  --bass-toggle-on-base-state-selected--fg-success: #8a2237;
+  --bass-toggle-on-base-state-selected--fg-error: #8a2237;
+  --bass-toggle-on-base-state-selected--border-strong: #8a2237;
+  --bass-toggle-on-base-state-selected--border-line: #8a2237;
+  --bass-toggle-on-base-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-base-state-disabled--image: none;
+  --bass-toggle-on-base-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-contrast--bg: #2c2c2c;
+  --bass-toggle-on-contrast--image: none;
+  --bass-toggle-on-contrast--hover: #2c2c2c;
+  --bass-toggle-on-contrast--hover-image: none;
+  --bass-toggle-on-contrast--fg-strong: #ffffff;
+  --bass-toggle-on-contrast--fg-muted: #b4b4b4;
+  --bass-toggle-on-contrast--fg-accent: #f0b0b8;
+  --bass-toggle-on-contrast--fg-success: #7ad9a8;
+  --bass-toggle-on-contrast--fg-error: #ff9292;
+  --bass-toggle-on-contrast--border-strong: #ffffff;
+  --bass-toggle-on-contrast--border-line: #474747;
+  --bass-toggle-on-contrast--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-contrast--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-contrast-state-hover--bg: #414141;
+  --bass-toggle-on-contrast-state-hover--image: none;
+  --bass-toggle-on-contrast-state-selected--bg: #f0b0b8;
+  --bass-toggle-on-contrast-state-selected--image: none;
+  --bass-toggle-on-contrast-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-contrast-state-selected--border-strong: #f0b0b8;
+  --bass-toggle-on-contrast-state-selected--border-line: #f0b0b8;
+  --bass-toggle-on-contrast-state-disabled--bg: #dedede;
+  --bass-toggle-on-contrast-state-disabled--image: none;
+  --bass-toggle-on-contrast-state-disabled--fg-strong: #8a8a8a;
+  --bass-toggle-on-accent--bg: #6b1a2a;
+  --bass-toggle-on-accent--image: none;
+  --bass-toggle-on-accent--hover: #6b1a2a;
+  --bass-toggle-on-accent--hover-image: none;
+  --bass-toggle-on-accent--fg-strong: #ffffff;
+  --bass-toggle-on-accent--fg-muted: #e3bfc5;
+  --bass-toggle-on-accent--fg-accent: #f2d3a2;
+  --bass-toggle-on-accent--fg-success: #93dfb7;
+  --bass-toggle-on-accent--fg-error: #ffaaa3;
+  --bass-toggle-on-accent--border-strong: #ffffff;
+  --bass-toggle-on-accent--border-line: #8d3a4b;
+  --bass-toggle-on-accent--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-accent--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-accent-state-hover--bg: #7c2536;
+  --bass-toggle-on-accent-state-hover--image: none;
+  --bass-toggle-on-accent-state-selected--bg: #f0b0b8;
+  --bass-toggle-on-accent-state-selected--image: none;
+  --bass-toggle-on-accent-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-accent-state-selected--border-strong: #f0b0b8;
+  --bass-toggle-on-accent-state-selected--border-line: #f0b0b8;
+  --bass-toggle-on-accent-state-disabled--bg: #6b1a2a;
+  --bass-toggle-on-accent-state-disabled--image: none;
+  --bass-toggle-on-accent-state-disabled--fg-strong: #ffffff;
+  --bass-toggle-on-highlight--bg: rgb(42 12 20 / 74%);
+  --bass-toggle-on-highlight--image: none;
+  --bass-toggle-on-highlight--hover: rgb(42 12 20 / 74%);
+  --bass-toggle-on-highlight--hover-image: none;
+  --bass-toggle-on-highlight--fg-strong: #ffffff;
+  --bass-toggle-on-highlight--fg-muted: #ffdcd2;
+  --bass-toggle-on-highlight--fg-accent: #ffd28a;
+  --bass-toggle-on-highlight--fg-success: #a9f0cb;
+  --bass-toggle-on-highlight--fg-error: #ffd0c4;
+  --bass-toggle-on-highlight--border-strong: #ffffff;
+  --bass-toggle-on-highlight--border-line: #ffffff47;
+  --bass-toggle-on-highlight--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-highlight--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-highlight-state-hover--bg: rgb(42 12 20 / 88%);
+  --bass-toggle-on-highlight-state-hover--image: none;
+  --bass-toggle-on-highlight-state-selected--bg: #ffffff;
+  --bass-toggle-on-highlight-state-selected--image: none;
+  --bass-toggle-on-highlight-state-selected--fg-strong: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-muted: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-accent: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-success: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-error: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--border-strong: #ffffff;
+  --bass-toggle-on-highlight-state-selected--border-line: #ffffff;
+  --bass-toggle-on-highlight-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-highlight-state-disabled--image: none;
+  --bass-toggle-on-highlight-state-disabled--fg-strong: #ffffffa6;
   --bass-base-primary--on-primary-bg: var(--bass-contrast-primary--bg);
   --bass-base-primary--on-primary-hover: var(--bass-contrast-primary--hover);
   --bass-base-primary--on-primary-image: var(--bass-contrast-primary--image);
@@ -181,6 +307,21 @@
   --bass-accent-primary--on-primary-image: var(--bass-base-primary--image);
   --bass-accent-primary--on-primary-hover-image: var(--bass-base-primary--hover-image);
   --bass-accent-primary--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-base--on-primary-bg: var(--bass-contrast-primary--bg);
+  --bass-toggle-on-base--on-primary-hover: var(--bass-contrast-primary--hover);
+  --bass-toggle-on-base--on-primary-image: var(--bass-contrast-primary--image);
+  --bass-toggle-on-base--on-primary-hover-image: var(--bass-contrast-primary--hover-image);
+  --bass-toggle-on-base--on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-toggle-on-contrast--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-contrast--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-contrast--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-contrast--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-contrast--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-accent--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-accent--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-accent--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-accent--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-accent--on-primary-fg: var(--bass-base-primary--fg-strong);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -200,6 +341,9 @@
   --bass-base-primary--border-line: #333333;
   --bass-base-primary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-base-primary--shadow-raised: 0 0 #0000;
+  --bass-base-primary-state-disabled--bg: #dedede;
+  --bass-base-primary-state-disabled--image: none;
+  --bass-base-primary-state-disabled--fg-strong: #8a8a8a;
   --bass-base-secondary--bg: #1e1e1e;
   --bass-base-secondary--image: none;
   --bass-base-secondary--hover: #292929;
@@ -213,6 +357,9 @@
   --bass-base-secondary--border-line: #383838;
   --bass-base-secondary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-base-secondary--shadow-raised: 0 0 #0000;
+  --bass-base-secondary-state-disabled--bg: #1e1e1e;
+  --bass-base-secondary-state-disabled--image: none;
+  --bass-base-secondary-state-disabled--fg-strong: #ffffff;
   --bass-base-tertiary--bg: #2c2c2c;
   --bass-base-tertiary--image: none;
   --bass-base-tertiary--hover: #383838;
@@ -239,6 +386,9 @@
   --bass-contrast-primary--border-line: #e9e9e9;
   --bass-contrast-primary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-contrast-primary--shadow-raised: 0 0 #0000;
+  --bass-contrast-primary-state-disabled--bg: #ffffff38;
+  --bass-contrast-primary-state-disabled--image: none;
+  --bass-contrast-primary-state-disabled--fg-strong: #ffffffa6;
   --bass-contrast-secondary--bg: #ececec;
   --bass-contrast-secondary--image: none;
   --bass-contrast-secondary--hover: #e2e2e2;
@@ -265,6 +415,9 @@
   --bass-accent-primary--border-line: #a93f55;
   --bass-accent-primary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-accent-primary--shadow-raised: 0 0 #0000;
+  --bass-accent-primary-state-disabled--bg: #383838;
+  --bass-accent-primary-state-disabled--image: none;
+  --bass-accent-primary-state-disabled--fg-strong: #949494;
   --bass-accent-secondary--bg: #3a1620;
   --bass-accent-secondary--image: none;
   --bass-accent-secondary--hover: #481d29;
@@ -278,6 +431,9 @@
   --bass-accent-secondary--border-line: #6b3040;
   --bass-accent-secondary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-accent-secondary--shadow-raised: 0 0 #0000;
+  --bass-accent-secondary-state-disabled--bg: #3a1620;
+  --bass-accent-secondary-state-disabled--image: none;
+  --bass-accent-secondary-state-disabled--fg-strong: #ffffff;
   --bass-signal-error--bg: #5a1420;
   --bass-signal-error--image: none;
   --bass-signal-error--hover: #6a1c29;
@@ -335,6 +491,117 @@
   --bass-highlight-tertiary--border-line: #2a0f14;
   --bass-highlight-tertiary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-highlight-tertiary--shadow-raised: 0 0 #0000;
+  --bass-highlight-tertiary-state-disabled--bg: #ffffff38;
+  --bass-highlight-tertiary-state-disabled--image: none;
+  --bass-highlight-tertiary-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-base--bg: #121212;
+  --bass-toggle-on-base--image: none;
+  --bass-toggle-on-base--hover: #121212;
+  --bass-toggle-on-base--hover-image: none;
+  --bass-toggle-on-base--fg-strong: #ffffff;
+  --bass-toggle-on-base--fg-muted: #a8a8a8;
+  --bass-toggle-on-base--fg-accent: #f0c98a;
+  --bass-toggle-on-base--fg-success: #7ad9a8;
+  --bass-toggle-on-base--fg-error: #ff9292;
+  --bass-toggle-on-base--border-strong: #ffffff;
+  --bass-toggle-on-base--border-line: #333333;
+  --bass-toggle-on-base--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-base--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-base-state-hover--bg: #2c2c2c;
+  --bass-toggle-on-base-state-hover--image: none;
+  --bass-toggle-on-base-state-selected--bg: #f0c98a;
+  --bass-toggle-on-base-state-selected--image: none;
+  --bass-toggle-on-base-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-base-state-selected--border-strong: #f0c98a;
+  --bass-toggle-on-base-state-selected--border-line: #f0c98a;
+  --bass-toggle-on-base-state-disabled--bg: #dedede;
+  --bass-toggle-on-base-state-disabled--image: none;
+  --bass-toggle-on-base-state-disabled--fg-strong: #8a8a8a;
+  --bass-toggle-on-contrast--bg: #ffffff;
+  --bass-toggle-on-contrast--image: none;
+  --bass-toggle-on-contrast--hover: #ffffff;
+  --bass-toggle-on-contrast--hover-image: none;
+  --bass-toggle-on-contrast--fg-strong: #121212;
+  --bass-toggle-on-contrast--fg-muted: #6b6b6b;
+  --bass-toggle-on-contrast--fg-accent: #8a2237;
+  --bass-toggle-on-contrast--fg-success: #1a7048;
+  --bass-toggle-on-contrast--fg-error: #c4273b;
+  --bass-toggle-on-contrast--border-strong: #121212;
+  --bass-toggle-on-contrast--border-line: #e9e9e9;
+  --bass-toggle-on-contrast--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-contrast--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-contrast-state-hover--bg: #ededed;
+  --bass-toggle-on-contrast-state-hover--image: none;
+  --bass-toggle-on-contrast-state-selected--bg: #f6e3e6;
+  --bass-toggle-on-contrast-state-selected--image: none;
+  --bass-toggle-on-contrast-state-selected--fg-strong: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-muted: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-accent: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-success: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-error: #8a2237;
+  --bass-toggle-on-contrast-state-selected--border-strong: #8a2237;
+  --bass-toggle-on-contrast-state-selected--border-line: #8a2237;
+  --bass-toggle-on-contrast-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-contrast-state-disabled--image: none;
+  --bass-toggle-on-contrast-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-accent--bg: #851a2f;
+  --bass-toggle-on-accent--image: none;
+  --bass-toggle-on-accent--hover: #851a2f;
+  --bass-toggle-on-accent--hover-image: none;
+  --bass-toggle-on-accent--fg-strong: #ffffff;
+  --bass-toggle-on-accent--fg-muted: #ebcdd2;
+  --bass-toggle-on-accent--fg-accent: #f2d3a2;
+  --bass-toggle-on-accent--fg-success: #a3e6c4;
+  --bass-toggle-on-accent--fg-error: #ffbcb5;
+  --bass-toggle-on-accent--border-strong: #ffffff;
+  --bass-toggle-on-accent--border-line: #a93f55;
+  --bass-toggle-on-accent--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-accent--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-accent-state-hover--bg: #93233a;
+  --bass-toggle-on-accent-state-hover--image: none;
+  --bass-toggle-on-accent-state-selected--bg: #f0c98a;
+  --bass-toggle-on-accent-state-selected--image: none;
+  --bass-toggle-on-accent-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-accent-state-selected--border-strong: #f0c98a;
+  --bass-toggle-on-accent-state-selected--border-line: #f0c98a;
+  --bass-toggle-on-accent-state-disabled--bg: #383838;
+  --bass-toggle-on-accent-state-disabled--image: none;
+  --bass-toggle-on-accent-state-disabled--fg-strong: #949494;
+  --bass-toggle-on-highlight--bg: rgb(20 6 24 / 72%);
+  --bass-toggle-on-highlight--image: none;
+  --bass-toggle-on-highlight--hover: rgb(20 6 24 / 72%);
+  --bass-toggle-on-highlight--hover-image: none;
+  --bass-toggle-on-highlight--fg-strong: #ffffff;
+  --bass-toggle-on-highlight--fg-muted: #ffd9d6;
+  --bass-toggle-on-highlight--fg-accent: #ffd28a;
+  --bass-toggle-on-highlight--fg-success: #a9f0cb;
+  --bass-toggle-on-highlight--fg-error: #ffd0c4;
+  --bass-toggle-on-highlight--border-strong: #ffffff;
+  --bass-toggle-on-highlight--border-line: #ffffff47;
+  --bass-toggle-on-highlight--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-highlight--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-highlight-state-hover--bg: rgb(42 12 20 / 88%);
+  --bass-toggle-on-highlight-state-hover--image: none;
+  --bass-toggle-on-highlight-state-selected--bg: #ffffff;
+  --bass-toggle-on-highlight-state-selected--image: none;
+  --bass-toggle-on-highlight-state-selected--fg-strong: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-muted: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-accent: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-success: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-error: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--border-strong: #ffffff;
+  --bass-toggle-on-highlight-state-selected--border-line: #ffffff;
+  --bass-toggle-on-highlight-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-highlight-state-disabled--image: none;
+  --bass-toggle-on-highlight-state-disabled--fg-strong: #ffffffa6;
   --bass-base-primary--on-primary-bg: var(--bass-accent-primary--bg);
   --bass-base-primary--on-primary-hover: var(--bass-accent-primary--hover);
   --bass-base-primary--on-primary-image: var(--bass-accent-primary--image);
@@ -365,6 +632,21 @@
   --bass-accent-primary--on-primary-image: var(--bass-contrast-primary--image);
   --bass-accent-primary--on-primary-hover-image: var(--bass-contrast-primary--hover-image);
   --bass-accent-primary--on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-toggle-on-base--on-primary-bg: var(--bass-accent-primary--bg);
+  --bass-toggle-on-base--on-primary-hover: var(--bass-accent-primary--hover);
+  --bass-toggle-on-base--on-primary-image: var(--bass-accent-primary--image);
+  --bass-toggle-on-base--on-primary-hover-image: var(--bass-accent-primary--hover-image);
+  --bass-toggle-on-base--on-primary-fg: var(--bass-accent-primary--fg-strong);
+  --bass-toggle-on-contrast--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-contrast--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-contrast--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-contrast--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-contrast--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-accent--on-primary-bg: var(--bass-contrast-primary--bg);
+  --bass-toggle-on-accent--on-primary-hover: var(--bass-contrast-primary--hover);
+  --bass-toggle-on-accent--on-primary-image: var(--bass-contrast-primary--image);
+  --bass-toggle-on-accent--on-primary-hover-image: var(--bass-contrast-primary--hover-image);
+  --bass-toggle-on-accent--on-primary-fg: var(--bass-contrast-primary--fg-strong);
 }
 }
 [data-theme="dark"] {
@@ -383,6 +665,9 @@
   --bass-base-primary--border-line: #333333;
   --bass-base-primary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-base-primary--shadow-raised: 0 0 #0000;
+  --bass-base-primary-state-disabled--bg: #dedede;
+  --bass-base-primary-state-disabled--image: none;
+  --bass-base-primary-state-disabled--fg-strong: #8a8a8a;
   --bass-base-secondary--bg: #1e1e1e;
   --bass-base-secondary--image: none;
   --bass-base-secondary--hover: #292929;
@@ -396,6 +681,9 @@
   --bass-base-secondary--border-line: #383838;
   --bass-base-secondary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-base-secondary--shadow-raised: 0 0 #0000;
+  --bass-base-secondary-state-disabled--bg: #1e1e1e;
+  --bass-base-secondary-state-disabled--image: none;
+  --bass-base-secondary-state-disabled--fg-strong: #ffffff;
   --bass-base-tertiary--bg: #2c2c2c;
   --bass-base-tertiary--image: none;
   --bass-base-tertiary--hover: #383838;
@@ -422,6 +710,9 @@
   --bass-contrast-primary--border-line: #e9e9e9;
   --bass-contrast-primary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-contrast-primary--shadow-raised: 0 0 #0000;
+  --bass-contrast-primary-state-disabled--bg: #ffffff38;
+  --bass-contrast-primary-state-disabled--image: none;
+  --bass-contrast-primary-state-disabled--fg-strong: #ffffffa6;
   --bass-contrast-secondary--bg: #ececec;
   --bass-contrast-secondary--image: none;
   --bass-contrast-secondary--hover: #e2e2e2;
@@ -448,6 +739,9 @@
   --bass-accent-primary--border-line: #a93f55;
   --bass-accent-primary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-accent-primary--shadow-raised: 0 0 #0000;
+  --bass-accent-primary-state-disabled--bg: #383838;
+  --bass-accent-primary-state-disabled--image: none;
+  --bass-accent-primary-state-disabled--fg-strong: #949494;
   --bass-accent-secondary--bg: #3a1620;
   --bass-accent-secondary--image: none;
   --bass-accent-secondary--hover: #481d29;
@@ -461,6 +755,9 @@
   --bass-accent-secondary--border-line: #6b3040;
   --bass-accent-secondary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-accent-secondary--shadow-raised: 0 0 #0000;
+  --bass-accent-secondary-state-disabled--bg: #3a1620;
+  --bass-accent-secondary-state-disabled--image: none;
+  --bass-accent-secondary-state-disabled--fg-strong: #ffffff;
   --bass-signal-error--bg: #5a1420;
   --bass-signal-error--image: none;
   --bass-signal-error--hover: #6a1c29;
@@ -518,6 +815,117 @@
   --bass-highlight-tertiary--border-line: #2a0f14;
   --bass-highlight-tertiary--shadow-floating: 0px 24px 48px -12px #000000b3;
   --bass-highlight-tertiary--shadow-raised: 0 0 #0000;
+  --bass-highlight-tertiary-state-disabled--bg: #ffffff38;
+  --bass-highlight-tertiary-state-disabled--image: none;
+  --bass-highlight-tertiary-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-base--bg: #121212;
+  --bass-toggle-on-base--image: none;
+  --bass-toggle-on-base--hover: #121212;
+  --bass-toggle-on-base--hover-image: none;
+  --bass-toggle-on-base--fg-strong: #ffffff;
+  --bass-toggle-on-base--fg-muted: #a8a8a8;
+  --bass-toggle-on-base--fg-accent: #f0c98a;
+  --bass-toggle-on-base--fg-success: #7ad9a8;
+  --bass-toggle-on-base--fg-error: #ff9292;
+  --bass-toggle-on-base--border-strong: #ffffff;
+  --bass-toggle-on-base--border-line: #333333;
+  --bass-toggle-on-base--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-base--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-base-state-hover--bg: #2c2c2c;
+  --bass-toggle-on-base-state-hover--image: none;
+  --bass-toggle-on-base-state-selected--bg: #f0c98a;
+  --bass-toggle-on-base-state-selected--image: none;
+  --bass-toggle-on-base-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-base-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-base-state-selected--border-strong: #f0c98a;
+  --bass-toggle-on-base-state-selected--border-line: #f0c98a;
+  --bass-toggle-on-base-state-disabled--bg: #dedede;
+  --bass-toggle-on-base-state-disabled--image: none;
+  --bass-toggle-on-base-state-disabled--fg-strong: #8a8a8a;
+  --bass-toggle-on-contrast--bg: #ffffff;
+  --bass-toggle-on-contrast--image: none;
+  --bass-toggle-on-contrast--hover: #ffffff;
+  --bass-toggle-on-contrast--hover-image: none;
+  --bass-toggle-on-contrast--fg-strong: #121212;
+  --bass-toggle-on-contrast--fg-muted: #6b6b6b;
+  --bass-toggle-on-contrast--fg-accent: #8a2237;
+  --bass-toggle-on-contrast--fg-success: #1a7048;
+  --bass-toggle-on-contrast--fg-error: #c4273b;
+  --bass-toggle-on-contrast--border-strong: #121212;
+  --bass-toggle-on-contrast--border-line: #e9e9e9;
+  --bass-toggle-on-contrast--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-contrast--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-contrast-state-hover--bg: #ededed;
+  --bass-toggle-on-contrast-state-hover--image: none;
+  --bass-toggle-on-contrast-state-selected--bg: #f6e3e6;
+  --bass-toggle-on-contrast-state-selected--image: none;
+  --bass-toggle-on-contrast-state-selected--fg-strong: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-muted: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-accent: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-success: #8a2237;
+  --bass-toggle-on-contrast-state-selected--fg-error: #8a2237;
+  --bass-toggle-on-contrast-state-selected--border-strong: #8a2237;
+  --bass-toggle-on-contrast-state-selected--border-line: #8a2237;
+  --bass-toggle-on-contrast-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-contrast-state-disabled--image: none;
+  --bass-toggle-on-contrast-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-accent--bg: #851a2f;
+  --bass-toggle-on-accent--image: none;
+  --bass-toggle-on-accent--hover: #851a2f;
+  --bass-toggle-on-accent--hover-image: none;
+  --bass-toggle-on-accent--fg-strong: #ffffff;
+  --bass-toggle-on-accent--fg-muted: #ebcdd2;
+  --bass-toggle-on-accent--fg-accent: #f2d3a2;
+  --bass-toggle-on-accent--fg-success: #a3e6c4;
+  --bass-toggle-on-accent--fg-error: #ffbcb5;
+  --bass-toggle-on-accent--border-strong: #ffffff;
+  --bass-toggle-on-accent--border-line: #a93f55;
+  --bass-toggle-on-accent--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-accent--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-accent-state-hover--bg: #93233a;
+  --bass-toggle-on-accent-state-hover--image: none;
+  --bass-toggle-on-accent-state-selected--bg: #f0c98a;
+  --bass-toggle-on-accent-state-selected--image: none;
+  --bass-toggle-on-accent-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-accent-state-selected--border-strong: #f0c98a;
+  --bass-toggle-on-accent-state-selected--border-line: #f0c98a;
+  --bass-toggle-on-accent-state-disabled--bg: #383838;
+  --bass-toggle-on-accent-state-disabled--image: none;
+  --bass-toggle-on-accent-state-disabled--fg-strong: #949494;
+  --bass-toggle-on-highlight--bg: rgb(20 6 24 / 72%);
+  --bass-toggle-on-highlight--image: none;
+  --bass-toggle-on-highlight--hover: rgb(20 6 24 / 72%);
+  --bass-toggle-on-highlight--hover-image: none;
+  --bass-toggle-on-highlight--fg-strong: #ffffff;
+  --bass-toggle-on-highlight--fg-muted: #ffd9d6;
+  --bass-toggle-on-highlight--fg-accent: #ffd28a;
+  --bass-toggle-on-highlight--fg-success: #a9f0cb;
+  --bass-toggle-on-highlight--fg-error: #ffd0c4;
+  --bass-toggle-on-highlight--border-strong: #ffffff;
+  --bass-toggle-on-highlight--border-line: #ffffff47;
+  --bass-toggle-on-highlight--shadow-floating: 0px 24px 48px -12px #000000b3;
+  --bass-toggle-on-highlight--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-highlight-state-hover--bg: rgb(42 12 20 / 88%);
+  --bass-toggle-on-highlight-state-hover--image: none;
+  --bass-toggle-on-highlight-state-selected--bg: #ffffff;
+  --bass-toggle-on-highlight-state-selected--image: none;
+  --bass-toggle-on-highlight-state-selected--fg-strong: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-muted: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-accent: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-success: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-error: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--border-strong: #ffffff;
+  --bass-toggle-on-highlight-state-selected--border-line: #ffffff;
+  --bass-toggle-on-highlight-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-highlight-state-disabled--image: none;
+  --bass-toggle-on-highlight-state-disabled--fg-strong: #ffffffa6;
   --bass-base-primary--on-primary-bg: var(--bass-accent-primary--bg);
   --bass-base-primary--on-primary-hover: var(--bass-accent-primary--hover);
   --bass-base-primary--on-primary-image: var(--bass-accent-primary--image);
@@ -548,6 +956,21 @@
   --bass-accent-primary--on-primary-image: var(--bass-contrast-primary--image);
   --bass-accent-primary--on-primary-hover-image: var(--bass-contrast-primary--hover-image);
   --bass-accent-primary--on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-toggle-on-base--on-primary-bg: var(--bass-accent-primary--bg);
+  --bass-toggle-on-base--on-primary-hover: var(--bass-accent-primary--hover);
+  --bass-toggle-on-base--on-primary-image: var(--bass-accent-primary--image);
+  --bass-toggle-on-base--on-primary-hover-image: var(--bass-accent-primary--hover-image);
+  --bass-toggle-on-base--on-primary-fg: var(--bass-accent-primary--fg-strong);
+  --bass-toggle-on-contrast--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-contrast--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-contrast--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-contrast--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-contrast--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-accent--on-primary-bg: var(--bass-contrast-primary--bg);
+  --bass-toggle-on-accent--on-primary-hover: var(--bass-contrast-primary--hover);
+  --bass-toggle-on-accent--on-primary-image: var(--bass-contrast-primary--image);
+  --bass-toggle-on-accent--on-primary-hover-image: var(--bass-contrast-primary--hover-image);
+  --bass-toggle-on-accent--on-primary-fg: var(--bass-contrast-primary--fg-strong);
 }
 
 [data-theme="colorblind"] {
@@ -566,6 +989,9 @@
   --bass-base-primary--border-line: #e9e9e9;
   --bass-base-primary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-base-primary--shadow-raised: 0 0 #0000;
+  --bass-base-primary-state-disabled--bg: #ffffff38;
+  --bass-base-primary-state-disabled--image: none;
+  --bass-base-primary-state-disabled--fg-strong: #ffffffa6;
   --bass-base-secondary--bg: #f6f6f6;
   --bass-base-secondary--image: none;
   --bass-base-secondary--hover: #ededed;
@@ -579,6 +1005,9 @@
   --bass-base-secondary--border-line: #e4e4e4;
   --bass-base-secondary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-base-secondary--shadow-raised: 0 0 #0000;
+  --bass-base-secondary-state-disabled--bg: #f6f6f6;
+  --bass-base-secondary-state-disabled--image: none;
+  --bass-base-secondary-state-disabled--fg-strong: #2c2c2c;
   --bass-base-tertiary--bg: #ececec;
   --bass-base-tertiary--image: none;
   --bass-base-tertiary--hover: #e2e2e2;
@@ -605,6 +1034,9 @@
   --bass-contrast-primary--border-line: #474747;
   --bass-contrast-primary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-contrast-primary--shadow-raised: 0 0 #0000;
+  --bass-contrast-primary-state-disabled--bg: #dedede;
+  --bass-contrast-primary-state-disabled--image: none;
+  --bass-contrast-primary-state-disabled--fg-strong: #8a8a8a;
   --bass-contrast-secondary--bg: #3a3a3a;
   --bass-contrast-secondary--image: none;
   --bass-contrast-secondary--hover: #444444;
@@ -631,6 +1063,9 @@
   --bass-accent-primary--border-line: #3d72bd;
   --bass-accent-primary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-accent-primary--shadow-raised: 0 0 #0000;
+  --bass-accent-primary-state-disabled--bg: #174a94;
+  --bass-accent-primary-state-disabled--image: none;
+  --bass-accent-primary-state-disabled--fg-strong: #ffffff;
   --bass-accent-secondary--bg: #ecf1f8;
   --bass-accent-secondary--image: none;
   --bass-accent-secondary--hover: #ffffff;
@@ -644,6 +1079,9 @@
   --bass-accent-secondary--border-line: #cfdcee;
   --bass-accent-secondary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-accent-secondary--shadow-raised: 0 0 #0000;
+  --bass-accent-secondary-state-disabled--bg: #ecf1f8;
+  --bass-accent-secondary-state-disabled--image: none;
+  --bass-accent-secondary-state-disabled--fg-strong: #2c2c2c;
   --bass-signal-error--bg: #ffe1e5;
   --bass-signal-error--image: none;
   --bass-signal-error--hover: #ffeef0;
@@ -701,6 +1139,117 @@
   --bass-highlight-tertiary--border-line: #06203d;
   --bass-highlight-tertiary--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
   --bass-highlight-tertiary--shadow-raised: 0 0 #0000;
+  --bass-highlight-tertiary-state-disabled--bg: #ffffff38;
+  --bass-highlight-tertiary-state-disabled--image: none;
+  --bass-highlight-tertiary-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-base--bg: #ffffff;
+  --bass-toggle-on-base--image: none;
+  --bass-toggle-on-base--hover: #ffffff;
+  --bass-toggle-on-base--hover-image: none;
+  --bass-toggle-on-base--fg-strong: #2c2c2c;
+  --bass-toggle-on-base--fg-muted: #6b6b6b;
+  --bass-toggle-on-base--fg-accent: #174a94;
+  --bass-toggle-on-base--fg-success: #006d85;
+  --bass-toggle-on-base--fg-error: #b04a00;
+  --bass-toggle-on-base--border-strong: #2c2c2c;
+  --bass-toggle-on-base--border-line: #e9e9e9;
+  --bass-toggle-on-base--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-base--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-base-state-hover--bg: #efefef;
+  --bass-toggle-on-base-state-hover--image: none;
+  --bass-toggle-on-base-state-selected--bg: #dfe9f6;
+  --bass-toggle-on-base-state-selected--image: none;
+  --bass-toggle-on-base-state-selected--fg-strong: #174a94;
+  --bass-toggle-on-base-state-selected--fg-muted: #174a94;
+  --bass-toggle-on-base-state-selected--fg-accent: #174a94;
+  --bass-toggle-on-base-state-selected--fg-success: #174a94;
+  --bass-toggle-on-base-state-selected--fg-error: #174a94;
+  --bass-toggle-on-base-state-selected--border-strong: #174a94;
+  --bass-toggle-on-base-state-selected--border-line: #174a94;
+  --bass-toggle-on-base-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-base-state-disabled--image: none;
+  --bass-toggle-on-base-state-disabled--fg-strong: #ffffffa6;
+  --bass-toggle-on-contrast--bg: #2c2c2c;
+  --bass-toggle-on-contrast--image: none;
+  --bass-toggle-on-contrast--hover: #2c2c2c;
+  --bass-toggle-on-contrast--hover-image: none;
+  --bass-toggle-on-contrast--fg-strong: #ffffff;
+  --bass-toggle-on-contrast--fg-muted: #b4b4b4;
+  --bass-toggle-on-contrast--fg-accent: #9cc4f7;
+  --bass-toggle-on-contrast--fg-success: #7fd6e8;
+  --bass-toggle-on-contrast--fg-error: #ffab6b;
+  --bass-toggle-on-contrast--border-strong: #ffffff;
+  --bass-toggle-on-contrast--border-line: #474747;
+  --bass-toggle-on-contrast--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-contrast--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-contrast-state-hover--bg: #414141;
+  --bass-toggle-on-contrast-state-hover--image: none;
+  --bass-toggle-on-contrast-state-selected--bg: #9cc4f7;
+  --bass-toggle-on-contrast-state-selected--image: none;
+  --bass-toggle-on-contrast-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-contrast-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-contrast-state-selected--border-strong: #9cc4f7;
+  --bass-toggle-on-contrast-state-selected--border-line: #9cc4f7;
+  --bass-toggle-on-contrast-state-disabled--bg: #dedede;
+  --bass-toggle-on-contrast-state-disabled--image: none;
+  --bass-toggle-on-contrast-state-disabled--fg-strong: #8a8a8a;
+  --bass-toggle-on-accent--bg: #174a94;
+  --bass-toggle-on-accent--image: none;
+  --bass-toggle-on-accent--hover: #174a94;
+  --bass-toggle-on-accent--hover-image: none;
+  --bass-toggle-on-accent--fg-strong: #ffffff;
+  --bass-toggle-on-accent--fg-muted: #c3d3ea;
+  --bass-toggle-on-accent--fg-accent: #f2d3a2;
+  --bass-toggle-on-accent--fg-success: #8fe0f0;
+  --bass-toggle-on-accent--fg-error: #ffc6a3;
+  --bass-toggle-on-accent--border-strong: #ffffff;
+  --bass-toggle-on-accent--border-line: #3d72bd;
+  --bass-toggle-on-accent--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-accent--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-accent-state-hover--bg: #1b51a0;
+  --bass-toggle-on-accent-state-hover--image: none;
+  --bass-toggle-on-accent-state-selected--bg: #9cc4f7;
+  --bass-toggle-on-accent-state-selected--image: none;
+  --bass-toggle-on-accent-state-selected--fg-strong: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-muted: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-accent: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-success: #1d1012;
+  --bass-toggle-on-accent-state-selected--fg-error: #1d1012;
+  --bass-toggle-on-accent-state-selected--border-strong: #9cc4f7;
+  --bass-toggle-on-accent-state-selected--border-line: #9cc4f7;
+  --bass-toggle-on-accent-state-disabled--bg: #174a94;
+  --bass-toggle-on-accent-state-disabled--image: none;
+  --bass-toggle-on-accent-state-disabled--fg-strong: #ffffff;
+  --bass-toggle-on-highlight--bg: rgb(6 20 56 / 74%);
+  --bass-toggle-on-highlight--image: none;
+  --bass-toggle-on-highlight--hover: rgb(6 20 56 / 74%);
+  --bass-toggle-on-highlight--hover-image: none;
+  --bass-toggle-on-highlight--fg-strong: #ffffff;
+  --bass-toggle-on-highlight--fg-muted: #d6e8ff;
+  --bass-toggle-on-highlight--fg-accent: #ffd9a0;
+  --bass-toggle-on-highlight--fg-success: #a5ecf7;
+  --bass-toggle-on-highlight--fg-error: #ffd0b0;
+  --bass-toggle-on-highlight--border-strong: #ffffff;
+  --bass-toggle-on-highlight--border-line: #ffffff47;
+  --bass-toggle-on-highlight--shadow-floating: 0px 1px 2px 0px #0000000a, 0px 18px 40px -12px #0000001a;
+  --bass-toggle-on-highlight--shadow-raised: 0 0 #0000;
+  --bass-toggle-on-highlight-state-hover--bg: rgb(42 12 20 / 88%);
+  --bass-toggle-on-highlight-state-hover--image: none;
+  --bass-toggle-on-highlight-state-selected--bg: #ffffff;
+  --bass-toggle-on-highlight-state-selected--image: none;
+  --bass-toggle-on-highlight-state-selected--fg-strong: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-muted: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-accent: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-success: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--fg-error: #2a0f14;
+  --bass-toggle-on-highlight-state-selected--border-strong: #ffffff;
+  --bass-toggle-on-highlight-state-selected--border-line: #ffffff;
+  --bass-toggle-on-highlight-state-disabled--bg: #ffffff38;
+  --bass-toggle-on-highlight-state-disabled--image: none;
+  --bass-toggle-on-highlight-state-disabled--fg-strong: #ffffffa6;
   --bass-base-primary--on-primary-bg: var(--bass-contrast-primary--bg);
   --bass-base-primary--on-primary-hover: var(--bass-contrast-primary--hover);
   --bass-base-primary--on-primary-image: var(--bass-contrast-primary--image);
@@ -731,6 +1280,21 @@
   --bass-accent-primary--on-primary-image: var(--bass-base-primary--image);
   --bass-accent-primary--on-primary-hover-image: var(--bass-base-primary--hover-image);
   --bass-accent-primary--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-base--on-primary-bg: var(--bass-contrast-primary--bg);
+  --bass-toggle-on-base--on-primary-hover: var(--bass-contrast-primary--hover);
+  --bass-toggle-on-base--on-primary-image: var(--bass-contrast-primary--image);
+  --bass-toggle-on-base--on-primary-hover-image: var(--bass-contrast-primary--hover-image);
+  --bass-toggle-on-base--on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-toggle-on-contrast--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-contrast--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-contrast--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-contrast--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-contrast--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-accent--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-accent--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-accent--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-accent--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-accent--on-primary-fg: var(--bass-base-primary--fg-strong);
 }
 
 [data-theme="neobrutal"] {
@@ -749,6 +1313,9 @@
   --bass-base-primary--border-line: #ffffff;
   --bass-base-primary--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
   --bass-base-primary--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-base-primary-state-disabled--bg: #0d0a082e;
+  --bass-base-primary-state-disabled--image: none;
+  --bass-base-primary-state-disabled--fg-strong: #0d0a0899;
   --bass-base-secondary--bg: #1fffa3;
   --bass-base-secondary--image: none;
   --bass-base-secondary--hover: #7dffc9;
@@ -762,6 +1329,9 @@
   --bass-base-secondary--border-line: #0d0a08;
   --bass-base-secondary--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
   --bass-base-secondary--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-base-secondary-state-disabled--bg: #ffffff40;
+  --bass-base-secondary-state-disabled--image: none;
+  --bass-base-secondary-state-disabled--fg-strong: #ffffffbf;
   --bass-base-tertiary--bg: #ffffff;
   --bass-base-tertiary--image: none;
   --bass-base-tertiary--hover: #e4e8ff;
@@ -788,6 +1358,9 @@
   --bass-contrast-primary--border-line: #ffffff;
   --bass-contrast-primary--shadow-floating: 0px 0px 0px 3px #ffffff, 11px 11px 0px 3px #ffe600;
   --bass-contrast-primary--shadow-raised: 0px 0px 0px 2px #ffffff, 6px 6px 0px 2px #0a2bff;
+  --bass-contrast-primary-state-disabled--bg: #0d0a082e;
+  --bass-contrast-primary-state-disabled--image: none;
+  --bass-contrast-primary-state-disabled--fg-strong: #0d0a0899;
   --bass-contrast-secondary--bg: #2a2622;
   --bass-contrast-secondary--image: none;
   --bass-contrast-secondary--hover: #3a3530;
@@ -814,6 +1387,9 @@
   --bass-accent-primary--border-line: #0d0a08;
   --bass-accent-primary--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
   --bass-accent-primary--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-accent-primary-state-disabled--bg: #0d0a082e;
+  --bass-accent-primary-state-disabled--image: none;
+  --bass-accent-primary-state-disabled--fg-strong: #0d0a0899;
   --bass-accent-secondary--bg: #ffe600;
   --bass-accent-secondary--image: none;
   --bass-accent-secondary--hover: #fff066;
@@ -827,6 +1403,9 @@
   --bass-accent-secondary--border-line: #0d0a08;
   --bass-accent-secondary--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
   --bass-accent-secondary--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-accent-secondary-state-disabled--bg: #ffffff40;
+  --bass-accent-secondary-state-disabled--image: none;
+  --bass-accent-secondary-state-disabled--fg-strong: #ffffffbf;
   --bass-signal-error--bg: #ff6b2c;
   --bass-signal-error--image: none;
   --bass-signal-error--hover: #ff8a57;
@@ -884,6 +1463,117 @@
   --bass-highlight-tertiary--border-line: #ffffff;
   --bass-highlight-tertiary--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
   --bass-highlight-tertiary--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-highlight-tertiary-state-disabled--bg: #0d0a082e;
+  --bass-highlight-tertiary-state-disabled--image: none;
+  --bass-highlight-tertiary-state-disabled--fg-strong: #0d0a0899;
+  --bass-toggle-on-base--bg: #ffffff;
+  --bass-toggle-on-base--image: none;
+  --bass-toggle-on-base--hover: #ffffff;
+  --bass-toggle-on-base--hover-image: none;
+  --bass-toggle-on-base--fg-strong: #0d0a08;
+  --bass-toggle-on-base--fg-muted: #4a4a4a;
+  --bass-toggle-on-base--fg-accent: #0a2bff;
+  --bass-toggle-on-base--fg-success: #00703f;
+  --bass-toggle-on-base--fg-error: #c4001d;
+  --bass-toggle-on-base--border-strong: #0d0a08;
+  --bass-toggle-on-base--border-line: #0d0a08;
+  --bass-toggle-on-base--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
+  --bass-toggle-on-base--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-toggle-on-base-state-hover--bg: #dfe4ff;
+  --bass-toggle-on-base-state-hover--image: none;
+  --bass-toggle-on-base-state-selected--bg: #0d0a08;
+  --bass-toggle-on-base-state-selected--image: none;
+  --bass-toggle-on-base-state-selected--fg-strong: #ffffff;
+  --bass-toggle-on-base-state-selected--fg-muted: #ffffff;
+  --bass-toggle-on-base-state-selected--fg-accent: #ffffff;
+  --bass-toggle-on-base-state-selected--fg-success: #ffffff;
+  --bass-toggle-on-base-state-selected--fg-error: #ffffff;
+  --bass-toggle-on-base-state-selected--border-strong: #0d0a08;
+  --bass-toggle-on-base-state-selected--border-line: #0d0a08;
+  --bass-toggle-on-base-state-disabled--bg: #ffffff;
+  --bass-toggle-on-base-state-disabled--image: none;
+  --bass-toggle-on-base-state-disabled--fg-strong: #0d0a08;
+  --bass-toggle-on-contrast--bg: #0d0a08;
+  --bass-toggle-on-contrast--image: none;
+  --bass-toggle-on-contrast--hover: #0d0a08;
+  --bass-toggle-on-contrast--hover-image: none;
+  --bass-toggle-on-contrast--fg-strong: #ffffff;
+  --bass-toggle-on-contrast--fg-muted: #c9c5c1;
+  --bass-toggle-on-contrast--fg-accent: #ff4df0;
+  --bass-toggle-on-contrast--fg-success: #1fffa3;
+  --bass-toggle-on-contrast--fg-error: #ff8f5c;
+  --bass-toggle-on-contrast--border-strong: #ffffff;
+  --bass-toggle-on-contrast--border-line: #ffffff;
+  --bass-toggle-on-contrast--shadow-floating: 0px 0px 0px 3px #ffffff, 11px 11px 0px 3px #ffe600;
+  --bass-toggle-on-contrast--shadow-raised: 0px 0px 0px 2px #ffffff, 6px 6px 0px 2px #0a2bff;
+  --bass-toggle-on-contrast-state-hover--bg: #38332e;
+  --bass-toggle-on-contrast-state-hover--image: none;
+  --bass-toggle-on-contrast-state-selected--bg: #ffffff;
+  --bass-toggle-on-contrast-state-selected--image: none;
+  --bass-toggle-on-contrast-state-selected--fg-strong: #0d0a08;
+  --bass-toggle-on-contrast-state-selected--fg-muted: #0d0a08;
+  --bass-toggle-on-contrast-state-selected--fg-accent: #0d0a08;
+  --bass-toggle-on-contrast-state-selected--fg-success: #0d0a08;
+  --bass-toggle-on-contrast-state-selected--fg-error: #0d0a08;
+  --bass-toggle-on-contrast-state-selected--border-strong: #ffffff;
+  --bass-toggle-on-contrast-state-selected--border-line: #ffffff;
+  --bass-toggle-on-contrast-state-disabled--bg: #0d0a082e;
+  --bass-toggle-on-contrast-state-disabled--image: none;
+  --bass-toggle-on-contrast-state-disabled--fg-strong: #0d0a0899;
+  --bass-toggle-on-accent--bg: #ff4df0;
+  --bass-toggle-on-accent--image: none;
+  --bass-toggle-on-accent--hover: #ff4df0;
+  --bass-toggle-on-accent--hover-image: none;
+  --bass-toggle-on-accent--fg-strong: #0d0a08;
+  --bass-toggle-on-accent--fg-muted: #3d0038;
+  --bass-toggle-on-accent--fg-accent: #1500a8;
+  --bass-toggle-on-accent--fg-success: #00331c;
+  --bass-toggle-on-accent--fg-error: #5c0008;
+  --bass-toggle-on-accent--border-strong: #0d0a08;
+  --bass-toggle-on-accent--border-line: #0d0a08;
+  --bass-toggle-on-accent--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
+  --bass-toggle-on-accent--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-toggle-on-accent-state-hover--bg: #ff7af4;
+  --bass-toggle-on-accent-state-hover--image: none;
+  --bass-toggle-on-accent-state-selected--bg: #0d0a08;
+  --bass-toggle-on-accent-state-selected--image: none;
+  --bass-toggle-on-accent-state-selected--fg-strong: #ffffff;
+  --bass-toggle-on-accent-state-selected--fg-muted: #ffffff;
+  --bass-toggle-on-accent-state-selected--fg-accent: #ffffff;
+  --bass-toggle-on-accent-state-selected--fg-success: #ffffff;
+  --bass-toggle-on-accent-state-selected--fg-error: #ffffff;
+  --bass-toggle-on-accent-state-selected--border-strong: #0d0a08;
+  --bass-toggle-on-accent-state-selected--border-line: #0d0a08;
+  --bass-toggle-on-accent-state-disabled--bg: #0d0a082e;
+  --bass-toggle-on-accent-state-disabled--image: none;
+  --bass-toggle-on-accent-state-disabled--fg-strong: #0d0a0899;
+  --bass-toggle-on-highlight--bg: #ffffffe0;
+  --bass-toggle-on-highlight--image: none;
+  --bass-toggle-on-highlight--hover: #ffffffe0;
+  --bass-toggle-on-highlight--hover-image: none;
+  --bass-toggle-on-highlight--fg-strong: #0d0a08;
+  --bass-toggle-on-highlight--fg-muted: #3a1a2e;
+  --bass-toggle-on-highlight--fg-accent: #1500a8;
+  --bass-toggle-on-highlight--fg-success: #003318;
+  --bass-toggle-on-highlight--fg-error: #6b000c;
+  --bass-toggle-on-highlight--border-strong: #0d0a08;
+  --bass-toggle-on-highlight--border-line: #0d0a08;
+  --bass-toggle-on-highlight--shadow-floating: 0px 0px 0px 3px #0d0a08, 11px 11px 0px 3px #ff4df0;
+  --bass-toggle-on-highlight--shadow-raised: 0px 0px 0px 2px #0d0a08, 6px 6px 0px 2px #0d0a08;
+  --bass-toggle-on-highlight-state-hover--bg: #ffffff;
+  --bass-toggle-on-highlight-state-hover--image: none;
+  --bass-toggle-on-highlight-state-selected--bg: #0d0a08;
+  --bass-toggle-on-highlight-state-selected--image: none;
+  --bass-toggle-on-highlight-state-selected--fg-strong: #ffffff;
+  --bass-toggle-on-highlight-state-selected--fg-muted: #ffffff;
+  --bass-toggle-on-highlight-state-selected--fg-accent: #ffffff;
+  --bass-toggle-on-highlight-state-selected--fg-success: #ffffff;
+  --bass-toggle-on-highlight-state-selected--fg-error: #ffffff;
+  --bass-toggle-on-highlight-state-selected--border-strong: #0d0a08;
+  --bass-toggle-on-highlight-state-selected--border-line: #0d0a08;
+  --bass-toggle-on-highlight-state-disabled--bg: #ffffffe0;
+  --bass-toggle-on-highlight-state-disabled--image: none;
+  --bass-toggle-on-highlight-state-disabled--fg-strong: #0d0a08;
   --bass-base-primary--on-primary-bg: var(--bass-accent-secondary--bg);
   --bass-base-primary--on-primary-hover: var(--bass-accent-secondary--hover);
   --bass-base-primary--on-primary-image: var(--bass-accent-secondary--image);
@@ -914,6 +1604,21 @@
   --bass-accent-primary--on-primary-image: var(--bass-base-primary--image);
   --bass-accent-primary--on-primary-hover-image: var(--bass-base-primary--hover-image);
   --bass-accent-primary--on-primary-fg: var(--bass-base-primary--fg-strong);
+  --bass-toggle-on-base--on-primary-bg: var(--bass-accent-primary--bg);
+  --bass-toggle-on-base--on-primary-hover: var(--bass-accent-primary--hover);
+  --bass-toggle-on-base--on-primary-image: var(--bass-accent-primary--image);
+  --bass-toggle-on-base--on-primary-hover-image: var(--bass-accent-primary--hover-image);
+  --bass-toggle-on-base--on-primary-fg: var(--bass-accent-primary--fg-strong);
+  --bass-toggle-on-contrast--on-primary-bg: var(--bass-base-secondary--bg);
+  --bass-toggle-on-contrast--on-primary-hover: var(--bass-base-secondary--hover);
+  --bass-toggle-on-contrast--on-primary-image: var(--bass-base-secondary--image);
+  --bass-toggle-on-contrast--on-primary-hover-image: var(--bass-base-secondary--hover-image);
+  --bass-toggle-on-contrast--on-primary-fg: var(--bass-base-secondary--fg-strong);
+  --bass-toggle-on-accent--on-primary-bg: var(--bass-base-primary--bg);
+  --bass-toggle-on-accent--on-primary-hover: var(--bass-base-primary--hover);
+  --bass-toggle-on-accent--on-primary-image: var(--bass-base-primary--image);
+  --bass-toggle-on-accent--on-primary-hover-image: var(--bass-base-primary--hover-image);
+  --bass-toggle-on-accent--on-primary-fg: var(--bass-base-primary--fg-strong);
 }
 
 @property --bass-ring { syntax: "*"; inherits: false; }
@@ -926,7 +1631,13 @@
   --bass-on-primary-image: var(--bass-base-primary--on-primary-image);
   --bass-on-primary-hover-image: var(--bass-base-primary--on-primary-hover-image);
   --bass-on-primary-fg: var(--bass-base-primary--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
   --bass-surface: base-primary;
+  --bass-state: none;
   --bass-hover: var(--bass-base-primary--hover);
   --bass-hover-image: var(--bass-base-primary--hover-image);
   --bass-fg-strong: var(--bass-base-primary--fg-strong);
@@ -938,6 +1649,7 @@
   --bass-border-line: var(--bass-base-primary--border-line);
   background-color: var(--bass-base-primary--bg);
   background-image: var(--bass-base-primary--image);
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-base-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-base-primary-state-disabled--bg); --bass-hover-image: var(--bass-base-primary-state-disabled--image); background-color: var(--bass-base-primary-state-disabled--bg); background-image: var(--bass-base-primary-state-disabled--image); }
   color: var(--bass-fg-strong);
 }
 
@@ -947,7 +1659,13 @@
   --bass-on-primary-image: var(--bass-base-secondary--on-primary-image);
   --bass-on-primary-hover-image: var(--bass-base-secondary--on-primary-hover-image);
   --bass-on-primary-fg: var(--bass-base-secondary--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
   --bass-surface: base-secondary;
+  --bass-state: none;
   --bass-hover: var(--bass-base-secondary--hover);
   --bass-hover-image: var(--bass-base-secondary--hover-image);
   --bass-fg-strong: var(--bass-base-secondary--fg-strong);
@@ -959,6 +1677,7 @@
   --bass-border-line: var(--bass-base-secondary--border-line);
   background-color: var(--bass-base-secondary--bg);
   background-image: var(--bass-base-secondary--image);
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-base-secondary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-base-secondary-state-disabled--bg); --bass-hover-image: var(--bass-base-secondary-state-disabled--image); background-color: var(--bass-base-secondary-state-disabled--bg); background-image: var(--bass-base-secondary-state-disabled--image); }
   color: var(--bass-fg-strong);
 }
 
@@ -968,7 +1687,13 @@
   --bass-on-primary-image: var(--bass-base-tertiary--on-primary-image);
   --bass-on-primary-hover-image: var(--bass-base-tertiary--on-primary-hover-image);
   --bass-on-primary-fg: var(--bass-base-tertiary--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
   --bass-surface: base-tertiary;
+  --bass-state: none;
   --bass-hover: var(--bass-base-tertiary--hover);
   --bass-hover-image: var(--bass-base-tertiary--hover-image);
   --bass-fg-strong: var(--bass-base-tertiary--fg-strong);
@@ -989,7 +1714,13 @@
   --bass-on-primary-image: var(--bass-contrast-primary--on-primary-image);
   --bass-on-primary-hover-image: var(--bass-contrast-primary--on-primary-hover-image);
   --bass-on-primary-fg: var(--bass-contrast-primary--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-contrast--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-contrast--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-contrast--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-contrast--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-contrast--fg-strong);
   --bass-surface: contrast-primary;
+  --bass-state: none;
   --bass-hover: var(--bass-contrast-primary--hover);
   --bass-hover-image: var(--bass-contrast-primary--hover-image);
   --bass-fg-strong: var(--bass-contrast-primary--fg-strong);
@@ -1001,6 +1732,7 @@
   --bass-border-line: var(--bass-contrast-primary--border-line);
   background-color: var(--bass-contrast-primary--bg);
   background-image: var(--bass-contrast-primary--image);
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-contrast-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-contrast-primary-state-disabled--bg); --bass-hover-image: var(--bass-contrast-primary-state-disabled--image); background-color: var(--bass-contrast-primary-state-disabled--bg); background-image: var(--bass-contrast-primary-state-disabled--image); }
   color: var(--bass-fg-strong);
 }
 
@@ -1010,7 +1742,13 @@
   --bass-on-primary-image: var(--bass-contrast-secondary--on-primary-image);
   --bass-on-primary-hover-image: var(--bass-contrast-secondary--on-primary-hover-image);
   --bass-on-primary-fg: var(--bass-contrast-secondary--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-contrast--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-contrast--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-contrast--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-contrast--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-contrast--fg-strong);
   --bass-surface: contrast-secondary;
+  --bass-state: none;
   --bass-hover: var(--bass-contrast-secondary--hover);
   --bass-hover-image: var(--bass-contrast-secondary--hover-image);
   --bass-fg-strong: var(--bass-contrast-secondary--fg-strong);
@@ -1031,7 +1769,13 @@
   --bass-on-primary-image: var(--bass-accent-primary--on-primary-image);
   --bass-on-primary-hover-image: var(--bass-accent-primary--on-primary-hover-image);
   --bass-on-primary-fg: var(--bass-accent-primary--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-accent--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-accent--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-accent--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-accent--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-accent--fg-strong);
   --bass-surface: accent-primary;
+  --bass-state: none;
   --bass-hover: var(--bass-accent-primary--hover);
   --bass-hover-image: var(--bass-accent-primary--hover-image);
   --bass-fg-strong: var(--bass-accent-primary--fg-strong);
@@ -1043,6 +1787,7 @@
   --bass-border-line: var(--bass-accent-primary--border-line);
   background-color: var(--bass-accent-primary--bg);
   background-image: var(--bass-accent-primary--image);
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-accent-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-accent-primary-state-disabled--bg); --bass-hover-image: var(--bass-accent-primary-state-disabled--image); background-color: var(--bass-accent-primary-state-disabled--bg); background-image: var(--bass-accent-primary-state-disabled--image); }
   color: var(--bass-fg-strong);
 }
 
@@ -1052,7 +1797,13 @@
   --bass-on-primary-image: var(--bass-contrast-primary--image);
   --bass-on-primary-hover-image: var(--bass-contrast-primary--hover-image);
   --bass-on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
   --bass-surface: accent-secondary;
+  --bass-state: none;
   --bass-hover: var(--bass-accent-secondary--hover);
   --bass-hover-image: var(--bass-accent-secondary--hover-image);
   --bass-fg-strong: var(--bass-accent-secondary--fg-strong);
@@ -1064,6 +1815,7 @@
   --bass-border-line: var(--bass-accent-secondary--border-line);
   background-color: var(--bass-accent-secondary--bg);
   background-image: var(--bass-accent-secondary--image);
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-accent-secondary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-accent-secondary-state-disabled--bg); --bass-hover-image: var(--bass-accent-secondary-state-disabled--image); background-color: var(--bass-accent-secondary-state-disabled--bg); background-image: var(--bass-accent-secondary-state-disabled--image); }
   color: var(--bass-fg-strong);
 }
 
@@ -1073,7 +1825,13 @@
   --bass-on-primary-image: var(--bass-contrast-primary--image);
   --bass-on-primary-hover-image: var(--bass-contrast-primary--hover-image);
   --bass-on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
   --bass-surface: signal-error;
+  --bass-state: none;
   --bass-hover: var(--bass-signal-error--hover);
   --bass-hover-image: var(--bass-signal-error--hover-image);
   --bass-fg-strong: var(--bass-signal-error--fg-strong);
@@ -1094,7 +1852,13 @@
   --bass-on-primary-image: var(--bass-highlight-tertiary--image);
   --bass-on-primary-hover-image: var(--bass-highlight-tertiary--hover-image);
   --bass-on-primary-fg: var(--bass-highlight-tertiary--fg-strong);
+  --bass-on-toggle-bg: var(--bass-toggle-on-highlight--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-highlight--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-highlight--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-highlight--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-highlight--fg-strong);
   --bass-surface: highlight-primary;
+  --bass-state: none;
   --bass-hover: var(--bass-highlight-primary--hover);
   --bass-hover-image: var(--bass-highlight-primary--hover-image);
   --bass-fg-strong: var(--bass-highlight-primary--fg-strong);
@@ -1115,7 +1879,13 @@
   --bass-on-primary-image: var(--bass-highlight-tertiary--image);
   --bass-on-primary-hover-image: var(--bass-highlight-tertiary--hover-image);
   --bass-on-primary-fg: var(--bass-highlight-tertiary--fg-strong);
+  --bass-on-toggle-bg: var(--bass-toggle-on-highlight--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-highlight--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-highlight--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-highlight--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-highlight--fg-strong);
   --bass-surface: highlight-secondary;
+  --bass-state: none;
   --bass-hover: var(--bass-highlight-secondary--hover);
   --bass-hover-image: var(--bass-highlight-secondary--hover-image);
   --bass-fg-strong: var(--bass-highlight-secondary--fg-strong);
@@ -1136,7 +1906,13 @@
   --bass-on-primary-image: var(--bass-contrast-primary--image);
   --bass-on-primary-hover-image: var(--bass-contrast-primary--hover-image);
   --bass-on-primary-fg: var(--bass-contrast-primary--fg-strong);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
   --bass-surface: highlight-tertiary;
+  --bass-state: none;
   --bass-hover: var(--bass-highlight-tertiary--hover);
   --bass-hover-image: var(--bass-highlight-tertiary--hover-image);
   --bass-fg-strong: var(--bass-highlight-tertiary--fg-strong);
@@ -1148,11 +1924,133 @@
   --bass-border-line: var(--bass-highlight-tertiary--border-line);
   background-color: var(--bass-highlight-tertiary--bg);
   background-image: var(--bass-highlight-tertiary--image);
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-highlight-tertiary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-highlight-tertiary-state-disabled--bg); --bass-hover-image: var(--bass-highlight-tertiary-state-disabled--image); background-color: var(--bass-highlight-tertiary-state-disabled--bg); background-image: var(--bass-highlight-tertiary-state-disabled--image); }
+  color: var(--bass-fg-strong);
+}
+
+.bg-toggle-on-base {
+  --bass-on-primary-bg: var(--bass-toggle-on-base--on-primary-bg);
+  --bass-on-primary-hover: var(--bass-toggle-on-base--on-primary-hover);
+  --bass-on-primary-image: var(--bass-toggle-on-base--on-primary-image);
+  --bass-on-primary-hover-image: var(--bass-toggle-on-base--on-primary-hover-image);
+  --bass-on-primary-fg: var(--bass-toggle-on-base--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-base--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-base--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-base--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-base--fg-strong);
+  --bass-surface: toggle-on-base;
+  --bass-state: none;
+  --bass-hover: var(--bass-toggle-on-base--hover);
+  --bass-hover-image: var(--bass-toggle-on-base--hover-image);
+  --bass-fg-strong: var(--bass-toggle-on-base--fg-strong);
+  --bass-fg-muted: var(--bass-toggle-on-base--fg-muted);
+  --bass-fg-accent: var(--bass-toggle-on-base--fg-accent);
+  --bass-fg-success: var(--bass-toggle-on-base--fg-success);
+  --bass-fg-error: var(--bass-toggle-on-base--fg-error);
+  --bass-border-strong: var(--bass-toggle-on-base--border-strong);
+  --bass-border-line: var(--bass-toggle-on-base--border-line);
+  background-color: var(--bass-toggle-on-base--bg);
+  background-image: var(--bass-toggle-on-base--image);
+  &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-base-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-base-state-hover--image); background-color: var(--bass-toggle-on-base-state-hover--bg); background-image: var(--bass-toggle-on-base-state-hover--image); }
+  &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-base-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-base-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-base-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-base-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-base-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-base-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-base-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-base-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-base-state-selected--image); background-color: var(--bass-toggle-on-base-state-selected--bg); background-image: var(--bass-toggle-on-base-state-selected--image); }
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-base-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-base-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-base-state-disabled--image); background-color: var(--bass-toggle-on-base-state-disabled--bg); background-image: var(--bass-toggle-on-base-state-disabled--image); }
+  color: var(--bass-fg-strong);
+}
+
+.bg-toggle-on-contrast {
+  --bass-on-primary-bg: var(--bass-toggle-on-contrast--on-primary-bg);
+  --bass-on-primary-hover: var(--bass-toggle-on-contrast--on-primary-hover);
+  --bass-on-primary-image: var(--bass-toggle-on-contrast--on-primary-image);
+  --bass-on-primary-hover-image: var(--bass-toggle-on-contrast--on-primary-hover-image);
+  --bass-on-primary-fg: var(--bass-toggle-on-contrast--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-contrast--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-contrast--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-contrast--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-contrast--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-contrast--fg-strong);
+  --bass-surface: toggle-on-contrast;
+  --bass-state: none;
+  --bass-hover: var(--bass-toggle-on-contrast--hover);
+  --bass-hover-image: var(--bass-toggle-on-contrast--hover-image);
+  --bass-fg-strong: var(--bass-toggle-on-contrast--fg-strong);
+  --bass-fg-muted: var(--bass-toggle-on-contrast--fg-muted);
+  --bass-fg-accent: var(--bass-toggle-on-contrast--fg-accent);
+  --bass-fg-success: var(--bass-toggle-on-contrast--fg-success);
+  --bass-fg-error: var(--bass-toggle-on-contrast--fg-error);
+  --bass-border-strong: var(--bass-toggle-on-contrast--border-strong);
+  --bass-border-line: var(--bass-toggle-on-contrast--border-line);
+  background-color: var(--bass-toggle-on-contrast--bg);
+  background-image: var(--bass-toggle-on-contrast--image);
+  &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-contrast-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-contrast-state-hover--image); background-color: var(--bass-toggle-on-contrast-state-hover--bg); background-image: var(--bass-toggle-on-contrast-state-hover--image); }
+  &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-contrast-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-contrast-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-contrast-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-contrast-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-contrast-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-contrast-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-contrast-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-contrast-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-contrast-state-selected--image); background-color: var(--bass-toggle-on-contrast-state-selected--bg); background-image: var(--bass-toggle-on-contrast-state-selected--image); }
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-contrast-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-contrast-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-contrast-state-disabled--image); background-color: var(--bass-toggle-on-contrast-state-disabled--bg); background-image: var(--bass-toggle-on-contrast-state-disabled--image); }
+  color: var(--bass-fg-strong);
+}
+
+.bg-toggle-on-accent {
+  --bass-on-primary-bg: var(--bass-toggle-on-accent--on-primary-bg);
+  --bass-on-primary-hover: var(--bass-toggle-on-accent--on-primary-hover);
+  --bass-on-primary-image: var(--bass-toggle-on-accent--on-primary-image);
+  --bass-on-primary-hover-image: var(--bass-toggle-on-accent--on-primary-hover-image);
+  --bass-on-primary-fg: var(--bass-toggle-on-accent--on-primary-fg);
+  --bass-on-toggle-bg: var(--bass-toggle-on-accent--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-accent--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-accent--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-accent--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-accent--fg-strong);
+  --bass-surface: toggle-on-accent;
+  --bass-state: none;
+  --bass-hover: var(--bass-toggle-on-accent--hover);
+  --bass-hover-image: var(--bass-toggle-on-accent--hover-image);
+  --bass-fg-strong: var(--bass-toggle-on-accent--fg-strong);
+  --bass-fg-muted: var(--bass-toggle-on-accent--fg-muted);
+  --bass-fg-accent: var(--bass-toggle-on-accent--fg-accent);
+  --bass-fg-success: var(--bass-toggle-on-accent--fg-success);
+  --bass-fg-error: var(--bass-toggle-on-accent--fg-error);
+  --bass-border-strong: var(--bass-toggle-on-accent--border-strong);
+  --bass-border-line: var(--bass-toggle-on-accent--border-line);
+  background-color: var(--bass-toggle-on-accent--bg);
+  background-image: var(--bass-toggle-on-accent--image);
+  &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-accent-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-accent-state-hover--image); background-color: var(--bass-toggle-on-accent-state-hover--bg); background-image: var(--bass-toggle-on-accent-state-hover--image); }
+  &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-accent-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-accent-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-accent-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-accent-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-accent-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-accent-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-accent-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-accent-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-accent-state-selected--image); background-color: var(--bass-toggle-on-accent-state-selected--bg); background-image: var(--bass-toggle-on-accent-state-selected--image); }
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-accent-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-accent-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-accent-state-disabled--image); background-color: var(--bass-toggle-on-accent-state-disabled--bg); background-image: var(--bass-toggle-on-accent-state-disabled--image); }
+  color: var(--bass-fg-strong);
+}
+
+.bg-toggle-on-highlight {
+  --bass-on-primary-bg: var(--bass-highlight-tertiary--bg);
+  --bass-on-primary-hover: var(--bass-highlight-tertiary--hover);
+  --bass-on-primary-image: var(--bass-highlight-tertiary--image);
+  --bass-on-primary-hover-image: var(--bass-highlight-tertiary--hover-image);
+  --bass-on-primary-fg: var(--bass-highlight-tertiary--fg-strong);
+  --bass-on-toggle-bg: var(--bass-toggle-on-highlight--bg);
+  --bass-on-toggle-hover: var(--bass-toggle-on-highlight--hover);
+  --bass-on-toggle-image: var(--bass-toggle-on-highlight--image);
+  --bass-on-toggle-hover-image: var(--bass-toggle-on-highlight--hover-image);
+  --bass-on-toggle-fg: var(--bass-toggle-on-highlight--fg-strong);
+  --bass-surface: toggle-on-highlight;
+  --bass-state: none;
+  --bass-hover: var(--bass-toggle-on-highlight--hover);
+  --bass-hover-image: var(--bass-toggle-on-highlight--hover-image);
+  --bass-fg-strong: var(--bass-toggle-on-highlight--fg-strong);
+  --bass-fg-muted: var(--bass-toggle-on-highlight--fg-muted);
+  --bass-fg-accent: var(--bass-toggle-on-highlight--fg-accent);
+  --bass-fg-success: var(--bass-toggle-on-highlight--fg-success);
+  --bass-fg-error: var(--bass-toggle-on-highlight--fg-error);
+  --bass-border-strong: var(--bass-toggle-on-highlight--border-strong);
+  --bass-border-line: var(--bass-toggle-on-highlight--border-line);
+  background-color: var(--bass-toggle-on-highlight--bg);
+  background-image: var(--bass-toggle-on-highlight--image);
+  &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-highlight-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-highlight-state-hover--image); background-color: var(--bass-toggle-on-highlight-state-hover--bg); background-image: var(--bass-toggle-on-highlight-state-hover--image); }
+  &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-highlight-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-highlight-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-highlight-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-highlight-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-highlight-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-highlight-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-highlight-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-highlight-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-highlight-state-selected--image); background-color: var(--bass-toggle-on-highlight-state-selected--bg); background-image: var(--bass-toggle-on-highlight-state-selected--image); }
+  &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-highlight-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-highlight-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-highlight-state-disabled--image); background-color: var(--bass-toggle-on-highlight-state-disabled--bg); background-image: var(--bass-toggle-on-highlight-state-disabled--image); }
   color: var(--bass-fg-strong);
 }
 
 .bg-action-primary {
   --bass-surface: contrast-primary;
+  --bass-state: none;
   --bass-hover: var(--bass-on-primary-hover, var(--bass-contrast-primary--hover));
   --bass-hover-image: var(--bass-on-primary-hover-image, var(--bass-contrast-primary--hover-image));
   --bass-fg-strong: var(--bass-on-primary-fg, var(--bass-contrast-primary--fg-strong));
@@ -1165,12 +2063,35 @@
   background-color: var(--bass-on-primary-bg, var(--bass-contrast-primary--bg));
   background-image: var(--bass-on-primary-image, var(--bass-contrast-primary--image));
   color: var(--bass-fg-strong);
-  @container (style(--bass-surface: base-primary) and style(--bass-mode: light)) or (style(--bass-surface: base-primary) and style(--bass-mode: colorblind)) or (style(--bass-surface: base-secondary) and style(--bass-mode: light)) or (style(--bass-surface: base-secondary) and style(--bass-mode: colorblind)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: light)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: colorblind)) or (style(--bass-surface: accent-primary) and style(--bass-mode: dark)) or style(--bass-surface: accent-secondary) or style(--bass-surface: signal-error) or style(--bass-surface: highlight-tertiary) { --bass-surface: contrast-primary; --bass-hover: var(--bass-contrast-primary--hover); --bass-hover-image: var(--bass-contrast-primary--hover-image); --bass-fg-strong: var(--bass-contrast-primary--fg-strong); --bass-fg-muted: var(--bass-contrast-primary--fg-muted); --bass-fg-accent: var(--bass-contrast-primary--fg-accent); --bass-fg-success: var(--bass-contrast-primary--fg-success); --bass-fg-error: var(--bass-contrast-primary--fg-error); --bass-border-strong: var(--bass-contrast-primary--border-strong); --bass-border-line: var(--bass-contrast-primary--border-line); background-color: var(--bass-contrast-primary--bg); background-image: var(--bass-contrast-primary--image); }
-  @container (style(--bass-surface: base-primary) and style(--bass-mode: dark)) or (style(--bass-surface: base-secondary) and style(--bass-mode: dark)) or (style(--bass-surface: base-secondary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: dark)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: neobrutal)) { --bass-surface: accent-primary; --bass-hover: var(--bass-accent-primary--hover); --bass-hover-image: var(--bass-accent-primary--hover-image); --bass-fg-strong: var(--bass-accent-primary--fg-strong); --bass-fg-muted: var(--bass-accent-primary--fg-muted); --bass-fg-accent: var(--bass-accent-primary--fg-accent); --bass-fg-success: var(--bass-accent-primary--fg-success); --bass-fg-error: var(--bass-accent-primary--fg-error); --bass-border-strong: var(--bass-accent-primary--border-strong); --bass-border-line: var(--bass-accent-primary--border-line); background-color: var(--bass-accent-primary--bg); background-image: var(--bass-accent-primary--image); }
-  @container (style(--bass-surface: base-primary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: neobrutal)) { --bass-surface: accent-secondary; --bass-hover: var(--bass-accent-secondary--hover); --bass-hover-image: var(--bass-accent-secondary--hover-image); --bass-fg-strong: var(--bass-accent-secondary--fg-strong); --bass-fg-muted: var(--bass-accent-secondary--fg-muted); --bass-fg-accent: var(--bass-accent-secondary--fg-accent); --bass-fg-success: var(--bass-accent-secondary--fg-success); --bass-fg-error: var(--bass-accent-secondary--fg-error); --bass-border-strong: var(--bass-accent-secondary--border-strong); --bass-border-line: var(--bass-accent-secondary--border-line); background-color: var(--bass-accent-secondary--bg); background-image: var(--bass-accent-secondary--image); }
-  @container (style(--bass-surface: contrast-primary) and style(--bass-mode: light)) or (style(--bass-surface: contrast-primary) and style(--bass-mode: dark)) or (style(--bass-surface: contrast-primary) and style(--bass-mode: colorblind)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: light)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: dark)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: colorblind)) or (style(--bass-surface: accent-primary) and style(--bass-mode: light)) or (style(--bass-surface: accent-primary) and style(--bass-mode: colorblind)) or (style(--bass-surface: accent-primary) and style(--bass-mode: neobrutal)) { --bass-surface: base-primary; --bass-hover: var(--bass-base-primary--hover); --bass-hover-image: var(--bass-base-primary--hover-image); --bass-fg-strong: var(--bass-base-primary--fg-strong); --bass-fg-muted: var(--bass-base-primary--fg-muted); --bass-fg-accent: var(--bass-base-primary--fg-accent); --bass-fg-success: var(--bass-base-primary--fg-success); --bass-fg-error: var(--bass-base-primary--fg-error); --bass-border-strong: var(--bass-base-primary--border-strong); --bass-border-line: var(--bass-base-primary--border-line); background-color: var(--bass-base-primary--bg); background-image: var(--bass-base-primary--image); }
-  @container (style(--bass-surface: contrast-primary) and style(--bass-mode: neobrutal)) { --bass-surface: base-secondary; --bass-hover: var(--bass-base-secondary--hover); --bass-hover-image: var(--bass-base-secondary--hover-image); --bass-fg-strong: var(--bass-base-secondary--fg-strong); --bass-fg-muted: var(--bass-base-secondary--fg-muted); --bass-fg-accent: var(--bass-base-secondary--fg-accent); --bass-fg-success: var(--bass-base-secondary--fg-success); --bass-fg-error: var(--bass-base-secondary--fg-error); --bass-border-strong: var(--bass-base-secondary--border-strong); --bass-border-line: var(--bass-base-secondary--border-line); background-color: var(--bass-base-secondary--bg); background-image: var(--bass-base-secondary--image); }
-  @container style(--bass-surface: highlight-primary) or style(--bass-surface: highlight-secondary) { --bass-surface: highlight-tertiary; --bass-hover: var(--bass-highlight-tertiary--hover); --bass-hover-image: var(--bass-highlight-tertiary--hover-image); --bass-fg-strong: var(--bass-highlight-tertiary--fg-strong); --bass-fg-muted: var(--bass-highlight-tertiary--fg-muted); --bass-fg-accent: var(--bass-highlight-tertiary--fg-accent); --bass-fg-success: var(--bass-highlight-tertiary--fg-success); --bass-fg-error: var(--bass-highlight-tertiary--fg-error); --bass-border-strong: var(--bass-highlight-tertiary--border-strong); --bass-border-line: var(--bass-highlight-tertiary--border-line); background-color: var(--bass-highlight-tertiary--bg); background-image: var(--bass-highlight-tertiary--image); }
+  @container not style(--bass-surface) { &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-contrast-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-contrast-primary-state-disabled--bg); --bass-hover-image: var(--bass-contrast-primary-state-disabled--image); background-color: var(--bass-contrast-primary-state-disabled--bg); background-image: var(--bass-contrast-primary-state-disabled--image); } }
+  @container (style(--bass-surface: base-primary) and style(--bass-mode: light)) or (style(--bass-surface: base-primary) and style(--bass-mode: colorblind)) or (style(--bass-surface: base-secondary) and style(--bass-mode: light)) or (style(--bass-surface: base-secondary) and style(--bass-mode: colorblind)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: light)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: colorblind)) or (style(--bass-surface: accent-primary) and style(--bass-mode: dark)) or style(--bass-surface: accent-secondary) or style(--bass-surface: signal-error) or style(--bass-surface: highlight-tertiary) or (style(--bass-surface: toggle-on-base) and style(--bass-mode: light)) or (style(--bass-surface: toggle-on-base) and style(--bass-mode: colorblind)) or (style(--bass-surface: toggle-on-accent) and style(--bass-mode: dark)) { --bass-surface: contrast-primary; --bass-state: none; --bass-hover: var(--bass-contrast-primary--hover); --bass-hover-image: var(--bass-contrast-primary--hover-image); --bass-fg-strong: var(--bass-contrast-primary--fg-strong); --bass-fg-muted: var(--bass-contrast-primary--fg-muted); --bass-fg-accent: var(--bass-contrast-primary--fg-accent); --bass-fg-success: var(--bass-contrast-primary--fg-success); --bass-fg-error: var(--bass-contrast-primary--fg-error); --bass-border-strong: var(--bass-contrast-primary--border-strong); --bass-border-line: var(--bass-contrast-primary--border-line); background-color: var(--bass-contrast-primary--bg); background-image: var(--bass-contrast-primary--image); &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-contrast-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-contrast-primary-state-disabled--bg); --bass-hover-image: var(--bass-contrast-primary-state-disabled--image); background-color: var(--bass-contrast-primary-state-disabled--bg); background-image: var(--bass-contrast-primary-state-disabled--image); } }
+  @container (style(--bass-surface: base-primary) and style(--bass-mode: dark)) or (style(--bass-surface: base-secondary) and style(--bass-mode: dark)) or (style(--bass-surface: base-secondary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: dark)) or (style(--bass-surface: base-tertiary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: toggle-on-base) and style(--bass-mode: dark)) or (style(--bass-surface: toggle-on-base) and style(--bass-mode: neobrutal)) { --bass-surface: accent-primary; --bass-state: none; --bass-hover: var(--bass-accent-primary--hover); --bass-hover-image: var(--bass-accent-primary--hover-image); --bass-fg-strong: var(--bass-accent-primary--fg-strong); --bass-fg-muted: var(--bass-accent-primary--fg-muted); --bass-fg-accent: var(--bass-accent-primary--fg-accent); --bass-fg-success: var(--bass-accent-primary--fg-success); --bass-fg-error: var(--bass-accent-primary--fg-error); --bass-border-strong: var(--bass-accent-primary--border-strong); --bass-border-line: var(--bass-accent-primary--border-line); background-color: var(--bass-accent-primary--bg); background-image: var(--bass-accent-primary--image); &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-accent-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-accent-primary-state-disabled--bg); --bass-hover-image: var(--bass-accent-primary-state-disabled--image); background-color: var(--bass-accent-primary-state-disabled--bg); background-image: var(--bass-accent-primary-state-disabled--image); } }
+  @container (style(--bass-surface: base-primary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: neobrutal)) { --bass-surface: accent-secondary; --bass-state: none; --bass-hover: var(--bass-accent-secondary--hover); --bass-hover-image: var(--bass-accent-secondary--hover-image); --bass-fg-strong: var(--bass-accent-secondary--fg-strong); --bass-fg-muted: var(--bass-accent-secondary--fg-muted); --bass-fg-accent: var(--bass-accent-secondary--fg-accent); --bass-fg-success: var(--bass-accent-secondary--fg-success); --bass-fg-error: var(--bass-accent-secondary--fg-error); --bass-border-strong: var(--bass-accent-secondary--border-strong); --bass-border-line: var(--bass-accent-secondary--border-line); background-color: var(--bass-accent-secondary--bg); background-image: var(--bass-accent-secondary--image); &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-accent-secondary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-accent-secondary-state-disabled--bg); --bass-hover-image: var(--bass-accent-secondary-state-disabled--image); background-color: var(--bass-accent-secondary-state-disabled--bg); background-image: var(--bass-accent-secondary-state-disabled--image); } }
+  @container (style(--bass-surface: contrast-primary) and style(--bass-mode: light)) or (style(--bass-surface: contrast-primary) and style(--bass-mode: dark)) or (style(--bass-surface: contrast-primary) and style(--bass-mode: colorblind)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: light)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: dark)) or (style(--bass-surface: contrast-secondary) and style(--bass-mode: colorblind)) or (style(--bass-surface: accent-primary) and style(--bass-mode: light)) or (style(--bass-surface: accent-primary) and style(--bass-mode: colorblind)) or (style(--bass-surface: accent-primary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: toggle-on-contrast) and style(--bass-mode: light)) or (style(--bass-surface: toggle-on-contrast) and style(--bass-mode: dark)) or (style(--bass-surface: toggle-on-contrast) and style(--bass-mode: colorblind)) or (style(--bass-surface: toggle-on-accent) and style(--bass-mode: light)) or (style(--bass-surface: toggle-on-accent) and style(--bass-mode: colorblind)) or (style(--bass-surface: toggle-on-accent) and style(--bass-mode: neobrutal)) { --bass-surface: base-primary; --bass-state: none; --bass-hover: var(--bass-base-primary--hover); --bass-hover-image: var(--bass-base-primary--hover-image); --bass-fg-strong: var(--bass-base-primary--fg-strong); --bass-fg-muted: var(--bass-base-primary--fg-muted); --bass-fg-accent: var(--bass-base-primary--fg-accent); --bass-fg-success: var(--bass-base-primary--fg-success); --bass-fg-error: var(--bass-base-primary--fg-error); --bass-border-strong: var(--bass-base-primary--border-strong); --bass-border-line: var(--bass-base-primary--border-line); background-color: var(--bass-base-primary--bg); background-image: var(--bass-base-primary--image); &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-base-primary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-base-primary-state-disabled--bg); --bass-hover-image: var(--bass-base-primary-state-disabled--image); background-color: var(--bass-base-primary-state-disabled--bg); background-image: var(--bass-base-primary-state-disabled--image); } }
+  @container (style(--bass-surface: contrast-primary) and style(--bass-mode: neobrutal)) or (style(--bass-surface: toggle-on-contrast) and style(--bass-mode: neobrutal)) { --bass-surface: base-secondary; --bass-state: none; --bass-hover: var(--bass-base-secondary--hover); --bass-hover-image: var(--bass-base-secondary--hover-image); --bass-fg-strong: var(--bass-base-secondary--fg-strong); --bass-fg-muted: var(--bass-base-secondary--fg-muted); --bass-fg-accent: var(--bass-base-secondary--fg-accent); --bass-fg-success: var(--bass-base-secondary--fg-success); --bass-fg-error: var(--bass-base-secondary--fg-error); --bass-border-strong: var(--bass-base-secondary--border-strong); --bass-border-line: var(--bass-base-secondary--border-line); background-color: var(--bass-base-secondary--bg); background-image: var(--bass-base-secondary--image); &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-base-secondary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-base-secondary-state-disabled--bg); --bass-hover-image: var(--bass-base-secondary-state-disabled--image); background-color: var(--bass-base-secondary-state-disabled--bg); background-image: var(--bass-base-secondary-state-disabled--image); } }
+  @container style(--bass-surface: highlight-primary) or style(--bass-surface: highlight-secondary) or style(--bass-surface: toggle-on-highlight) { --bass-surface: highlight-tertiary; --bass-state: none; --bass-hover: var(--bass-highlight-tertiary--hover); --bass-hover-image: var(--bass-highlight-tertiary--hover-image); --bass-fg-strong: var(--bass-highlight-tertiary--fg-strong); --bass-fg-muted: var(--bass-highlight-tertiary--fg-muted); --bass-fg-accent: var(--bass-highlight-tertiary--fg-accent); --bass-fg-success: var(--bass-highlight-tertiary--fg-success); --bass-fg-error: var(--bass-highlight-tertiary--fg-error); --bass-border-strong: var(--bass-highlight-tertiary--border-strong); --bass-border-line: var(--bass-highlight-tertiary--border-line); background-color: var(--bass-highlight-tertiary--bg); background-image: var(--bass-highlight-tertiary--image); &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-highlight-tertiary-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-highlight-tertiary-state-disabled--bg); --bass-hover-image: var(--bass-highlight-tertiary-state-disabled--image); background-color: var(--bass-highlight-tertiary-state-disabled--bg); background-image: var(--bass-highlight-tertiary-state-disabled--image); } }
+}
+
+.bg-action-toggle {
+  --bass-surface: toggle-on-base;
+  --bass-state: none;
+  --bass-hover: var(--bass-on-toggle-hover, var(--bass-toggle-on-base--hover));
+  --bass-hover-image: var(--bass-on-toggle-hover-image, var(--bass-toggle-on-base--hover-image));
+  --bass-fg-strong: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  --bass-fg-muted: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  --bass-fg-accent: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  --bass-fg-success: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  --bass-fg-error: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  --bass-border-strong: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  --bass-border-line: var(--bass-on-toggle-fg, var(--bass-toggle-on-base--fg-strong));
+  background-color: var(--bass-on-toggle-bg, var(--bass-toggle-on-base--bg));
+  background-image: var(--bass-on-toggle-image, var(--bass-toggle-on-base--image));
+  color: var(--bass-fg-strong);
+  @container not style(--bass-surface) { &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-base-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-base-state-hover--image); background-color: var(--bass-toggle-on-base-state-hover--bg); background-image: var(--bass-toggle-on-base-state-hover--image); } &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-base-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-base-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-base-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-base-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-base-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-base-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-base-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-base-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-base-state-selected--image); background-color: var(--bass-toggle-on-base-state-selected--bg); background-image: var(--bass-toggle-on-base-state-selected--image); } &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-base-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-base-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-base-state-disabled--image); background-color: var(--bass-toggle-on-base-state-disabled--bg); background-image: var(--bass-toggle-on-base-state-disabled--image); } }
+  @container style(--bass-surface: base-primary) or style(--bass-surface: base-secondary) or style(--bass-surface: base-tertiary) or style(--bass-surface: accent-secondary) or style(--bass-surface: signal-error) or style(--bass-surface: highlight-tertiary) or style(--bass-surface: toggle-on-base) { --bass-surface: toggle-on-base; --bass-state: none; --bass-hover: var(--bass-toggle-on-base--hover); --bass-hover-image: var(--bass-toggle-on-base--hover-image); --bass-fg-strong: var(--bass-toggle-on-base--fg-strong); --bass-fg-muted: var(--bass-toggle-on-base--fg-muted); --bass-fg-accent: var(--bass-toggle-on-base--fg-accent); --bass-fg-success: var(--bass-toggle-on-base--fg-success); --bass-fg-error: var(--bass-toggle-on-base--fg-error); --bass-border-strong: var(--bass-toggle-on-base--border-strong); --bass-border-line: var(--bass-toggle-on-base--border-line); background-color: var(--bass-toggle-on-base--bg); background-image: var(--bass-toggle-on-base--image); &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-base-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-base-state-hover--image); background-color: var(--bass-toggle-on-base-state-hover--bg); background-image: var(--bass-toggle-on-base-state-hover--image); } &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-base-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-base-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-base-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-base-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-base-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-base-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-base-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-base-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-base-state-selected--image); background-color: var(--bass-toggle-on-base-state-selected--bg); background-image: var(--bass-toggle-on-base-state-selected--image); } &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-base-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-base-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-base-state-disabled--image); background-color: var(--bass-toggle-on-base-state-disabled--bg); background-image: var(--bass-toggle-on-base-state-disabled--image); } }
+  @container style(--bass-surface: contrast-primary) or style(--bass-surface: contrast-secondary) or style(--bass-surface: toggle-on-contrast) { --bass-surface: toggle-on-contrast; --bass-state: none; --bass-hover: var(--bass-toggle-on-contrast--hover); --bass-hover-image: var(--bass-toggle-on-contrast--hover-image); --bass-fg-strong: var(--bass-toggle-on-contrast--fg-strong); --bass-fg-muted: var(--bass-toggle-on-contrast--fg-muted); --bass-fg-accent: var(--bass-toggle-on-contrast--fg-accent); --bass-fg-success: var(--bass-toggle-on-contrast--fg-success); --bass-fg-error: var(--bass-toggle-on-contrast--fg-error); --bass-border-strong: var(--bass-toggle-on-contrast--border-strong); --bass-border-line: var(--bass-toggle-on-contrast--border-line); background-color: var(--bass-toggle-on-contrast--bg); background-image: var(--bass-toggle-on-contrast--image); &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-contrast-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-contrast-state-hover--image); background-color: var(--bass-toggle-on-contrast-state-hover--bg); background-image: var(--bass-toggle-on-contrast-state-hover--image); } &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-contrast-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-contrast-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-contrast-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-contrast-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-contrast-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-contrast-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-contrast-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-contrast-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-contrast-state-selected--image); background-color: var(--bass-toggle-on-contrast-state-selected--bg); background-image: var(--bass-toggle-on-contrast-state-selected--image); } &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-contrast-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-contrast-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-contrast-state-disabled--image); background-color: var(--bass-toggle-on-contrast-state-disabled--bg); background-image: var(--bass-toggle-on-contrast-state-disabled--image); } }
+  @container style(--bass-surface: accent-primary) or style(--bass-surface: toggle-on-accent) { --bass-surface: toggle-on-accent; --bass-state: none; --bass-hover: var(--bass-toggle-on-accent--hover); --bass-hover-image: var(--bass-toggle-on-accent--hover-image); --bass-fg-strong: var(--bass-toggle-on-accent--fg-strong); --bass-fg-muted: var(--bass-toggle-on-accent--fg-muted); --bass-fg-accent: var(--bass-toggle-on-accent--fg-accent); --bass-fg-success: var(--bass-toggle-on-accent--fg-success); --bass-fg-error: var(--bass-toggle-on-accent--fg-error); --bass-border-strong: var(--bass-toggle-on-accent--border-strong); --bass-border-line: var(--bass-toggle-on-accent--border-line); background-color: var(--bass-toggle-on-accent--bg); background-image: var(--bass-toggle-on-accent--image); &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-accent-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-accent-state-hover--image); background-color: var(--bass-toggle-on-accent-state-hover--bg); background-image: var(--bass-toggle-on-accent-state-hover--image); } &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-accent-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-accent-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-accent-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-accent-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-accent-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-accent-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-accent-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-accent-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-accent-state-selected--image); background-color: var(--bass-toggle-on-accent-state-selected--bg); background-image: var(--bass-toggle-on-accent-state-selected--image); } &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-accent-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-accent-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-accent-state-disabled--image); background-color: var(--bass-toggle-on-accent-state-disabled--bg); background-image: var(--bass-toggle-on-accent-state-disabled--image); } }
+  @container style(--bass-surface: highlight-primary) or style(--bass-surface: highlight-secondary) or style(--bass-surface: toggle-on-highlight) { --bass-surface: toggle-on-highlight; --bass-state: none; --bass-hover: var(--bass-toggle-on-highlight--hover); --bass-hover-image: var(--bass-toggle-on-highlight--hover-image); --bass-fg-strong: var(--bass-toggle-on-highlight--fg-strong); --bass-fg-muted: var(--bass-toggle-on-highlight--fg-muted); --bass-fg-accent: var(--bass-toggle-on-highlight--fg-accent); --bass-fg-success: var(--bass-toggle-on-highlight--fg-success); --bass-fg-error: var(--bass-toggle-on-highlight--fg-error); --bass-border-strong: var(--bass-toggle-on-highlight--border-strong); --bass-border-line: var(--bass-toggle-on-highlight--border-line); background-color: var(--bass-toggle-on-highlight--bg); background-image: var(--bass-toggle-on-highlight--image); &:where(:is(:hover, :active):not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled))) { --bass-state: hover; --bass-hover: var(--bass-toggle-on-highlight-state-hover--bg); --bass-hover-image: var(--bass-toggle-on-highlight-state-hover--image); background-color: var(--bass-toggle-on-highlight-state-hover--bg); background-image: var(--bass-toggle-on-highlight-state-hover--image); } &:where([aria-selected=true], [aria-checked=true], [aria-pressed=true], [aria-current]:not([aria-current=false]), [data-state=active], [data-state=checked], [data-state=on], :checked, :has(> :is(input, textarea, select):checked)) { --bass-fg-strong: var(--bass-toggle-on-highlight-state-selected--fg-strong); --bass-fg-muted: var(--bass-toggle-on-highlight-state-selected--fg-muted); --bass-fg-accent: var(--bass-toggle-on-highlight-state-selected--fg-accent); --bass-fg-success: var(--bass-toggle-on-highlight-state-selected--fg-success); --bass-fg-error: var(--bass-toggle-on-highlight-state-selected--fg-error); --bass-border-strong: var(--bass-toggle-on-highlight-state-selected--border-strong); --bass-border-line: var(--bass-toggle-on-highlight-state-selected--border-line); --bass-state: selected; --bass-hover: var(--bass-toggle-on-highlight-state-selected--bg); --bass-hover-image: var(--bass-toggle-on-highlight-state-selected--image); background-color: var(--bass-toggle-on-highlight-state-selected--bg); background-image: var(--bass-toggle-on-highlight-state-selected--image); } &:where(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { --bass-fg-strong: var(--bass-toggle-on-highlight-state-disabled--fg-strong); --bass-state: disabled; --bass-hover: var(--bass-toggle-on-highlight-state-disabled--bg); --bass-hover-image: var(--bass-toggle-on-highlight-state-disabled--image); background-color: var(--bass-toggle-on-highlight-state-disabled--bg); background-image: var(--bass-toggle-on-highlight-state-disabled--image); } }
 }
 
 .fg-strong {
@@ -1215,6 +2136,10 @@
   @container style(--bass-surface: highlight-primary) { --bass-shadow: var(--bass-highlight-primary--shadow-floating); }
   @container style(--bass-surface: highlight-secondary) { --bass-shadow: var(--bass-highlight-secondary--shadow-floating); }
   @container style(--bass-surface: highlight-tertiary) { --bass-shadow: var(--bass-highlight-tertiary--shadow-floating); }
+  @container style(--bass-surface: toggle-on-base) { --bass-shadow: var(--bass-toggle-on-base--shadow-floating); }
+  @container style(--bass-surface: toggle-on-contrast) { --bass-shadow: var(--bass-toggle-on-contrast--shadow-floating); }
+  @container style(--bass-surface: toggle-on-accent) { --bass-shadow: var(--bass-toggle-on-accent--shadow-floating); }
+  @container style(--bass-surface: toggle-on-highlight) { --bass-shadow: var(--bass-toggle-on-highlight--shadow-floating); }
 }
 
 .shadow-raised {
@@ -1231,10 +2156,14 @@
   @container style(--bass-surface: highlight-primary) { --bass-shadow: var(--bass-highlight-primary--shadow-raised); }
   @container style(--bass-surface: highlight-secondary) { --bass-shadow: var(--bass-highlight-secondary--shadow-raised); }
   @container style(--bass-surface: highlight-tertiary) { --bass-shadow: var(--bass-highlight-tertiary--shadow-raised); }
+  @container style(--bass-surface: toggle-on-base) { --bass-shadow: var(--bass-toggle-on-base--shadow-raised); }
+  @container style(--bass-surface: toggle-on-contrast) { --bass-shadow: var(--bass-toggle-on-contrast--shadow-raised); }
+  @container style(--bass-surface: toggle-on-accent) { --bass-shadow: var(--bass-toggle-on-accent--shadow-raised); }
+  @container style(--bass-surface: toggle-on-highlight) { --bass-shadow: var(--bass-toggle-on-highlight--shadow-raised); }
 }
 
 .hoverable {
-  &:hover { background-color: var(--bass-hover); background-image: var(--bass-hover-image); }
+  &:hover:not(:disabled, [aria-disabled=true], :has(> :is(input, textarea, select):disabled)) { background-color: var(--bass-hover); background-image: var(--bass-hover-image); }
 }
 
 .ring-outer {
@@ -1251,19 +2180,63 @@
   @container style(--bass-surface: highlight-primary) { --bass-ring: 0 0 0 2px var(--bass-highlight-primary--bg); }
   @container style(--bass-surface: highlight-secondary) { --bass-ring: 0 0 0 2px var(--bass-highlight-secondary--bg); }
   @container style(--bass-surface: highlight-tertiary) { --bass-ring: 0 0 0 2px var(--bass-highlight-tertiary--bg); }
+  @container style(--bass-surface: toggle-on-base) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-base--bg); }
+  @container style(--bass-surface: toggle-on-contrast) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-contrast--bg); }
+  @container style(--bass-surface: toggle-on-accent) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-accent--bg); }
+  @container style(--bass-surface: toggle-on-highlight) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-highlight--bg); }
+  @container (style(--bass-surface: base-primary) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-base-primary-state-disabled--bg); }
+  @container (style(--bass-surface: base-secondary) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-base-secondary-state-disabled--bg); }
+  @container (style(--bass-surface: contrast-primary) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-contrast-primary-state-disabled--bg); }
+  @container (style(--bass-surface: accent-primary) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-accent-primary-state-disabled--bg); }
+  @container (style(--bass-surface: accent-secondary) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-accent-secondary-state-disabled--bg); }
+  @container (style(--bass-surface: highlight-tertiary) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-highlight-tertiary-state-disabled--bg); }
+  @container (style(--bass-surface: toggle-on-base) and style(--bass-state: hover)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-base-state-hover--bg); }
+  @container (style(--bass-surface: toggle-on-base) and style(--bass-state: selected)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-base-state-selected--bg); }
+  @container (style(--bass-surface: toggle-on-base) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-base-state-disabled--bg); }
+  @container (style(--bass-surface: toggle-on-contrast) and style(--bass-state: hover)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-contrast-state-hover--bg); }
+  @container (style(--bass-surface: toggle-on-contrast) and style(--bass-state: selected)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-contrast-state-selected--bg); }
+  @container (style(--bass-surface: toggle-on-contrast) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-contrast-state-disabled--bg); }
+  @container (style(--bass-surface: toggle-on-accent) and style(--bass-state: hover)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-accent-state-hover--bg); }
+  @container (style(--bass-surface: toggle-on-accent) and style(--bass-state: selected)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-accent-state-selected--bg); }
+  @container (style(--bass-surface: toggle-on-accent) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-accent-state-disabled--bg); }
+  @container (style(--bass-surface: toggle-on-highlight) and style(--bass-state: hover)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-highlight-state-hover--bg); }
+  @container (style(--bass-surface: toggle-on-highlight) and style(--bass-state: selected)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-highlight-state-selected--bg); }
+  @container (style(--bass-surface: toggle-on-highlight) and style(--bass-state: disabled)) { --bass-ring: 0 0 0 2px var(--bass-toggle-on-highlight-state-disabled--bg); }
 }
 
 .focus-ring {
-  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  @container style(--bass-surface: base-primary) { &:focus-visible { outline-color: var(--bass-base-primary--fg-strong); } }
-  @container style(--bass-surface: base-secondary) { &:focus-visible { outline-color: var(--bass-base-secondary--fg-strong); } }
-  @container style(--bass-surface: base-tertiary) { &:focus-visible { outline-color: var(--bass-base-tertiary--fg-strong); } }
-  @container style(--bass-surface: contrast-primary) { &:focus-visible { outline-color: var(--bass-contrast-primary--fg-strong); } }
-  @container style(--bass-surface: contrast-secondary) { &:focus-visible { outline-color: var(--bass-contrast-secondary--fg-strong); } }
-  @container style(--bass-surface: accent-primary) { &:focus-visible { outline-color: var(--bass-accent-primary--fg-strong); } }
-  @container style(--bass-surface: accent-secondary) { &:focus-visible { outline-color: var(--bass-accent-secondary--fg-strong); } }
-  @container style(--bass-surface: signal-error) { &:focus-visible { outline-color: var(--bass-signal-error--fg-strong); } }
-  @container style(--bass-surface: highlight-primary) { &:focus-visible { outline-color: var(--bass-highlight-primary--fg-strong); } }
-  @container style(--bass-surface: highlight-secondary) { &:focus-visible { outline-color: var(--bass-highlight-secondary--fg-strong); } }
-  @container style(--bass-surface: highlight-tertiary) { &:focus-visible { outline-color: var(--bass-highlight-tertiary--fg-strong); } }
+  &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline: 2px solid currentColor; outline-offset: 2px; }
+  @container style(--bass-surface: base-primary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-base-primary--fg-strong); } }
+  @container style(--bass-surface: base-secondary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-base-secondary--fg-strong); } }
+  @container style(--bass-surface: base-tertiary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-base-tertiary--fg-strong); } }
+  @container style(--bass-surface: contrast-primary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-contrast-primary--fg-strong); } }
+  @container style(--bass-surface: contrast-secondary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-contrast-secondary--fg-strong); } }
+  @container style(--bass-surface: accent-primary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-accent-primary--fg-strong); } }
+  @container style(--bass-surface: accent-secondary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-accent-secondary--fg-strong); } }
+  @container style(--bass-surface: signal-error) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-signal-error--fg-strong); } }
+  @container style(--bass-surface: highlight-primary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-highlight-primary--fg-strong); } }
+  @container style(--bass-surface: highlight-secondary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-highlight-secondary--fg-strong); } }
+  @container style(--bass-surface: highlight-tertiary) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-highlight-tertiary--fg-strong); } }
+  @container style(--bass-surface: toggle-on-base) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-base--fg-strong); } }
+  @container style(--bass-surface: toggle-on-contrast) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-contrast--fg-strong); } }
+  @container style(--bass-surface: toggle-on-accent) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-accent--fg-strong); } }
+  @container style(--bass-surface: toggle-on-highlight) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-highlight--fg-strong); } }
+  @container (style(--bass-surface: base-primary) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-base-primary-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: base-secondary) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-base-secondary-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: contrast-primary) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-contrast-primary-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: accent-primary) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-accent-primary-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: accent-secondary) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-accent-secondary-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: highlight-tertiary) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-highlight-tertiary-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-base) and style(--bass-state: hover)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-base--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-base) and style(--bass-state: selected)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-base-state-selected--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-base) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-base-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-contrast) and style(--bass-state: hover)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-contrast--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-contrast) and style(--bass-state: selected)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-contrast-state-selected--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-contrast) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-contrast-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-accent) and style(--bass-state: hover)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-accent--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-accent) and style(--bass-state: selected)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-accent-state-selected--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-accent) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-accent-state-disabled--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-highlight) and style(--bass-state: hover)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-highlight--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-highlight) and style(--bass-state: selected)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-highlight-state-selected--fg-strong); } }
+  @container (style(--bass-surface: toggle-on-highlight) and style(--bass-state: disabled)) { &:is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) { outline-color: var(--bass-toggle-on-highlight-state-disabled--fg-strong); } }
 }

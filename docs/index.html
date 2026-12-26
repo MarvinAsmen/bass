@@ -54,7 +54,12 @@
   .row b { font-weight: 600 }
   .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px }
   .buttons button { border-width: 1px; border-style: solid; border-radius: 10px; padding: 11px 16px; font-weight: 600; font-size: 16px; cursor: pointer }
-  .buttons [class*=bg-], .next [class*=bg-], .layer .plain { border-color: transparent }
+  .buttons .bg-action-primary, .next [class*=bg-], .layer .plain { border-color: transparent }
+  .buttons button { transition: background-color .15s, color .15s, border-color .15s }
+  .buttons button:disabled { cursor: not-allowed; box-shadow: none }
+  .states label { display: flex; gap: 9px; align-items: center; font-weight: 600; font-size: 15px }
+  .states input { position: static; opacity: 1; width: 18px; height: 18px; accent-color: var(--bass-base-primary--fg-accent) }
+  .states input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
   .lit { outline: 2px dashed currentColor; outline-offset: 5px }
 
   .panel { border: 1px solid; border-radius: 22px; overflow: hidden; min-width: 0; display: flex; flex-direction: column }
@@ -149,6 +154,7 @@
     <h2>One word changes everything</h2>
     <fieldset class="choice themes"><legend>Theme</legend><div class="bg-base-secondary"></div></fieldset>
     <fieldset class="choice surfaces"><legend>Background</legend></fieldset>
+    <fieldset class="choice states"><legend>State</legend><label><input type="checkbox" id="saved"> Saved</label><label><input type="checkbox" id="soldout"> Sold out</label></fieldset>
     <div class="demo">
       <div id="stage"></div>
       <div class="panel bg-base-secondary border-line shadow-floating">
@@ -185,28 +191,29 @@
   const surfaces = ['base-primary', 'base-secondary', 'contrast-primary', 'accent-primary', 'highlight-primary']
   const roles = { bg: 'background', 'fg-strong': 'text', 'fg-muted': 'muted', 'fg-accent': 'accent', 'fg-success': 'success', 'fg-error': 'error', 'border-line': 'line' }
   const $ = s => document.querySelector(s), root = document.documentElement
-  let surface = surfaces[0], lang = 'HTML'
+  let surface = surfaces[0], lang = 'HTML', saved = false, soldOut = false
 
-  // The card. There is exactly one version of it, and only the surface name is inserted.
+  // The card. There is exactly one version of it, and only the surface name and the states are inserted. No colour depends on them here.
   const card = s => `<article class="stage bg-${s} border-line shadow-floating" data-el="bg">
     <small class="fg-accent" data-el="accent">Tonight, 8 pm</small>
     <h3 data-el="strong">The Low Notes</h3>
     <p class="fg-muted" data-el="muted">Live at the harbour</p>
     <hr class="border-line" data-el="line">
-    <p class="row">Stalls <b class="fg-success" data-el="success">Available</b></p>
+    <p class="row">Stalls ${soldOut ? '<b class="fg-error" data-el="success">Sold out</b>' : '<b class="fg-success" data-el="success">Available</b>'}</p>
     <p class="row">Balcony <b class="fg-error" data-el="error">Sold out</b></p>
     <div class="buttons">
-      <button type="button" class="bg-action-primary shadow-raised hoverable focus-ring" data-el="primary">Get ticket</button>
-      <button type="button" class="border-strong hoverable focus-ring" data-el="outline">Save</button>
+      <button type="button" class="bg-action-primary shadow-raised hoverable focus-ring" data-el="primary"${soldOut ? ' disabled' : ''}>Get ticket</button>
+      <button type="button" class="bg-action-toggle border-strong focus-ring" data-el="outline" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>
     </div>
   </article>`
 
-  // [part of the card, code]. § is where the surface name goes.
-  const code = {
-    HTML: [['bg', '<article class="bg-§ shadow-floating">'], ['accent', '  <small class="fg-accent">Tonight, 8 pm</small>'], ['strong', '  <h3>The Low Notes</h3>'], ['muted', '  <p class="fg-muted">Live at the harbour</p>'], ['line', '  <hr class="border-line">'], ['success', '  <p>Stalls <b class="fg-success">Available</b></p>'], ['error', '  <p>Balcony <b class="fg-error">Sold out</b></p>'], ['primary', '  <button class="bg-action-primary shadow-raised">Get ticket</button>'], ['outline', '  <button class="border-strong">Save</button>'], ['bg', '</article>']],
-    SwiftUI: [['bg', 'VStack {'], ['accent', '  Text("Tonight, 8 pm").foregroundStyle(.fgAccent)'], ['strong', '  Text("The Low Notes")'], ['muted', '  Text("Live at the harbour").foregroundStyle(.fgMuted)'], ['line', '  Rectangle().fill(.borderLine).frame(height: 1)'], ['success', '  HStack { Text("Stalls"); Spacer(); Text("Available").foregroundStyle(.fgSuccess) }'], ['error', '  HStack { Text("Balcony"); Spacer(); Text("Sold out").foregroundStyle(.fgError) }'], ['primary', '  Button("Get ticket") { }.buttonStyle(.bassSurface(.actionPrimary, in: .rect(cornerRadius: 10), shadow: .raised))'], ['outline', '  Button("Save") { }.overlay(RoundedRectangle(cornerRadius: 10).stroke(.borderStrong))'], ['bg', '}.surface(.§, shadow: .floating)']],
-    Compose: [['bg', 'BassSurface(BassSurfaces.§, shadow = BassShadows.floating) { Column {'], ['accent', '  Text("Tonight, 8 pm", color = BassFg.accent)'], ['strong', '  Text("The Low Notes")'], ['muted', '  Text("Live at the harbour", color = BassFg.muted)'], ['line', '  HorizontalDivider(color = BassBorder.line)'], ['success', '  Row { Text("Stalls", Modifier.weight(1f)); Text("Available", color = BassFg.success) }'], ['error', '  Row { Text("Balcony", Modifier.weight(1f)); Text("Sold out", color = BassFg.error) }'], ['primary', '  BassSurface(BassSurfaces.actionPrimary, onClick = { }, shadow = BassShadows.raised) { Text("Get ticket") }'], ['outline', '  BassSurface(onClick = { }, border = { BassBorder.strong }) { Text("Save") }'], ['bg', '} }']],
-  }
+  // [part of the card, code]. § is where the surface name goes, ¤ and the word after it are the state.
+  const mk = (on, text) => on ? `¤${text}¤` : ''
+  const code = () => ({
+    HTML: [['bg', '<article class="bg-§ shadow-floating">'], ['accent', '  <small class="fg-accent">Tonight, 8 pm</small>'], ['strong', '  <h3>The Low Notes</h3>'], ['muted', '  <p class="fg-muted">Live at the harbour</p>'], ['line', '  <hr class="border-line">'], ['success', soldOut ? '  <p>Stalls <b class="fg-error">Sold out</b></p>' : '  <p>Stalls <b class="fg-success">Available</b></p>'], ['error', '  <p>Balcony <b class="fg-error">Sold out</b></p>'], ['primary', `  <button class="bg-action-primary shadow-raised"${mk(soldOut, ' disabled')}>Get ticket</button>`], ['outline', `  <button class="bg-action-toggle border-strong"${mk(saved, ' aria-pressed="true"')}>${saved ? 'Saved' : 'Save'}</button>`], ['bg', '</article>']],
+    SwiftUI: [['bg', 'VStack {'], ['accent', '  Text("Tonight, 8 pm").foregroundStyle(.fgAccent)'], ['strong', '  Text("The Low Notes")'], ['muted', '  Text("Live at the harbour").foregroundStyle(.fgMuted)'], ['line', '  Rectangle().fill(.borderLine).frame(height: 1)'], ['success', `  HStack { Text("Stalls"); Spacer(); ${soldOut ? 'Text("Sold out").foregroundStyle(.fgError)' : 'Text("Available").foregroundStyle(.fgSuccess)'} }`], ['error', '  HStack { Text("Balcony"); Spacer(); Text("Sold out").foregroundStyle(.fgError) }'], ['primary', `  Button("Get ticket") { }.buttonSurface(.actionPrimary, in: .rect(cornerRadius: 10), shadow: .raised)${mk(soldOut, '.disabled(true)')}`], ['outline', `  Button("${saved ? 'Saved' : 'Save'}") { }.buttonSurface(.actionToggle, in: .rect(cornerRadius: 10)${mk(saved, ', selected: true')})`], ['bg', '}.surface(.§, shadow: .floating)']],
+    Compose: [['bg', 'BassSurface(BassSurfaces.§, shadow = BassShadows.floating) { Column {'], ['accent', '  Text("Tonight, 8 pm", color = BassFg.accent)'], ['strong', '  Text("The Low Notes")'], ['muted', '  Text("Live at the harbour", color = BassFg.muted)'], ['line', '  HorizontalDivider(color = BassBorder.line)'], ['success', `  Row { Text("Stalls", Modifier.weight(1f)); ${soldOut ? 'Text("Sold out", color = BassFg.error)' : 'Text("Available", color = BassFg.success)'} }`], ['error', '  Row { Text("Balcony", Modifier.weight(1f)); Text("Sold out", color = BassFg.error) }'], ['primary', `  BassSurface(BassSurfaces.actionPrimary, onClick = { }, shadow = BassShadows.raised${mk(soldOut, ', enabled = false')}) { Text("Get ticket") }`], ['outline', `  BassSurface(BassSurfaces.actionToggle, onClick = { }, border = { BassBorder.strong }${mk(saved, ', selected = true')}) { Text("${saved ? 'Saved' : 'Save'}") }`], ['bg', '} }']],
+  })
   // The same card with its colours written into it once, to fit the white background.
   const fixed = { accent: '#8a2237', strong: '#2c2c2c', muted: '#6b6b6b', line: '#e9e9e9', success: '#1a7048', error: '#c4273b', primary: '#2c2c2c', outline: '#2c2c2c' }
   const plain = [['bg', '<article style="background: §">'], ['accent', `  <small style="color: ${fixed.accent}">Tonight, 8 pm</small>`], ['strong', `  <h3 style="color: ${fixed.strong}">The Low Notes</h3>`], ['muted', `  <p style="color: ${fixed.muted}">Live at the harbour</p>`], ['line', `  <hr style="border-color: ${fixed.line}">`], ['success', `  <p>Stalls <b style="color: ${fixed.success}">Available</b></p>`], ['error', `  <p>Balcony <b style="color: ${fixed.error}">Sold out</b></p>`], ['primary', `  <button style="background: ${fixed.primary}">Get ticket</button>`], ['outline', `  <button style="border-color: ${fixed.outline}">Save</button>`], ['bg', '</article>']]
@@ -218,22 +225,25 @@
     start: 'Pick another background and watch the code.',
     surface: '<b>One word changed in the code.</b> All colours follow.',
     theme: '<b>The code is the same.</b> Only the theme changed.',
+    state: '<b>The code only says the state.</b> The theme knows what it looks like.',
     off: '<b>Nothing follows.</b> Every colour has to be fixed by hand.',
   }
 
   function draw(message) {
-    const off = $('#off').checked, gradient = value('image').includes('gradient'), name = lang === 'HTML' ? surface : surface.replace(/-(.)/g, (_, c) => c.toUpperCase())
+    const off = $('#off').checked; if (off) saved = soldOut = false
+    $('#saved').checked = saved; $('#soldout').checked = soldOut
+    const gradient = value('image').includes('gradient'), name = lang === 'HTML' ? surface : surface.replace(/-(.)/g, (_, c) => c.toUpperCase())
     $('#stage').innerHTML = card(surface)
     if (off) $('#stage').firstElementChild.style.color = fixed.strong
     if (off) for (const e of $('#stage').querySelectorAll('[data-el]')) {
       const f = fixed[e.dataset.el]; if (!f) continue
       if (e.dataset.el === 'line') e.style.borderColor = f
       else if (e.dataset.el === 'primary') Object.assign(e.style, { background: f, color: '#ffffff' })
-      else { e.style.color = f; if (e.dataset.el === 'outline') e.style.borderColor = f }
+      else { e.style.color = f; if (e.dataset.el === 'outline') Object.assign(e.style, { borderColor: f, background: 'none' }) }
     }
-    $('#code').innerHTML = (off ? plain : code[lang]).map(([part, line]) => `<span class="line" data-el="${part}">${esc(line).replace('§', `<mark class="bg-${surface} border-strong">${!off ? name : gradient ? 'linear-gradient(…)' : hex(value('bg'))}</mark>`)}</span>`).join('')
+    $('#code').innerHTML = (off ? plain : code()[lang]).map(([part, line]) => `<span class="line" data-el="${part}">${esc(line).replace('§', `<mark class="bg-${surface} border-strong">${!off ? name : gradient ? 'linear-gradient(…)' : hex(value('bg'))}</mark>`).replace(/¤( ?)(.*?)¤/, `$1<mark class="bg-${surface} border-strong">$2</mark>`)}</span>`).join('')
     $('.tabs').style.visibility = off ? 'hidden' : ''
-    $('.more details').style.visibility = off ? 'hidden' : ''
+    $('.more details').style.visibility = $('.states').style.visibility = off ? 'hidden' : ''
     $('.roles').innerHTML = Object.entries(roles).filter(([part]) => !(gradient && part === 'bg')).map(([part, label]) => `<li><label><input type="color" data-var="--bass-${surface}--${part}" value="${hex(value(part))}">${label}</label></li>`).join('')
     if (message) $('#status').innerHTML = says[off ? 'off' : message]
   }
@@ -243,12 +253,15 @@
   switches.forEach((el, i) => { el.lastElementChild.innerHTML = Object.entries(themes).map(([t, label]) => radio('theme' + i, t, `<span>${label}</span>`)).join('') })
   const mark = () => switches.forEach(el => { el.querySelector(`[value=${root.dataset.theme}]`).checked = true })
   $('.surfaces').insertAdjacentHTML('beforeend', surfaces.map(s => radio('surface', s, `<span class="bg-${s} border-line shadow-raised">${s}</span>`)).join(''))
-  $('.tabs').innerHTML = Object.keys(code).map(l => `<button type="button" class="focus-ring" aria-pressed="${l === lang}">${l}</button>`).join('')
+  $('.tabs').innerHTML = Object.keys(code()).map(l => `<button type="button" class="focus-ring" aria-pressed="${l === lang}">${l}</button>`).join('')
 
   const reset = () => { root.style.cssText = ''; $('#reset').hidden = true }
   switches.forEach(el => { el.onchange = e => { reset(); root.dataset.theme = e.target.value; mark(); draw('theme') } })
   $('.surfaces').onchange = e => { surface = e.target.value; draw('surface') }
   $('#off').onchange = () => draw('surface')
+  $('#saved').onchange = e => { saved = e.target.checked; draw('state') }
+  $('#soldout').onchange = e => { soldOut = e.target.checked; draw('state') }
+  $('#stage').onclick = e => { if ($('#off').checked || !e.target.closest('[data-el=outline]')) return; saved = !saved; draw('state'); $('#stage [data-el=outline]').focus({ preventScroll: true }) }
   $('.tabs').onclick = e => { if (!e.target.closest('button')) return; lang = e.target.textContent; for (const b of $('.tabs').children) b.ariaPressed = b === e.target; draw() }
   $('.roles').oninput = e => { root.style.setProperty(e.target.dataset.var, e.target.value); $('#reset').hidden = false }
   $('#reset').onclick = () => { reset(); draw() }
@@ -280,10 +293,11 @@
     $('#play').classList.remove('hit'); void $('#play').offsetWidth; $('#play').classList.add('hit')
   }
 
-  // For links and screenshots: ?theme=dark&surface=accent-primary&off&shot&says=theme
+  // For links and screenshots: ?theme=dark&surface=accent-primary&saved&soldout&off&shot&says=theme
   const q = new URLSearchParams(location.search)
   if (themes[q.get('theme')]) root.dataset.theme = q.get('theme')
   if (surfaces.includes(q.get('surface'))) surface = q.get('surface')
+  saved = q.has('saved'); soldOut = q.has('soldout')
   $('#off').checked = q.has('off'); document.body.classList.toggle('shot', q.has('shot'))
   $(`.surfaces [value=${surface}]`).checked = true; mark()
   draw(says[q.get('says')] ? q.get('says') : 'start'); nest()

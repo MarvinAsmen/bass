@@ -93,3 +93,42 @@ import Kit
     'onSurface sets the text, container the background': [255, 255, 255], 'the user replaces a palette colour': [0, 255, 0], 'also where only a part of it is used': [255, 128, 128] }
   Object.entries(expected).forEach(([name, rgb], i) => assert.ok(near(seen[i], rgb, 4), `${name}: ${seen[i]}`))
 })
+
+test('SwiftUI passes the conformance cases for states', { skip: !swift && 'needs macOS with Xcode' }, () => {
+  const dir = temp(), { theme: json, cases } = conformance.states
+  // Without a mouse and a keyboard, the states are handed to the modifier directly. Next to it: every public way to use them must compile.
+  const add = 'extension View { func inStates(_ s: BassSurface, _ states: Set<BassState>, pressed: Bool) -> some View { modifier(BassSurfaceModifier(surface: s, shape: Rectangle(), hoverable: false, pressed: pressed, states: states)) } }\n'
+  const box = c => {
+    const inner = c.active.filter(a => !['disabled', 'pressed'].includes(a))
+    return `HStack(spacing: 0) { Rectangle().fill(.fgText).frame(width: 10, height: 10); Rectangle().fill(.borderLine).frame(width: 10, height: 10) }.padding(10).inStates(.${camel(c.path.at(-1))}, [${inner.map(a => `.${a}`).join(', ')}], pressed: ${c.active.includes('pressed')}).disabled(${c.active.includes('disabled')}).padding(10)${c.path.slice(0, -1).reverse().map(s => `.surface(.${camel(s)})`).join('')}.environment(\\.colorScheme, .${c.mode})`
+  }
+  for (const [name, options] of Object.entries({ plain: {}, 'native and live': { native: true, live: true } })) {
+    fs.writeFileSync(path.join(dir, 'Bass.swift'), swiftui(normalize(json), options)['Bass.swift'] + add)
+    fs.writeFileSync(path.join(dir, 'Main.swift'), `import SwiftUI
+@MainActor func read<V: View>(_ view: V) {
+    let image = ImageRenderer(content: view).cgImage!, w = image.width, h = image.height
+    let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    context.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+    print([14, 24, 34, 7].map { x in (0..<3).map { String(bytes[(h / 2 * w + x) * 4 + $0]) }.joined(separator: ",") }.joined(separator: " "))
+}
+struct Uses: View {
+    @State private var text = ""
+    var body: some View {
+        Button("x") {}.buttonSurface(.actionMain, in: Capsule())
+        Button("x") {}.buttonSurface(.actionChip, selected: true)
+        Button("x") {}.buttonStyle(.bassSurface(.actionChip, in: Capsule(), selected: true))
+        TextField("x", text: $text).fieldSurface(.actionField, in: RoundedRectangle(cornerRadius: 8), invalid: text.isEmpty)
+        Text("x").surface(.chip, states: [.selected])
+    }
+}
+@main struct Main { @MainActor static func main() {
+${cases.map(c => `    read(${box(c)})`).join('\n')}
+} }
+`)
+    const built = spawnSync('xcrun', ['swiftc', '-parse-as-library', '-target', `${process.arch === 'arm64' ? 'arm64' : 'x86_64'}-apple-macos14`, 'Bass.swift', 'Main.swift', '-o', 'run'], { cwd: dir, encoding: 'utf8', timeout: 100000 })
+    assert.equal(built.status, 0, built.stderr)
+    const lines = spawnSync(path.join(dir, 'run'), { encoding: 'utf8', timeout: 20000 }).stdout.trim().split('\n')
+    cases.forEach((c, i) => { const [bg, fg, line, ring] = lines[i].split(' '); assert.deepEqual([bg, fg, line], [c.bg, c.fg, c.line].map(String), `${name}: ${c.name}`); if (c.ring) assert.equal(ring, String(c.ring), `${name}, ring: ${c.name}`) })
+  }
+})

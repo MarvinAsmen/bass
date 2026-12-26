@@ -3,18 +3,19 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { loadTheme, normalize, check, valueOf, surfaceIn, actionTarget, ThemeError } from './theme.mjs'
+import { loadTheme, normalize, check, valueOf, surfaceIn, actionTarget, inStates, ThemeError } from './theme.mjs'
 import { lint, usage, relevance, inCode, LINTABLE } from './lint.mjs'
 import { css, tailwind, shadcn } from './adapters/css.mjs'
 import { swiftui } from './adapters/swiftui.mjs'
 import { compose, androidResources } from './adapters/compose.mjs'
 import { figma, penpot, designNotes } from './adapters/design.mjs'
+import { agents, undescribed } from './adapters/agents.mjs'
 import { importDesign, unpack } from './import.mjs'
 import { toHex, worstContrast } from './color.mjs'
 import { fromShadcn, leftovers } from './shadcn.mjs'
 import { fromMaterial } from './material.mjs'
 
-const ADAPTERS = { css, tailwind, shadcn, swiftui, compose, figma, penpot }
+const ADAPTERS = { css, tailwind, shadcn, swiftui, compose, figma, penpot, agents }
 const WEB = ['css', 'tailwind', 'shadcn']
 const HELP = `🎸 bass <command>
 
@@ -24,6 +25,7 @@ const HELP = `🎸 bass <command>
   check <theme> [files...]           list gaps and colours that are hard to read
                                      with files or folders: only what matters for this code, and how much was left out
   show  <theme> [names...]           every surface with its colours and contrast; names of modes or surfaces show only those
+  list  <theme>                      names and descriptions for coding agents, without colour values
   build <theme>                      build everything listed under "outputs" in the theme
   build <theme> --target <list>      targets: ${Object.keys(ADAPTERS).join(', ')} (comma separated)
         [--out <folder>]             default: current folder
@@ -56,7 +58,7 @@ function report(warnings) {
     if (list.length === 1) { console.log(`gap      ${list[0].where}: ${list[0].message}`); continue }
     console.log(`gap      ${surface}: ${list.length} not set: ${list.map(w => w.where.split('/')[2]).join(', ')}`)
   }
-  if ([...gaps.values()].some(l => l.length > 1)) console.log('         Text and borders without a value show the default text colour, actions the first target that is set, shadows nothing.')
+  if ([...gaps.values()].some(l => l.length > 1)) console.log('         Text and borders without a value show the default text colour, actions the first target that is set, shadows and states nothing.')
 }
 /** One line per role or action whose surface is not in the same file: where it is used and which surfaces would be a problem. */
 function reportLoose(warnings, loose) {
@@ -78,7 +80,11 @@ function show(theme, names) {
     const about = name => {
       const s = surfaceIn(theme, mode, name)
       const colours = kind => theme.roles[kind].length ? [`    ${kind.padEnd(6)}  ${theme.roles[kind].map(r => { const c = valueOf(theme, s, kind, r).color; return `${r} ${toHex(c)} ${worstContrast(c, s.bg.colors).toFixed(1)}${s[kind][r] ? '' : ' (not set)'}` }).join(', ')}`] : []
-      return [`  ${hex(s.bg)}${s.hover ? ` (hover: ${s.hover.surface ?? hex(s.hover)})` : ''}`, ...colours('fg'), ...colours('border'), ...theme.actions.length ? [`    action  ${theme.actions.map(a => `${a}: ${actionTarget(theme, mode, name, a)}`).join(', ')}`] : []].join('\n')
+      const inState = key => {
+        const x = s.states[key], look = inStates(s, key.split(' ')), roles = ['fg', 'border'].flatMap(kind => Object.entries(x[kind]).map(([r, c]) => `${kind === 'fg' ? '' : 'border '}${r} ${toHex(c.color)} ${worstContrast(c.color, look.bg.colors).toFixed(1)}`))
+        return `    when ${key.replaceAll(' ', ' and ')}: ${[...x.bg ? [`bg ${hex(x.bg)}`] : [], ...roles, ...x.outline ? [`ring ${toHex(x.outline.color)}`] : []].join(', ')}`
+      }
+      return [`  ${hex(s.bg)}${s.hover ? ` (hover: ${s.hover.surface ?? hex(s.hover)})` : ''}`, ...colours('fg'), ...colours('border'), ...theme.actions.length ? [`    action  ${theme.actions.map(a => `${a}: ${actionTarget(theme, mode, name, a)}`).join(', ')}`] : [], ...s.outline ? [`    ring    ${toHex(s.outline.color)}`] : [], ...Object.keys(s.states).map(inState)].join('\n')
     }
     console.log(`${mode}${mode === theme.modeNames[0] ? ' (default)' : ''}`)
     for (const [text, same] of groupBy(surfaces.length ? surfaces : theme.surfaces, about)) console.log(`  ${same.join(', ')}${text}`)
@@ -110,11 +116,17 @@ function main() {
     fs.copyFileSync(fileURLToPath(new URL('../themes/default.json', import.meta.url)), to, fs.constants.COPYFILE_EXCL)
     return console.log(`🎸 Wrote ${to}`)
   }
-  if (!['check', 'build', 'lint', 'import', 'show'].includes(command)) throw new ThemeError(`Unknown command "${command}"\n\n${HELP}`)
+  if (!['check', 'build', 'lint', 'import', 'show', 'list'].includes(command)) throw new ThemeError(`Unknown command "${command}"\n\n${HELP}`)
   if (!file) throw new ThemeError(`"bass ${command}" needs a theme file`)
   const theme = loadTheme(file, opt.fill ? { fill: true } : {})
 
   if (command === 'show') return show(theme, files)
+  if (command === 'list') {
+    console.log(agents(theme)['bass.md'].trimEnd())
+    const missing = undescribed(theme)
+    if (missing.length) console.error(`Note: ${missing.length} name(s) have no description, e.g. ${missing.slice(0, 3).join(', ')}. Add them under "about" in the theme, agents choose better with them.`)
+    return
+  }
 
   if (command === 'import') {
     if (!files.length) throw new ThemeError('"bass import" needs the files exported from the design tool')
@@ -156,7 +168,7 @@ function main() {
     for (const { target } of jobs) if (!Object.hasOwn(ADAPTERS, target)) throw new ThemeError(`Unknown target "${target}". Available: ${Object.keys(ADAPTERS).join(', ')}`)
     if (warnings.length && opt.strict) console.log('Nothing written because of --strict.')
     else {
-      const files = jobs.flatMap(j => Object.entries(ADAPTERS[j.target](j.live && WEB.includes(j.target) ? loadTheme(file, { ...opt.fill && { fill: true }, live: true }) : theme, { package: j.package, switch: j.switch, full: j.full, material: j.material, access: j.access, native: j.native, live: j.live })).map(([name, content]) => [path.join(j.out, name), content]))
+      const files = jobs.flatMap(j => Object.entries(ADAPTERS[j.target](j.live && WEB.includes(j.target) ? loadTheme(file, { ...opt.fill && { fill: true }, live: true }) : theme, { package: j.package, switch: j.switch, full: j.full, material: j.material, access: j.access, native: j.native, live: j.live, targets: (theme.outputs.length ? theme.outputs : jobs).map(o => o.target) })).map(([name, content]) => [path.join(j.out, name), content]))
       for (const j of jobs) if (j.target === 'compose' && j.res) for (const [name, content] of Object.entries(androidResources(theme))) files.push([path.join(j.res, name), content])
       for (const [to, content] of files) { fs.mkdirSync(path.dirname(to), { recursive: true }); const same = fs.existsSync(to) && fs.readFileSync(to, 'utf8') === content; if (!same) fs.writeFileSync(to, content); console.log(`${same ? 'Same ' : 'Wrote'} ${to}`) }
     }

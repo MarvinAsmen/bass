@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { extendTailwindMerge } from 'tailwind-merge'
-import { normalize } from '../skills/bass/scripts/theme.mjs'
+import { normalize, inStates, surfaceIn, valueOf, ringOn } from '../skills/bass/scripts/theme.mjs'
 import { css, tailwind, shadcn } from '../skills/bass/scripts/adapters/css.mjs'
 import { fromShadcn, leftovers } from '../skills/bass/scripts/shadcn.mjs'
 import { conformance, temp, chrome, inBrowser, pixels, near } from './helpers.mjs'
@@ -181,4 +181,62 @@ test('a shadcn/ui project follows its surfaces without touching a component', { 
   assert.equal(m.sidebar.actions.primary, 'background'); assert.equal(d.sidebar.actions.primary, 'primary', 'each mode gets what stands out there'); normalize(lines.theme)
   fs.writeFileSync(file, ':root { --background: 0 0% 100%; --foreground: 0 0% 0%; }'); assert.throws(() => fromShadcn(file, file), /Tailwind v3/)
   fs.writeFileSync(file, 'p { color: red }'); assert.throws(() => fromShadcn(file, file), /--background/)
+})
+
+const STATE = { hover: 'data-hover', pressed: 'data-active', focus: 'data-focus', selected: 'aria-selected="true"', invalid: 'aria-invalid="true"', disabled: 'disabled' }
+/** A page cannot hover by itself, so attributes stand in for what the mouse and keyboard do. */
+const still = css => css.replace(/:hover\b/g, '[data-hover]').replace(/:active\b/g, '[data-active]').replace(/:focus-visible\b/g, '[data-focus]')
+const readStates = `<script>const css = (e, p) => getComputedStyle(e)[p]
+document.getElementById('out').textContent = JSON.stringify([...document.querySelectorAll('.x')].map(e => [css(e, 'backgroundColor'), css(e, 'color'), css(e, 'borderTopColor'), css(e, 'outlineColor'), css(e.querySelector('i') ?? e, 'boxShadow'), css(e, 'backgroundImage')]))</script>`
+
+test('states: CSS and Tailwind pass the conformance cases', { skip: !chrome && 'needs Chrome' }, async () => {
+  const { theme: json, cases } = conformance.states, theme = normalize(json)
+  const body = cases.map(c => `<div data-theme="${c.mode}">${c.path.slice(0, -1).map(s => `<div class="bg-${s}">`).join('')}<button class="x bg-${c.path.at(-1)} border-line focus-ring" ${c.active.map(a => STATE[a]).join(' ')} style="border-style:solid">x<i class="ring-outer"></i></button>${'</div>'.repeat(c.path.length)}`).join('\n')
+  for (const [name, [style, dir]] of Object.entries({ css: [css(theme)['bass.css'], temp()], tailwind: build(tailwind(theme)['bass.tailwind.css'], body) })) {
+    const seen = await inBrowser(`<!doctype html><style>${still(style)}</style><body>${body}<pre id="out"></pre>${readStates}</body>`, dir)
+    cases.forEach((c, i) => {
+      assert.deepEqual(seen[i].slice(0, 3), [c.bg, c.fg, c.line].map(rgb), `${name}: ${c.name}`)
+      if (c.ring) assert.equal(seen[i][3], rgb(c.ring), `${name}, ring: ${c.name}`)
+      assert.ok(seen[i][4].includes(rgb(c.bg)), `${name}, ring-outer inside: ${c.name}`)
+    })
+  }
+})
+
+test('states: every combination, with old hover colours, gradients and other modes next to them', { skip: !chrome && 'needs Chrome' }, async () => {
+  const F = (bg, text) => ({ bg, fg: { text } })
+  const theme = normalize({ defaultText: 'text', modes: { light: {
+    page: { ...F('#ffffff', '#000001'), fg: { text: '#000001', muted: '#000002' }, border: { line: '#000003' }, actions: { a: 'all', b: 'old', c: 'mixed' } },
+    deep: { ...F('#000010', '#ffffff'), outline: '#aaaaaa', actions: { a: 'old', b: 'mixed', c: 'all' } },
+    all: { ...F({ gradient: ['#100000', '#200000'] }, '#ffff01'), states: { hover: { bg: '#300000' }, pressed: { fg: { text: '#ffff02' } }, focus: { border: { line: '#ffff03' }, outline: '#ffff04' }, selected: { bg: { gradient: ['#400000', '#500000'], angle: 10 } }, invalid: { fg: { muted: '#ffff05' } }, disabled: { bg: '#600000', outline: '#ffff06' }, 'focus selected': { fg: { text: '#ffff07' } }, 'selected pressed': { bg: '#700000' } } },
+    old: { ...F('#001000', '#ffff10'), hover: '#002000' },
+    mixed: { ...F('#000030', '#ffff20'), hover: '#000040', states: { selected: { bg: '#000050' }, invalid: { border: { line: '#ffff21' } } } } },
+  dark: { $extends: 'light', all: { fg: { text: '#eeeeee' }, states: { hover: { bg: '#310000' }, focus: { outline: '#eeee04' } } } } } })
+  const all = [], order = ['hover', 'pressed', 'focus', 'selected', 'invalid', 'disabled']
+  for (const mode of ['light', 'dark']) for (const outer of ['page', 'deep']) for (const action of ['a', 'b', 'c']) for (let i = 0; i < 64; i++) all.push({ mode, outer, name: theme.modes[mode][outer].actions[action], action, on: order.filter((_, n) => i >> n & 1) })
+  const body = all.map(c => `<div data-theme="${c.mode}"><div class="bg-${c.outer}"><button class="x bg-action-${c.action} hoverable border-line focus-ring" ${c.on.map(a => STATE[a]).join(' ')} style="border-style:solid">x</button></div></div>`).join('\n')
+  for (const [style, dir] of [[css(theme)['bass.css'], temp()], build(tailwind(theme)['bass.tailwind.css'], body)]) {
+    const seen = await inBrowser(`<!doctype html><style>${still(style)}</style><body>${body}<pre id="out"></pre>${readStates}</body>`, dir)
+    const text = c => rgb([c.r, c.g, c.b])
+    all.forEach((c, i) => {
+      const s = inStates(surfaceIn(theme, c.mode, c.name), c.on), hovered = c.on.includes('hover') && !c.on.includes('disabled') && s.hover, bg = hovered || s.bg, what = JSON.stringify(c)
+      const flat = bg.css
+      assert.deepEqual(seen[i].slice(0, 3), [flat.startsWith('#') ? text(bg.colors[0]) : flat, text(s.fg.text.color), text(valueOf(theme, s, 'border', 'line').color)], what)
+      assert.equal(seen[i][5] === 'none', !bg.gradient, what)
+      if (c.on.includes('focus')) assert.equal(seen[i][3], text(ringOn(theme, surfaceIn(theme, c.mode, c.outer), s).color), what)
+    })
+  }
+})
+
+test('states win over a Tailwind colour with the name of the surface', { skip: !chrome && 'needs Chrome' }, async () => {
+  const look = { fg: { foreground: '#000000' }, border: { border: '#cccccc' } }
+  const theme = normalize({ defaultText: 'foreground', palette: { primary: '#111111', input: '#222222', card: '#333333' }, modes: { light: { background: { bg: '#ffffff', ...look }, card: { bg: '#444444', ...look },
+    primary: { bg: '{primary}', ...look, states: { selected: { bg: '#aa0000' } } }, input: { bg: '#eeeeee', ...look, states: { invalid: { border: { border: '#ff0000' } } } } } } }, { live: true })
+  const dir = temp(), body = '<div class="bg-primary" aria-selected="true"><i class="t bg-primary"></i><i class="t bg-primary/10"></i></div><i class="t bg-primary" aria-selected="true"></i><i class="t bg-input"></i><i class="t bg-card"></i>'
+  fs.symlinkSync(path.resolve('node_modules'), path.join(dir, 'node_modules')); fs.writeFileSync(path.join(dir, 'c.html'), body)
+  // As in a shadcn/ui project, which keeps its own colours.
+  fs.writeFileSync(path.join(dir, 'in.css'), '@import "tailwindcss" source(none);\n@source "./c.html";\n@theme inline { --color-primary: var(--primary); --color-input: var(--input); --color-card: var(--card); }\n' + tailwind(theme, { live: true })['bass.tailwind.css'] + shadcn(theme, { live: true })['bass.shadcn.css'])
+  const style = execFileSync(process.execPath, [path.resolve('node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', 'in.css'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+  const got = await inBrowser(`<!doctype html><style>${style}</style><body>${body}<pre id="out"></pre><script>document.getElementById('out').textContent = JSON.stringify([...document.querySelectorAll('.t')].map(e => getComputedStyle(e).backgroundColor))</script></body>`, dir)
+  assert.equal(got[0], 'rgb(17, 17, 17)', 'the state of the outer surface stays outside'); assert.match(got[1], /^oklab\(0\.177.* \/ 0\.1\)/, 'a light tint keeps the plain colour')
+  assert.deepEqual(got.slice(2), ['rgb(170, 0, 0)', 'rgb(238, 238, 238)', 'rgb(68, 68, 68)'])
 })

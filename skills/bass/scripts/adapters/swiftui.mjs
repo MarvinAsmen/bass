@@ -1,5 +1,5 @@
 // SwiftUI. The environment carries the name of the current surface; styles look their value up when drawn.
-import { ThemeError, valueOf, surfaceIn, actionTarget, shadowOn } from '../theme.mjs'
+import { ThemeError, valueOf, surfaceIn, actionTarget, shadowOn, hasStates, looksOf, STATES } from '../theme.mjs'
 import { luminance } from '../color.mjs'
 
 const KEYWORDS = new Set(['default', 'in', 'is', 'as', 'for', 'if', 'else', 'case', 'let', 'var', 'func', 'class', 'struct', 'enum', 'self', 'static', 'return', 'switch', 'where', 'while', 'repeat', 'public', 'private', 'internal', 'extension', 'import', 'init', 'true', 'false', 'nil', 'do', 'try', 'catch', 'throw', 'throws', 'guard', 'defer', 'operator', 'protocol', 'super', 'any', 'break', 'continue'])
@@ -9,6 +9,7 @@ const hex = c => 'c(0x' + [c.r, c.g, c.b, c.a * 255].map(v => Math.round(v).toSt
 const dict = entries => entries.length ? `[${entries.map(([k, v]) => `"${k}": ${v}`).join(', ')}]` : '[:]'
 
 /**
+ * Themes with states or ring colours get more: every combination of states is a complete surface with a hidden name, and only the name is chosen at runtime.
  * access "public": for a Swift package that other modules import.
  * native: SwiftUI's own .secondary, .tertiary, tint and system colours follow the surface too.
  * live: the app can replace palette colours while it runs, e.g. with the user's own.
@@ -32,11 +33,12 @@ export function swiftui(theme, { access, native = false, live = false } = {}) {
     return `0x${four(Math.round(refs[0].share * 1000))}${four(names64.indexOf(chain) + 1)}${plain.slice(2)}`
   }
   const numbers = (colors, refs) => `[${colors.map((c, i) => number(c, refs?.[i])).join(', ')}]`
-  const values = theme.modeNames.flatMap((mode, m) => theme.surfaces.map((name, n) => {
+  const more = hasStates(theme), every = [...theme.surfaces, ...looksOf(theme)], scheme = native || more          // whether surfaces know if they are dark
+  const values = theme.modeNames.flatMap((mode, m) => every.map((name, n) => {
     const s = surfaceIn(theme, mode, name), hover = s.hover ?? s.bg, roles = kind => (all => numbers(all.map(v => v.color), all.map(v => v.refs)))(theme.roles[kind].map(r => valueOf(theme, s, kind, r)))
     const layer = l => [l.x, l.y, l.blur, l.spread, number(l.color, l.refs).slice(2)].join(' ')
-    const dark = native ? `, dark: ${luminance(valueOf(theme, s, 'fg', theme.defaultText).color) > luminance(s.bg.colors[0])}` : ''
-    return `    private static ${live ? `func v${m}_${n}(_ live: BassLive?) -> BassValues { BassValues(live: live,` : `let v${m}_${n}: BassValues = BassValues(`}\n        background: ${numbers(s.bg.colors, s.bg.refs)}, angle: ${s.bg.angle ?? 90}, hover: ${numbers(hover.colors, hover.refs)}, hoverAngle: ${hover.angle ?? 90},${hover.surface ? ` hoverSurface: "${hover.surface}",` : ''}\n        fg: ${roles('fg')},\n        border: ${roles('border')},\n        actions: [${theme.actions.map(a => `"${actionTarget(theme, mode, name, a)}"`).join(', ')}],\n        shadows: [${theme.shadows.map(k => `"${shadowOn(s, k).map(layer).join(', ')}"`).join(', ')}]${dark})${live ? ' }' : ''}`
+    const dark = scheme ? `, dark: ${luminance(valueOf(theme, s, 'fg', theme.defaultText).color) > luminance(s.bg.colors[0])}` : ''
+    return `    private static ${live ? `func v${m}_${n}(_ live: BassLive?) -> BassValues { BassValues(live: live,` : `let v${m}_${n}: BassValues = BassValues(`}\n        background: ${numbers(s.bg.colors, s.bg.refs)}, angle: ${s.bg.angle ?? 90}, hover: ${numbers(hover.colors, hover.refs)}, hoverAngle: ${hover.angle ?? 90},${hover.surface ? ` hoverSurface: "${hover.surface}",` : ''}\n        fg: ${roles('fg')},\n        border: ${roles('border')},\n        actions: [${theme.actions.map(a => `"${actionTarget(theme, mode, name, a)}"`).join(', ')}],\n        shadows: [${theme.shadows.map(k => `"${shadowOn(s, k).map(layer).join(', ')}"`).join(', ')}]${dark}${s.outline ? `, outline: ${number(s.outline.color, s.outline.refs)}` : ''})${live ? ' }' : ''}`
   }))
   const strings = list => `[${list.map(x => `"${x}"`).join(', ')}]`
   if (new Set(theme.shadows.map(camel)).size < theme.shadows.length) throw new ThemeError('SwiftUI: two shadows end up with the same Swift name')
@@ -44,6 +46,29 @@ export function swiftui(theme, { access, native = false, live = false } = {}) {
   const launch = scheme => { const c = surfaceIn(theme, system(scheme), theme.surfaces[0]).bg.colors[0], part = v => (v / 255).toFixed(4); return { 'color-space': 'srgb', components: { red: part(c.r), green: part(c.g), blue: part(c.b), alpha: '1.0000' } } }
   const info = { author: 'bass', version: 1 }, json = v => JSON.stringify(v, null, 2) + '\n'
   const style = (name, expr) => `    ${pub}static var ${name}: BassStyle { ${expr} }`
+  const table = Object.entries(theme.stateTable)
+  const stateParts = `/// States a surface can be in. BASS finds hover, pressed, focus and disabled by itself.
+nonisolated ${pub}enum BassState: String, Sendable { case ${STATES.join(', ')} }
+
+nonisolated extension Bass {
+    private static let stateWords: [String: [String]] = ${dict(table.map(([n, t]) => [n, strings(t.words)]))}
+    private static let stateNames: [String: [String: String]] = ${dict(table.map(([n, t]) => [n, dict(Object.entries(t.names).map(([k, v]) => [k, `"${v}"`]))]))}
+
+    fileprivate static func reacts(_ name: String?, to state: BassState) -> Bool { stateWords[name ?? defaultSurface]?.contains(state.rawValue) ?? false }
+
+    /// The look of a surface in these states. The theme says which one wins.
+    fileprivate static func stated(_ name: String?, _ active: Set<BassState>) -> String? {
+        let surface = name ?? defaultSurface
+        guard !active.isEmpty, let words = stateWords[surface] else { return name }
+        var set = active
+        if set.contains(.disabled) { set.subtract([.hover, .pressed]) }
+        if set.contains(.pressed) { set.insert(.hover) }
+        let key = words.filter { word in set.contains { $0.rawValue == word } }.joined(separator: "-")
+        return stateNames[surface]?[key] ?? name
+    }
+}
+
+`
   const liveParts = live ? `
 /// The theme with some palette colours replaced. The last few are kept, so that views do not calculate them again.
 nonisolated private final class BassLive: @unchecked Sendable {
@@ -112,13 +137,15 @@ nonisolated ${pub}final class BassValues: Sendable {
     ${pub}let fg: [String: Color]
     ${pub}let border: [String: Color]
     ${pub}let actions: [String: String]
-${native ? `    /// Whether SwiftUI's own colours must be the ones for a dark background here.
+${more ? `    /// Colour of the focus ring, if this surface has its own.
+    ${pub}let outline: Color?
+` : ''}${scheme ? `    /// Whether SwiftUI's own colours must be the ones for a dark background here.
     ${pub}let dark: Bool
 ` : ''}    ${pub}let shadows: [String: [BassShadowLayer]]
 
     /// Lists follow the order of the names in \`Bass\`. Colours are 0xRRGGBBAA, shadow layers are "x y blur spread colour".
     @inline(never)
-    fileprivate init(${live ? 'live: BassLive?, ' : ''}background: [${UInt}], angle: Double, hover: [${UInt}], hoverAngle: Double, hoverSurface: String? = nil, fg: [${UInt}], border: [${UInt}], actions: [String], shadows: [String]${native ? ', dark: Bool' : ''}) {${live ? '\n        let color = { (v: UInt64) -> Color in live?.color(v) ?? Bass.color(UInt32(truncatingIfNeeded: v)) }' : ''}
+    fileprivate init(${live ? 'live: BassLive?, ' : ''}background: [${UInt}], angle: Double, hover: [${UInt}], hoverAngle: Double, hoverSurface: String? = nil, fg: [${UInt}], border: [${UInt}], actions: [String], shadows: [String]${scheme ? ', dark: Bool' : ''}${more ? `, outline: ${UInt}? = nil` : ''}) {${live ? '\n        let color = { (v: UInt64) -> Color in live?.color(v) ?? Bass.color(UInt32(truncatingIfNeeded: v)) }' : ''}
         func named<V, R>(_ names: [String], _ values: [V], _ convert: (V) -> R) -> [String: R] {
             Dictionary(uniqueKeysWithValues: zip(names, values.map(convert)))
         }
@@ -133,7 +160,8 @@ ${native ? `    /// Whether SwiftUI's own colours must be the ones for a dark ba
                 let parts = layer.split(separator: " ").map(String.init), n = parts.prefix(4).map { CGFloat(Double($0) ?? 0) }
                 return BassShadowLayer(x: n[0], y: n[1], blur: n[2], spread: n[3], color: ${live ? 'color' : 'Bass.color'}(${UInt}(parts[4], radix: 16) ?? 0))
             }
-        }${native ? (live ? `
+        }${more ? `
+        self.outline = outline.map(${live ? 'color' : 'Bass.color'})` : ''}${scheme ? (live ? `
         self.dark = live == nil ? dark : BassLive.isLighter(self.fg["${theme.defaultText}"]!, than: self.background.colors[0]) ?? dark` : '\n        self.dark = dark') : ''}
     }
 }
@@ -153,7 +181,7 @@ nonisolated ${pub}enum Bass {
 ${values.join('\n')}
 
     ${live ? 'fileprivate static func build(_ live: BassLive?) -> [String: [String: BassValues]] { [' : 'private static let table: [String: [String: BassValues]] = ['}
-${theme.modeNames.map((mode, m) => `        "${mode}": ${dict(theme.surfaces.map((s, n) => [s, `v${m}_${n}${live ? '(live)' : ''}`]))}`).join(',\n')}
+${theme.modeNames.map((mode, m) => `        "${mode}": ${dict(every.map((s, n) => [s, `v${m}_${n}${live ? '(live)' : ''}`]))}`).join(',\n')}
     ]${live ? ' }\n    private static let table = build(nil)' : ''}
 
     ${pub}static func mode(_ env: EnvironmentValues) -> String { mode(env.bassMode, env.colorScheme) }
@@ -175,7 +203,7 @@ ${theme.modeNames.map((mode, m) => `        "${mode}": ${dict(theme.surfaces.map
     }
 }
 
-nonisolated private struct BassSurfaceKey: EnvironmentKey { static let defaultValue: String? = nil }
+${more ? stateParts : ''}nonisolated private struct BassSurfaceKey: EnvironmentKey { static let defaultValue: String? = nil }
 nonisolated private struct BassModeKey: EnvironmentKey { static let defaultValue: String? = nil }
 
 nonisolated extension EnvironmentValues {
@@ -244,66 +272,113 @@ private struct BassShadowView<S: Shape>: View {
     }
 }
 
-private struct BassSurfaceModifier<S: Shape>: ViewModifier {
+${more ? `private struct BassRing<S: Shape>: View {
+    let shape: S
+    let color: Color
+
+    var body: some View {
+        Group {
+            if let shape = shape as? any InsettableShape { AnyView(ring(shape)) } else { shape.stroke(color, lineWidth: 2).padding(-3) }
+        }.allowsHitTesting(false)
+    }
+
+    // Growing the shape itself keeps the corners parallel.
+    private func ring(_ shape: some InsettableShape) -> some View { shape.inset(by: -4).strokeBorder(color, lineWidth: 2) }
+}
+
+` : ''}private struct BassSurfaceModifier<S: Shape>: ViewModifier {
     @Environment(\\.bassSurface) private var outer
     @Environment(\\.bassMode) private var forced
     @Environment(\\.colorScheme) private var scheme
-${native ? '    @Environment(\\.symbolRenderingMode) private var symbols\n' : ''}${live ? '    @Environment(\\.bassLive) private var live\n' : ''}    @State private var hovering = false
+${native ? '    @Environment(\\.symbolRenderingMode) private var symbols\n' : ''}${live ? '    @Environment(\\.bassLive) private var live\n' : ''}${more ? '    @Environment(\\.isEnabled) private var enabled\n' : ''}    @State private var hovering = false
     let surface: BassSurface?          // nil: keep the current surface, only react to hover
     let shape: S
     let hoverable: Bool
     var pressed = false
     var ignoredEdges: Edge.Set = []
     var shadow: BassShadow? = nil
-    var draws = true
+    var draws = true${more ? '\n    var states: Set<BassState> = []\n    var field = false                  // SwiftUI draws the placeholder and the cursor of a text field' : ''}
 
     func body(content: Self.Content) -> some View {
         let mode = Bass.mode(forced, scheme)
         let around = Bass.values(outer, mode${live ? ', live' : ''})
-        let name = surface.map { around.actions[$0.name] ?? $0.name } ?? outer
+${more ? `        let plain = surface.map { around.actions[$0.name] ?? $0.name } ?? outer
+        let hover = hovering && enabled, press = pressed && enabled
+        let active = states.union(hover && (hoverable || Bass.reacts(plain, to: .hover)) ? [.hover] : []).union(press ? [.pressed] : []).union(enabled ? [] : [.disabled])
+        let name = draws && surface != nil ? Bass.stated(plain, active) : plain
+        let reacts = hoverable && hover || press` : '        let name = surface.map { around.actions[$0.name] ?? $0.name } ?? outer'}
         let values = Bass.values(name, mode${live ? ', live' : ''})
-        let paint = !draws ? nil : hovering || pressed ? values.hover : surface == nil ? nil : values.background
+        ${more ? `let ring = !draws || !states.contains(.focus) ? nil : values.outline ?? around.outline ?? around.fg["${theme.defaultText}"]
+        ` : ''}let paint = !draws ? nil : ${more ? 'reacts' : 'hovering || pressed'} ? values.hover : surface == nil ? nil : values.background
         let view = content
             .foregroundStyle(${levels})${native ? `${muted ? `
             .symbolRenderingMode(symbols ?? .monochrome)  // with several styles, symbols would be drawn in several colours` : ''}${tint ? `
             .tint(values.fg["${tint}"]!)` : ''}
             .environment(\\.colorScheme, values.dark ? .dark : .light)
-            .environment(\\.bassMode, mode)  // the line above is for SwiftUI's own colours, it must not change the mode` : ''}
+            .environment(\\.bassMode, mode)  // the line above is for SwiftUI's own colours, it must not change the mode` : more ? `
+            .environment(\\.colorScheme, field ? (values.dark ? .dark : .light) : scheme)
+            .environment(\\.bassMode, field ? mode : forced)  // the line above must not change the mode` : ''}
             .background {
                 if let paint {
                     GeometryReader { area in shape.fill(paint.style(size: area.size)) }.ignoresSafeArea(edges: ignoredEdges)
                 }
             }
-            .environment(\\.bassSurface, hovering || pressed ? values.hoverSurface ?? name : name)
+            .environment(\\.bassSurface, ${more ? 'reacts' : 'hovering || pressed'} ? values.hoverSurface ?? name : name)${more ? `
+            .overlay { if let ring { BassRing(shape: shape, color: ring) } }
+            .accessibilityAddTraits(states.contains(.selected) ? .isSelected : [])` : ''}
             .background {
                 if let shadow, let layers = around.shadows[shadow.name] {
                     BassShadowView(shape: shape, layers: layers).allowsHitTesting(false)
                 }
             }
         #if os(macOS) || os(iOS) || os(visionOS)
-        view.onHover { hovering = hoverable && $0 }
+        view.onHover { hovering = ${more ? '' : 'hoverable && '}$0 }
         #else
         view
         #endif
     }
 }
 
-/// A button that is a surface and reacts to press and hover. Without a surface it suits list rows.
+${more ? `// Watches the focus from outside: SwiftUI does not reliably tell a button style about it.
+private struct BassButtonModifier<S: Shape>: ViewModifier {
+    @FocusState private var focused: Bool
+    let surface: BassSurface
+    let shape: S
+    let selected: Bool
+    let shadow: BassShadow?
+
+    func body(content: Self.Content) -> some View {
+        content.focused($focused).buttonStyle(BassButtonStyle(surface: surface, shape: shape, shadow: shadow, states: Set((focused ? [.focus] : []) + (selected ? [.selected] : [])))).focusEffectDisabled()
+    }
+}
+
+private struct BassFieldModifier<S: Shape>: ViewModifier {
+    @FocusState private var focused: Bool
+    let surface: BassSurface
+    let shape: S
+    let invalid: Bool
+
+    func body(content: Self.Content) -> some View {
+        content.focused($focused).modifier(BassSurfaceModifier(surface: surface, shape: shape, hoverable: false, states: Set((focused ? [.focus] : []) + (invalid ? [.invalid] : [])), field: true))
+    }
+}
+
+` : ''}/// A button that is a surface and reacts to press and hover. Without a surface it suits list rows.
 ${pub}struct BassButtonStyle<S: Shape>: ButtonStyle {
     let surface: BassSurface?
     let shape: S
-    var shadow: BassShadow? = nil
+    var shadow: BassShadow? = nil${more ? '\n    var states: Set<BassState> = []' : ''}
 
     ${pub}func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .contentShape(shape)
-            .modifier(BassSurfaceModifier(surface: surface, shape: shape, hoverable: true, pressed: configuration.isPressed, shadow: shadow))
+            .modifier(BassSurfaceModifier(surface: surface, shape: shape, hoverable: true, pressed: configuration.isPressed, shadow: shadow${more ? ', states: states' : ''}))
     }
 }
 
 extension ButtonStyle {
-    ${pub}static func bassSurface<S: Shape>(_ surface: BassSurface?, in shape: S, shadow: BassShadow? = nil) -> Self where Self == BassButtonStyle<S> {
-        BassButtonStyle(surface: surface, shape: shape, shadow: shadow)
+    ${pub}static func bassSurface<S: Shape>(_ surface: BassSurface?, in shape: S, shadow: BassShadow? = nil${more ? ', selected: Bool = false' : ''}) -> Self where Self == BassButtonStyle<S> {
+        BassButtonStyle(surface: surface, shape: shape, shadow: shadow${more ? ', states: selected ? [.selected] : []' : ''})
     }
     ${pub}static func bassSurface(_ surface: BassSurface?) -> Self where Self == BassButtonStyle<Rectangle> {
         BassButtonStyle(surface: surface, shape: Rectangle())
@@ -316,7 +391,19 @@ extension View {
     ${pub}func surface<S: Shape>(_ surface: BassSurface, in shape: S = Rectangle(), hoverable: Bool = false, shadow: BassShadow? = nil, ignoresSafeArea edges: Edge.Set = []) -> some View {
         modifier(BassSurfaceModifier(surface: surface, shape: shape, hoverable: hoverable, ignoredEdges: edges, shadow: shadow))
     }
-    /// Tells the content which surface it is on without drawing one, if something else draws the background, such as \`.listRowBackground(BassSurface.card.container)\`.
+${more ? `    /// Opens a surface in states that only the app knows, such as \`.selected\`. Hover and disabled come by themselves.
+    ${pub}func surface<S: Shape>(_ surface: BassSurface, in shape: S = Rectangle(), states: Set<BassState>, shadow: BassShadow? = nil) -> some View {
+        modifier(BassSurfaceModifier(surface: surface, shape: shape, hoverable: false, shadow: shadow, states: states))
+    }
+    /// Makes a button a surface. Hover, press, disabled and the focus ring come by themselves.
+    ${pub}func buttonSurface<S: Shape>(_ surface: BassSurface, in shape: S = Rectangle(), selected: Bool = false, shadow: BassShadow? = nil) -> some View {
+        modifier(BassButtonModifier(surface: surface, shape: shape, selected: selected, shadow: shadow))
+    }
+    /// A surface people type into. It knows by itself whether the field inside has the focus.
+    ${pub}func fieldSurface<S: Shape>(_ surface: BassSurface, in shape: S = Rectangle(), invalid: Bool = false) -> some View {
+        modifier(BassFieldModifier(surface: surface, shape: shape, invalid: invalid))
+    }
+` : ''}    /// Tells the content which surface it is on without drawing one, if something else draws the background, such as \`.listRowBackground(BassSurface.card.container)\`.
     ${pub}func onSurface(_ surface: BassSurface) -> some View {
         modifier(BassSurfaceModifier(surface: surface, shape: Rectangle(), hoverable: false, draws: false))
     }

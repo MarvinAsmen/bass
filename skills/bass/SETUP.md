@@ -5,6 +5,7 @@
 ## Set up a project
 
 1. `bass init` writes a starter theme. [SPEC.md](SPEC.md) explains the format, including gradients and further modes such as a colour-blind one. Ask the designer or user for their colours, or take them from the existing code. Name surfaces by their job, for example `base-primary`, `base-secondary`, `contrast-primary`, `accent-primary` and `signal-error`, never by a colour. A look such as dark or a customer's brand is a mode, not a surface. Keep names the project already uses. If surfaces are almost the same, let one build on the other: `"card": { "$extends": "page", "bg": "…" }`.
+   Say under `about` what each name is for, in a few words that help to choose, for example `"bg-contrast-primary": "Strong emphasis, once per page"`. Agents and people choose better with them. Ask the designer or user if you are not sure. Colours for hovered, selected, invalid or disabled elements go under `states` of their surface.
 2. `bass check <theme>` lists gaps and colours that are hard to read. In an existing project, `bass check <theme> <source folder>` shows what matters for that code. Follow up the part "Depends on where you place these": look up on which of the listed surfaces the component really appears. Report the findings. **Never change a colour the user chose, and do not use `--fill` unless they agree.**
 3. In a shadcn/ui project (it has a `components.json`), start with `bass init --shadcn <css file>` instead, using the file under `tailwind.css` there. It takes over the existing colours and prints the next steps. See "In a shadcn/ui project" below. In an Android project with Material 3, `bass init --material <Theme.kt>` does the same, see "In a Material 3 project".
 4. `bass build <theme> --target css|tailwind|swiftui|compose --out <folder>` (for compose add `--package <name>`). With several platforms, list them under `outputs` in the theme and run `bass build <theme>`. Never edit generated files.
@@ -18,7 +19,9 @@
 
    > Colours follow BASS (`bass.theme.json`): the background decides which colours apply inside it. Open a filled area with `BassSurface(BassSurfaces.primary) { }`, never with `Surface(color = …)` or `Modifier.background`. Inside, use `MaterialTheme.colorScheme.onSurface`, `onSurfaceVariant`, `primary` and `outline` on every surface, never `onPrimary` and the like. This is all you need to build UI. To change colours or themes, use the skill `bass`.
 
-   Otherwise, list the project's own `bg-` surfaces, `fg-` roles and actions instead.
+   Otherwise, add `{ "target": "agents" }` to the outputs. `bass build` then writes `bass.md` with the project's own names and descriptions and keeps it up to date. Point to it:
+
+   > Colours follow BASS. Read `bass.md` before you build UI. This is all you need. To change colours or themes, use the skill `bass`.
 
 ## In a shadcn/ui project
 
@@ -30,6 +33,7 @@
 - Themes that are only known at runtime, such as a customer's colours, keep working: set `--primary` and the others in a `<style>` or on an element, as before. This is what `"live": true` in the outputs does. Values that the theme file sets for one surface, without the palette, do not change with it.
 - In a monorepo, run `init` on the CSS file of the shared UI package. Every app that imports it gets the theme. Commit the generated files or run `bass build` before the apps are built.
 - `@tailwindcss/typography` brings its own greys. To let `prose` follow the surface: `.prose { --tw-prose-body: var(--bass-fg-foreground); --tw-prose-headings: var(--bass-fg-foreground); --tw-prose-bold: var(--bass-fg-foreground); --tw-prose-code: var(--bass-fg-foreground); --tw-prose-links: var(--bass-fg-foreground); --tw-prose-bullets: var(--bass-fg-muted); --tw-prose-counters: var(--bass-fg-muted); --tw-prose-hr: var(--bass-border-border) }`
+- States such as `hover` belong on surfaces of their own, for example `button-primary` with `"$extends": "primary"`. On `primary` itself they would also change badges and everything else that uses `bg-primary`. Then replace the matching classes in the component, such as `hover:bg-primary/90` or `data-[state=checked]:bg-primary`.
 - The bridge needs the surface `background` and `"defaultText": "foreground"`.
 
 ## In a Material 3 project

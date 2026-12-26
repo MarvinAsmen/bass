@@ -36,6 +36,28 @@
     "lime-800": "#00662f",
     "lime-950": "#003a1c"
   },
+  "about": {
+    "bg-base-primary": "The page itself",
+    "bg-base-secondary": "Groups content that lies on the page",
+    "bg-base-tertiary": "Set back inside a group",
+    "bg-contrast-primary": "Strong emphasis against everything around it",
+    "bg-accent-primary": "Speaks in the voice of the brand, to win people for something",
+    "bg-accent-soft": "A quiet word from the brand",
+    "bg-signal-error": "Something failed and needs attention now",
+    "bg-signal-error-soft": "Tells about a problem without shouting",
+    "bg-signal-success-soft": "Something worked",
+    "fg-base-primary": "Titles and normal text",
+    "fg-base-secondary": "Second to the text next to it",
+    "fg-accent-primary": "Leads somewhere else, or stands out",
+    "fg-signal-error": "Bad news in the text",
+    "fg-signal-success": "Good news in the text",
+    "fg-disabled": "Cannot be used right now",
+    "border-base-primary": "Line that must be seen, such as around a field",
+    "border-base-secondary": "Thin line around or between things",
+    "border-signal-error": "Around something that is wrong",
+    "action-primary": "The one thing people should do here",
+    "action-secondary": "Possible, but not the main thing"
+  },
   "fixed": { "red": "{red-500}" },
   "modes": {
     "light": {

@@ -14,7 +14,13 @@ Now every component has to know where it is used. Whoever places it, person or a
 
 ## The idea
 
-Put the knowledge where it belongs:
+A background decides which colours make sense on it and around it. White text or a white border is no use on a white card. So each background gets its own small set of colours, and the designer picks one for each job:
+
+<p align="center">
+  <img src="assets/colours.png" width="900" alt="On white, dark grey and wine red, different colours work. For each background, the designer picks one for strong, muted, accent and success text, for lines and for the button. The code is the same on all three.">
+</p>
+
+This puts the knowledge where it belongs:
 
 - **Elements know their role.** "I am muted text."
 - **Surfaces know the colours.** "On me, muted text is lavender."
@@ -73,21 +79,27 @@ A button has a background and text on it, so it is a surface. *Which* surface de
 
 That is why the theme has **actions**. `action-primary` means "the surface used for the main button here". In the table above, the same button is `accent` on the page and `highlight` on `contrast`.
 
-### 5. Nothing leaks
+### 5. A state is part of the surface
+
+A button looks different while hovered, a chip while selected, a field while something in it is wrong. That is still the same surface, so its states are listed with it. A state names only what changes, everything else stays.
+
+The code says *that* something is selected or disabled, which it has to do anyway for screen readers. It never says what that looks like.
+
+### 6. Nothing leaks
 
 If a surface has no answer for a role, the role shows that surface's default text colour. It never takes a colour from further outside, because that colour was chosen for another background.
 
-### 6. A mode is another set of answers
+### 7. A mode is another set of answers
 
 Surfaces are jobs, modes are looks. (In the theme file a look is called a *mode*. Users will know it as a theme.) Light, dark, high contrast, colour-blind or a customer's brand: each is a set of values for the same surfaces and roles. Components do not know that modes exist.
 
 A mode can build on another one and change only what differs.
 
-### 7. Shadows fall on the surface behind
+### 8. Shadows fall on the surface behind
 
 A shadow is visible on what lies *behind* an element. So the surrounding surface decides what it looks like, and the element only says how far it is lifted.
 
-### 8. Exceptions are declared
+### 9. Exceptions are declared
 
 Some colours must never change, such as a logo. They are listed in the theme as fixed. Everything else that bypasses the theme can be found by a linter.
 

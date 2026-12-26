@@ -1,5 +1,5 @@
 {
-  "about": "Every adapter must pass these. 'path' lists nested surfaces from outside to inside. 'bg' and 'fg' are what an element on the innermost surface sees, using fg-base-primary. Colours are RGB. Theme: the one below. 'gradients': draw the surface at 'size' and read the 'points' [x, y, grey value], within 6 steps. 'shadows': an 80 x 80 square of surface 'on', in the middle of a 160 x 160 square of surface 'under', casts the shadow; 'points' are [x, y, [r, g, b]] in the large square, within 8 steps. 'pressed': background while hovered or pressed. 'pressedInto': the same for a surface that turns into another one, with the text on it.",
+  "about": "Every adapter must pass these. 'path' lists nested surfaces from outside to inside. 'bg' and 'fg' are what an element on the innermost surface sees, using fg-base-primary. Colours are RGB. Theme: the one below. 'gradients': draw the surface at 'size' and read the 'points' [x, y, grey value], within 6 steps. 'shadows': an 80 x 80 square of surface 'on', in the middle of a 160 x 160 square of surface 'under', casts the shadow; 'points' are [x, y, [r, g, b]] in the large square, within 8 steps. 'pressed': background while hovered or pressed. 'pressedInto': the same for a surface that turns into another one, with the text on it. 'states': an element with the last surface of 'path' and these 'active' states, in the theme next to it. 'bg', 'fg' (the default text) and 'line' (the border role) are its colours, 'ring' is its focus ring.",
   "theme": {
     "name": "Conformance",
     "modes": {
@@ -39,5 +39,42 @@
     { "name": "an action on another surface", "mode": "light", "path": ["contrast-primary", "action-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] },
     { "name": "an action can differ per mode", "mode": "dark", "path": ["base-primary", "action-primary"], "bg": [255, 255, 255], "fg": [0, 0, 255] },
     { "name": "an action inside an action", "mode": "light", "path": ["base-primary", "action-primary", "action-primary"], "bg": [255, 0, 0], "fg": [0, 0, 255] }
-  ]
+  ],
+  "states": {
+    "theme": {
+      "name": "States",
+      "defaultText": "text",
+      "modes": {
+        "light": {
+          "page": { "bg": "#ffffff", "fg": { "text": "#000000" }, "border": { "line": "#808080" }, "outline": "#0000ff", "actions": { "main": "button", "chip": "chip", "field": "field" } },
+          "night": { "bg": "#000000", "fg": { "text": "#ffffff" }, "border": { "line": "#606060" }, "actions": { "main": "button-night", "chip": "chip", "field": "field" } },
+          "button": { "bg": "#800080", "fg": { "text": "#ffff00" }, "border": { "line": "#800000" }, "states": { "hover": { "bg": "#a000a0" }, "pressed": { "bg": "#400040" }, "disabled": { "bg": "#c0c0c0", "fg": { "text": "#404040" } } } },
+          "button-night": { "$extends": "button", "bg": "#00ff00", "fg": { "text": "#000080" }, "states": { "hover": { "bg": "#80ff80" } } },
+          "chip": { "bg": "#e0e0e0", "fg": { "text": "#202020" }, "border": { "line": "#a0a0a0" }, "states": { "selected": { "bg": "#200020", "fg": { "text": "#e0ffe0" } }, "hover": { "bg": "#d0d0d0" }, "hover selected": { "bg": "#600060" } } },
+          "field": { "bg": "#f0f0f0", "fg": { "text": "#101010" }, "border": { "line": "#909090" }, "outline": "#ff8000", "states": { "invalid": { "border": { "line": "#ff0000" }, "outline": "#ff0080" }, "focus": { "bg": "#fffff0", "border": { "line": "#0080ff" } } } }
+        },
+        "dark": {
+          "$extends": "light",
+          "button": { "bg": "#c080ff", "states": { "hover": { "bg": "#d0a0ff" } } }
+        }
+      }
+    },
+    "cases": [
+      { "name": "no state", "mode": "light", "path": ["page", "action-main"], "active": [], "bg": [128, 0, 128], "fg": [255, 255, 0], "line": [128, 0, 0] },
+      { "name": "hover changes what it names, the rest stays", "mode": "light", "path": ["page", "action-main"], "active": ["hover"], "bg": [160, 0, 160], "fg": [255, 255, 0], "line": [128, 0, 0] },
+      { "name": "pressed wins over hover", "mode": "light", "path": ["page", "action-main"], "active": ["hover", "pressed"], "bg": [64, 0, 64], "fg": [255, 255, 0], "line": [128, 0, 0] },
+      { "name": "disabled also changes the text", "mode": "light", "path": ["page", "action-main"], "active": ["disabled"], "bg": [192, 192, 192], "fg": [64, 64, 64], "line": [128, 0, 0] },
+      { "name": "a disabled element does not react", "mode": "light", "path": ["page", "action-main"], "active": ["disabled", "hover", "pressed"], "bg": [192, 192, 192], "fg": [64, 64, 64], "line": [128, 0, 0] },
+      { "name": "another surface around it, another button", "mode": "light", "path": ["night", "action-main"], "active": ["hover"], "bg": [128, 255, 128], "fg": [0, 0, 128], "line": [128, 0, 0] },
+      { "name": "without a value for pressed it looks like hover", "mode": "light", "path": ["night", "action-main"], "active": ["pressed"], "bg": [128, 255, 128], "fg": [0, 0, 128], "line": [128, 0, 0] },
+      { "name": "selected", "mode": "light", "path": ["page", "action-chip"], "active": ["selected"], "bg": [32, 0, 32], "fg": [224, 255, 224], "line": [160, 160, 160] },
+      { "name": "an entry for both states wins", "mode": "light", "path": ["page", "action-chip"], "active": ["selected", "hover"], "bg": [96, 0, 96], "fg": [224, 255, 224], "line": [160, 160, 160] },
+      { "name": "the ring comes from the surface around it", "mode": "light", "path": ["page", "action-chip"], "active": ["focus"], "bg": [224, 224, 224], "fg": [32, 32, 32], "line": [160, 160, 160], "ring": [0, 0, 255] },
+      { "name": "without a colour for the ring it is the text around it", "mode": "light", "path": ["night", "action-chip"], "active": ["focus"], "bg": [224, 224, 224], "fg": [32, 32, 32], "line": [160, 160, 160], "ring": [255, 255, 255] },
+      { "name": "the element's own ring", "mode": "light", "path": ["page", "action-field"], "active": ["focus"], "bg": [255, 255, 240], "fg": [16, 16, 16], "line": [0, 128, 255], "ring": [255, 128, 0] },
+      { "name": "invalid wins over focus", "mode": "light", "path": ["page", "action-field"], "active": ["focus", "invalid"], "bg": [255, 255, 240], "fg": [16, 16, 16], "line": [255, 0, 0], "ring": [255, 0, 128] },
+      { "name": "another mode", "mode": "dark", "path": ["page", "action-main"], "active": ["hover"], "bg": [208, 160, 255], "fg": [255, 255, 0], "line": [128, 0, 0] },
+      { "name": "a state that the mode does not change", "mode": "dark", "path": ["page", "action-main"], "active": ["pressed"], "bg": [64, 0, 64], "fg": [255, 255, 0], "line": [128, 0, 0] }
+    ]
+  }
 }
